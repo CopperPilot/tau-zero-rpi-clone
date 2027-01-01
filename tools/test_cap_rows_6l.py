@@ -117,8 +117,8 @@ def test_cs19_a_detour_counts_in_full():
     assert not said("CS19", ALL, detour) and said("CS19", {ROWS["CS19"][0]: 2.6}, detour)
 
 
-def test_the_rows_in_force_are_of_these_four_only():
-    assert {name for name in limits.waived() if name.startswith("decoupling.")} <= set(ALL)
+def test_the_rows_in_force_are_cs13_cs19_and_c54_only():
+    assert {name for name in limits.waived() if name.startswith("decoupling.")} == {ROWS["CS13"][0], ROWS["CS19"][0], "decoupling.C54.ball_mm"}
     for ref, uF in (("CS13", .1), ("CD11", .1), ("CC6", .1), ("CS19", 1.), ("CS18", .1)):
         assert cap_vias.limit_name("+3V3", uF, "+3V3") is None, ref       # the group limits of draft B11 do not reach them
 

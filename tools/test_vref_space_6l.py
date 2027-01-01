@@ -134,13 +134,13 @@ def test_no_row_for_the_other_lines_changes_the_result():
     assert problems(board(beside(.1), field=INSIDE), waived={"h616.single_gap_widths": .1, "h616.pair_gap_widths": .1})
 
 
-# ---------------------------------------------------------------- the draft for VREF: what its rows would do. None is accepted
+# ---------------------------------------------------------------- rows 42 to 46 for VREF: what they do. In force since 1 Jan 2027
 
 ROWS = {"vref.GND.gap_widths": .656, "vref.+1V35_VCC_DRAM.gap_widths": 1.012, "vref.signal_copper.gap_mm": .14, "vref.signal_pad.gap_mm": .103, "vref.plane.gap_mm": .254}
 
 
-def test_no_row_for_vref_is_accepted_and_the_draft_names_these():
-    assert not [n for n in limits.waived() if "vref" in n.lower()]
+def test_the_rows_for_vref_in_force_are_these_and_the_draft_names_them():
+    assert {n: v for n, v in limits.waived().items() if "vref" in n.lower()} == ROWS | {"vref.land.gap_mm": .2}
     text = (an.ROOT / "docs/fab/COMMON_ROWS.md").read_text()
     assert all(f"`{n}`" in text and f"`{v:g}`" in text for n, v in ROWS.items())
 

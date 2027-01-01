@@ -16,10 +16,10 @@ both layouts have parts on the back, where the Pi Zero has none. The rows named 
 
 | Item | Limit or Pi Zero value | Board | Result |
 |---|---|---|---|
-| 3D models | one for every fitted part | 225 parts measured | PASS |
-| Heights on the front | at most 8.5 mm | 36 parts, tallest: DP40 8.54, HDMI1 3.25, TYPEC1 3.23, TYPEC2 3.23, J1 2.02 mm | PASS |
-| Heights on the back | at most 2.0 mm | 189 parts, tallest: L3 1.20, Q4 1.18, U3 1.15, Q2 1.06, LW1 1.01 mm | PASS |
-| Legs through the board | listed | DP40 1.40 mm out of the back | for information |
+| 3D models | one for every fitted part | 242 parts measured | PASS |
+| Heights on the front | at most 8.5 mm | 39 parts, tallest: DP40 8.54, HDMI1 3.25, TYPEC1 3.23, TYPEC2 3.23, J1 2.02 mm | PASS |
+| Heights on the back | at most 2.0 mm | 203 parts, tallest: L3 1.20, Q4 1.18, U3 1.15, Q2 1.06, LW1 1.01 mm | PASS |
+| Legs through the board | listed | DP40 2.00 mm out of the back, HDMI1 0.01 mm out of the back | for information |
 | HDMI1: mouth beyond the board edge | at least 0 mm, or the plug meets the board | 0.70 mm | PASS |
 | HDMI1: shell legs on the board | 4, land and slot whole inside the outline, closed ring | 4 of 4, narrowest ring 0.22 mm | PASS |
 | HDMI1: shell lands to the board edge | at least 0.2 mm, routed edge (JLCPCB) | 0.38 mm. Too near for a V-cut, 0.4 mm | PASS |
@@ -34,10 +34,10 @@ both layouts have parts on the back, where the Pi Zero has none. The rows named 
 | TYPEC2: shell legs on the board | 4, land and slot whole inside the outline, closed ring | 4 of 4, narrowest ring 0.20 mm | PASS |
 | TYPEC2: shell lands to the board edge | at least 0.2 mm, routed edge (JLCPCB) | 0.31 mm. Too near for a V-cut, 0.4 mm | PASS |
 | TYPEC2: shell slots to the board edge | listed. JLCPCB publishes no minimum for a whole plated slot | 0.51 mm | for information |
-| Copper to the USB and HDMI edge | at least 0.2 mm, routed edge (JLCPCB) | 0.30 mm, pour GND on In1.Cu. Too near for a V-cut, 0.4 mm | PASS |
+| Copper to the USB and HDMI edge | at least 0.2 mm, routed edge (JLCPCB) | 0.30 mm, track GND. Too near for a V-cut, 0.4 mm | PASS |
 | Copper to the J1 edge | at least 0.2 mm, routed edge (JLCPCB) | 0.30 mm, land J1.25. Too near for a V-cut, 0.4 mm | PASS |
-| Copper to the TF1 edge | at least 0.2 mm, routed edge (JLCPCB) | 0.30 mm, pour GND on In1.Cu. Too near for a V-cut, 0.4 mm | PASS |
-| Copper to the header edge | at least 0.2 mm, routed edge (JLCPCB) | 0.30 mm, pour GND on In1.Cu. Too near for a V-cut, 0.4 mm | PASS |
+| Copper to the TF1 edge | at least 0.2 mm, routed edge (JLCPCB) | 0.30 mm, pour +3V3 on In2.Cu. Too near for a V-cut, 0.4 mm | PASS |
+| Copper to the header edge | at least 0.2 mm, routed edge (JLCPCB) | 0.30 mm, pour +3V3 on In2.Cu. Too near for a V-cut, 0.4 mm | PASS |
 | J1: beyond the board edge | listed | 1.43 mm | for information |
 | TYPEC1: room for a plug of 12.35 x 6.5 mm | no part in it | free | PASS |
 | TYPEC2: room for a plug of 12.35 x 6.5 mm | no part in it | free | PASS |
@@ -46,23 +46,23 @@ both layouts have parts on the back, where the Pi Zero has none. The rows named 
 | TYPEC2 to HDMI1: two plugs side by side | more than 13.18 mm: USB plug 12.35 mm, mini HDMI plug 14.0 mm (JAE) | 23.91 mm, +10.73 mm | PASS |
 | H1: M2.5 screw head, both faces | no body or land within 2.5 mm of the centre, head 5.0 mm (ISO 7045) | free, nearest land TYPEC1.1 on the back 3.01 mm | PASS |
 | H1: between head and courtyard | 2.5 to 2.95 mm, the courtyard of MountingHole_2.7mm_M2.5 | none | for information |
-| H1: other copper than GND under the head | listed, only solder mask is between it and the screw | none | for information |
+| H1: other copper than GND under the head | listed, only solder mask is between it and the screw | +3V3 via on the front 2.41 mm, +3V3 via on the back 2.41 mm | for information |
 | H2: M2.5 screw head, both faces | no body or land within 2.5 mm of the centre, head 5.0 mm (ISO 7045) | free, nearest ED8 on the back 2.95 mm | PASS |
 | H2: between head and courtyard | 2.5 to 2.95 mm, the courtyard of MountingHole_2.7mm_M2.5 | ED8 on the back 2.95 mm | for information |
 | H2: other copper than GND under the head | listed, only solder mask is between it and the screw | HSDA track on the front 2.35 mm | for information |
 | H3: M2.5 screw head, both faces | no body or land within 2.5 mm of the centre, head 5.0 mm (ISO 7045) | free, nearest land Y3.7 on the back 2.96 mm | PASS |
 | H3: between head and courtyard | 2.5 to 2.95 mm, the courtyard of MountingHole_2.7mm_M2.5 | none | for information |
-| H3: other copper than GND under the head | listed, only solder mask is between it and the screw | FPC_GPIO_PC15 track on the front 1.79 mm | for information |
+| H3: other copper than GND under the head | listed, only solder mask is between it and the screw | none | for information |
 | H4: M2.5 screw head, both faces | no body or land within 2.5 mm of the centre, head 5.0 mm (ISO 7045) | free, nearest land C4.2 on the back 3.05 mm | PASS |
 | H4: between head and courtyard | 2.5 to 2.95 mm, the courtyard of MountingHole_2.7mm_M2.5 | none | for information |
-| H4: other copper than GND under the head | listed, only solder mask is between it and the screw | none | for information |
+| H4: other copper than GND under the head | listed, only solder mask is between it and the screw | Net-(D2-A) track on the back 2.14 mm | for information |
 | TF1: path of the card | no part in it | free, 11.0 mm wide from the slot to the edge | PASS |
 | TF1: card at its stop | still beyond the board edge, to be pushed by a finger | 0.29 mm beyond the edge, locked 1.09, ejected 5.09 | PASS |
 | J1: latch, 3.52 mm high when open | no part over the housing | free | PASS |
 | Case: HDMI opening | at most 0.46 mm off, opening 12.13 mm wide | 5.10 mm off. **Collides** | for information |
 | Case: USB openings | made for micro USB, 8.8 x 3.8 mm | USB-C shell 8.94 x 3.23 mm, plug body up to 12.35 x 6.5 mm. **Collides** | for information |
-| Case: space under the board | at most 1.7 mm with the floor of the base, so less than that inside. The Pi Zero has no parts there | 189 parts on the back, up to 1.20 mm: L3 1.20, Q4 1.18, U3 1.15, Q2 1.06, LW1 1.01, Y3 1.00, U8 1.00, L2 1.00. **Collide** with a floor thicker than 0.5 mm at the tallest | for information |
-| Case: header | a lid with the header opening | 8.54 mm high, legs 1.40 mm out of the back. The closed lid is for a Pi without header | for information |
+| Case: space under the board | at most 2.3 mm with the floor of the base, so less than that inside. The Pi Zero has no parts there | 203 parts on the back, up to 1.20 mm: L3 1.20, Q4 1.18, U3 1.15, Q2 1.06, LW1 1.01, Y3 1.00, U8 1.00, L2 1.00. **Collide** with a floor thicker than 1.1 mm at the tallest | for information |
+| Case: header | a lid with the header opening | 8.54 mm high, legs 2.00 mm out of the back. The closed lid is for a Pi without header | for information |
 | Case: card and ribbon | Pi Zero positions | card -0.40 mm, ribbon +0.00 mm off. J1 reaches 1.43 mm over the edge, that of the Pi does not | for information |
 | Case: posts | Pi Zero holes 2.75 mm | ours are 2.70 mm at the same centres | for information |
 

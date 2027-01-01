@@ -140,7 +140,14 @@ def test_the_waivers_of_this_board():
     assert limits.waived() == {"groups.DDR_CA.tolerance_mm": 10., "ddr.supply_ref_ok": 1.0, "supply.rail_floor_V": 4.634} | {
         f"protection.{ref}.max_track_mm": 1.4 for ref in ("U4", "U5", "U9")} | {
         f"local_routes.{k}.max_mm": v for k, v in {"U8.4-R50.2": 1.65, "U4.C2-R45.1": 1.4, "U5.C2-RH12.1": 1.4, "U9.C2-R54.1": 1.4, "U4.C1-CU4.2": 1.55,
-                                                   "U9.C1-C50.2": 1.55, "U5.C1-RH12.2": 1.95, "U8.10-C45.1": 2.0, "U8.6-C46.1": 2.0}.items()}
+                                                   "U9.C1-C50.2": 1.55, "U5.C1-RH12.2": 1.95, "U8.10-C45.1": 2.0, "U8.6-C46.1": 2.0}.items()} | {
+        # in force since 1 Jan 2027 with the figures of h15f. Row 30, ddr.return_via_mm, is not: a question to the owner
+        "h616.single_gap_widths": 1.025, "h616.command_gap_widths": 1.016, "h616.pair_gap_widths": 2.0, "route_quality.DDR_CA.detour": 3.74,
+        "groups.DDR_BYTE0.tolerance_mm": 3.0, "groups.DDR_BYTE1.tolerance_mm": 3.0, "ddr.data_via_diff": 2.0, "ddr.ca_via_diff": 2.0,
+        "route_quality.DDR_CA.main_layer": 65.9, "critical.ddr_plane_hole_mm": 2.28, "sd_card.clock_layer_changes": 3.0,
+        "decoupling.CS19.ball_way_mm": 1.5, "decoupling.CS13.supply_via_mm": 1.3, "decoupling.C54.ball_mm": 4.1,
+        "vref.GND.gap_widths": .656, "vref.+1V35_VCC_DRAM.gap_widths": 1.012, "vref.signal_copper.gap_mm": .14, "vref.signal_pad.gap_mm": .103,
+        "vref.plane.gap_mm": .254, "vref.land.gap_mm": .2, "usb.USB3.longest_gap_mm": .35, "rf.CS8.track_mm": 2.7, "reference.HTXC.uncovered_mm": 1.5}
 
 
 def profile_with(edit):

@@ -1095,10 +1095,12 @@ The return current of a line that changes planes is bounded on two sides: only t
 Scripts: for the DRAM row and its table `ddrset.py` (sets `chosen` for write, `odt08` for read and commands) and `ddr_margins.py`, which names all settings and assumptions with the time left per group. **For the release run: `tools/rescope/ddr_gate.sh BOARD.kicad_pcb NEW_DIR`** does these runs and stops unless every judged margin is above 0; that is no proof of the memory timing. `ddr_eye.py` does the calculation, but its built-in cases, 30 and 60 Ohm, are not those of the table. Also `pair_link.py hdmi` and `usb`, `antenna_link.py`, `lx_coupling.py`, `rf_neighbours.py`, `pdn.py`, all in `tools/rescope/`. The GND via at (144.80, 110.05) that the DRAM row needs is on the board.
 
 ## 10. Bending of the 1.0 mm board
+Board md5 `1980e4c3`.
+
 **Accepted by the owner, 30 Dec: 1.0 mm (JLC06101H-1080B), including that it bends more easily than 1.6 mm.** Three conditions: README tells the user how to handle it; the spacer is checked again on the release board (checklist R6.16); every file says 1.0 mm (`tools/rescope/board_mm.py`, checklist R8.17).
 The results below stay as calculated. The acceptance does not turn them into a pass.
 
-**Our plate model, not measured.** `tools/rescope/plate.py` on layout D (h4): a plain plate of 65 x 30 mm held under the four screw heads, without parts. Strain on the surface at the lands of U1 or UD1, whichever is larger, in microstrain, from copper at half of each layer to bare laminate.
+**Our plate model, not measured.** `tools/rescope/plate.py` on the release board `h15f`, the same figures as on h4, because only the places of the connectors, the screws, U1 and UD1 enter: a plain plate of 65 x 30 mm held under the four screw heads, without parts. Strain on the surface at the lands of U1 or UD1, whichever is larger, in microstrain, from copper at half of each layer to bare laminate.
 
 **The yardstick is weak.** sqrt(2.35 / thickness) x (1900 - 300 log10(strain rate)) comes from an excerpt of a page of HBK that names IPC/JEDEC-9704, a secondary source. We have not read the standard, and its Rev A is said to set no pass or fail values.
 For 1.0 mm it gives about **1550 at 1000 microstrain/s, 1230 at 5000 and 1090 at 10 000**. Pressing by hand is taken as 1000 to 5000, assumed. For 1.6 mm: 1220, 965 and 855.
@@ -1118,4 +1120,4 @@ For 1.0 mm it gives about **1550 at 1000 microstrain/s, 1230 at 5000 and 1090 at
 - **Note 1: a loose spacer helps only when the HAT is pressed on.** For pulling it off, these rows hold only while the board is held down at the header by hand.
 - The same force strains the 1.0 mm board 2.3 to 2.6 times as much. The yardstick rises by 1.27 only.
 - Only bending up and down is calculated, not a sideways moment. Real corners of a BGA see more than the mean of a 1 mm cell; the parts on the board make it stiffer.
-- **Spacer:** 16 x 6 mm, the middle 16 mm of the header row, from the board edge inwards. On the back of h14 (md5 43e7134c), as on h12b and h13, the nearest parts are RC3 (0.70 mm), R19 (0.81), RS4 (1.12), RC5 (1.19) and CD1 (1.24). Only the header's legs are inside (`tools/rescope/spacer.py`). h14 passes.
+- **Spacer:** 16 x 6 mm, the middle 16 mm of the header row, from the board edge inwards. On the back of `h15f` (md5 1980e4c3), as on h12b to h14, the nearest parts are RC3 (0.70 mm), R19 (0.81), RS4 (1.12), RC5 (1.19) and CD1 (1.24). Only the header's legs are inside (`tools/rescope/spacer.py`). `h15f` passes.

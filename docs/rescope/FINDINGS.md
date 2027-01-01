@@ -15,21 +15,21 @@ v420, fab/trial-h14, board md5 43e7134c, 30 Dec: **FAIL, 17 of 109 rows.** Tests
 | Still red on h14 | Measured | Limit | State |
 |---|---|---|---|
 | Two GND zones on In4 with island removal mode 1 | 339324ef, 4c333c32 | our zone rule | D, h15 |
-| DDR_DQ13 | 0.967 W; 1.0256 on `edce0245` | draft row 27: 1.025 W | cured on D's later boards, no margin; row 27 accepted, in force only with the release board's figure |
+| DDR_DQ13 | 0.967 W; 1.0256 on `edce0245` | draft row 27: 1.025 W | row 27 in force, 1.0256 on `h15f` (md5 1980e4c3), no margin |
 | CD11, supply via | 0.97 mm | 0.7 mm | D, h15. No row |
 | CP7 to its ball | 3.4 mm | 3 mm | D, h15 |
 | CP15 (1 uF, +1V35) to its ball | 9.1 mm | 3 mm | cured by its new place on the back, (143.81, 105.22), 0.36 mm from U1.L12. **Do not remove it again:** return path of the memory lines, see `ddr_gate.sh`. At the old place the smallest margin of the commands was 603 ps with it and 142 ps without, on the trial of `h15e`; at the new place, on `h15f` (md5 1980e4c3), it is 603 ps. It was out from 30 to 31 Dec, on a look at the supply only. Rule: no capacitor and no GND via leaves the board without a run of that gate |
-| C54 to its ball | 4.1 mm | 3 mm | draft B32, accepted by the coordinator on two working boards (47 uF at 29.0 and 22.1 mm), in force only with the figure of the release board. No exchange with CP5 (0.79 mm short beside R33, 0.34 below it). 5b stays open |
-| GND via at the VREF land of CD14.1 | 0.158 mm | 0.2 mm, cannot be named | 0.239 mm on `h15a`, section 0a |
+| C54 to its ball | 4.1 mm | 3 mm | row 50 in force (4.08 mm), on two working boards (47 uF at 29.0 and 22.1 mm). No exchange with CP5 (0.79 mm short beside R33, 0.34 below it). 5b stays open |
+| GND via at the VREF land of CD14.1 | 0.239 mm, `h15f` | 0.2 mm | named in `rea/vref-lands-6l.json`; the reference board has 0.235 at its C2.1. Passes only with row 47 in force |
 | VREF lands TP9.1, RD2.2, RD3.1, nine places | see `vref_space.py` | 4 widths | D, h15 |
 | +5V via lands (131.77, 100.13) and (131.77, 100.50), same net, 2 tests | 0.070 mm | 0.10 mm | open since h12b, D |
-| HTXC_N and HTXC_P without GND beside them, `test_reference.py` | off the vias 0.101 mm on each line, in pieces of 0.05 mm; in all 1.73 and 1.58 mm, mostly at their vias | 0 and 0.60 mm, our own test. The gate allows 0.5 mm in one piece and passes | `h15c`: 0 off the vias, in all 1.41 and 1.44 mm. Draft B34 (1.50), accepted by the coordinator on one working board, H616Mini; in force only with the figures of the release board, red until then |
-| I2C2_SDA_PI10 on In3, `test_header_6l.py` | whole run between two vias | F.Cu, In2, B.Cu | open since h9, D: is In3 meant? |
-| CS8 (DXLDO_OUT) to its ball, `test_rf_6l.py` | 2.60 mm of track, one via | 0.51 mm, our own. The H616 guide names none | not seen before: the test stopped at CS11 until now. The reference has 3.83 mm and one via: draft B33. Six newer public boards have it nearer (0.38 to 1.15 mm straight, ours 1.88) |
-| SD clock, layer changes | 3 | 2, our own | draft row 39 |
-| USB3 over a slot | 0.337 mm | 0.1 mm | draft row B15 (0.35), accepted, in force only with the release board's figure |
-| DDR signal vias far from a GND via | 52, farthest 2.272 mm | 0.635 mm | GND vias on h15; the rest is a question to the owner |
-| Other DDR geometry, CS13, CS19 | WAIVERS.md, drafts 28 to 37, 40, 41 | | entered with h15's figures if inside |
+| HTXC_N and HTXC_P without GND beside them, `test_reference.py` | off the vias 0.101 mm on each line, in pieces of 0.05 mm; in all 1.73 and 1.58 mm, mostly at their vias | 0 and 0.60 mm, our own test. The gate allows 0.5 mm in one piece and passes | row 52 in force: 1.414 and 1.437 mm on `h15f` (md5 1980e4c3), 0 off the vias. One working board, H616Mini |
+| I2C2_SDA_PI10 and I2C2_SCL_PI9 on In3, `test_header_6l.py` | 13.63 and 8.11 mm on In3, `h15f` | F.Cu, In2, B.Cu | **question to the owner with SD D0 and D1 (letter 3), not accepted, stays red.** On In3 they cut the GND under In2 lines: SD CLK, D0 and D1 0.335 mm, CMD 0.414, header lines PI3 9.24 and PWM4 3.76. 0.30 mm of PI4, a slow header line, has no GND on In3 or In1. A new or longer slot fails in a test of its own |
+| CS8 (DXLDO_OUT) to its ball, `test_rf_6l.py` | 2.60 mm of track, one via | 0.51 mm, our own. The H616 guide names none | row 51 in force. The reference has 3.83 mm and one via. Six newer public boards have it nearer (0.38 to 1.15 mm straight, ours 1.88) |
+| SD clock, layer changes | 3 | 2, our own | row 39 in force |
+| USB3 over a slot | 0.337 mm | 0.1 mm | row 49 in force (0.35) |
+| DDR signal vias far from a GND via | 50, farthest 2.272 mm (h14: 52) | 0.635 mm | the rest is a question to the owner, row 30 not accepted |
+| Other DDR geometry, CS13, CS19 | WAIVERS.md, drafts 28 to 37, 40, 41 | | rows 28, 29, 31 to 37, 40, 41 in force with the figures of `h15f` (md5 1980e4c3) |
 | ANT1 to the edge | body 0.30, land 0.40 mm | 0.5 mm | owner question 16 |
 | 26 parts under 2.5 mm to the edge | `edge_rails.py` | JLCPCB's assembly terms | owner question 16 |
 | Supply impedance, `pdn-impedance` | | | owner question 5b |

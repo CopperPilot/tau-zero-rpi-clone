@@ -82,6 +82,21 @@ def said(texts):
     return out
 
 
+def from_copper(critical):
+    """Rows 49, 51 and 52, which only a test reads, by the measurements of tools/test_usb_6l.py, test_rf_6l.py and test_reference.py. The worse line of a pair."""
+    from rea_hardware import routing
+    from rescope import usb
+
+    board, port = routing.load(ROOT / BOARD), usb.measure(ROOT / BOARD)["ports"]["USB3_DP/USB3_DM"]["metrics"]
+    dxldo, = {p.net for p in board.pads if (p.ref, p.num) == ("CS8", "1")}
+    nets = critical["filled_reference"]["nets"]
+    return {
+        "usb.USB3.longest_gap_mm": max(port[leg]["longest_gap_mm"] for leg in ("USB3_DP", "USB3_DM")),
+        "rf.CS8.track_mm": sum(math.dist(t.a, t.b) for t in board.tracks if t.net == dxldo),
+        "reference.HTXC.uncovered_mm": max(nets[n]["uncovered_mm"] for n in ("HTXC_N", "HTXC_P")),
+    }
+
+
 def measure():
     """{limit name: figure of this board} from the gates, their answers and the tools that print a figure."""
     from rescope.answers import Answers, left
@@ -101,6 +116,7 @@ def measure():
     out |= {f"local_routes.{k}.max_mm": r["mm"] for k, r in critical["local_power"]["routes"].items() if r.get("mm") is not None}
     out |= {f"protection.{k}.max_track_mm": r["track_mm"] for k, r in critical["protection"]["devices"].items() if r.get("track_mm") is not None}
     out |= {f"groups.{k}.tolerance_mm": g["spread_mm"] for k, g in results["board.high_speed"]["metrics"].items() if isinstance(g, dict) and "spread_mm" in g}
+    out |= from_copper(critical)
     if named := [float(v) for v in re.findall(rf"^named: \S+ to .*?, ({NUMBER}) mm", texts[-2], re.M)]:
         out["vref.land.gap_mm"] = min(named)
     return {k: v for k, v in out.items() if math.isfinite(v)}

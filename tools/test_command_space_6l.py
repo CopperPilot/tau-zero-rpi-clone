@@ -118,7 +118,7 @@ def test_only_the_accepted_row_answers_and_never_beside_vref():
     for waived, ok in (({}, False), ({"h616.command_gap_widths": 1.4}, True), ({"h616.command_gap_widths": 1.6}, False), ({"h616.single_gap_widths": 1.}, False), ({"h616.pair_gap_widths": .5}, False), ({"ddr.ca_via_diff": .5}, False)):
         assert (not cs.check(b, waived)[1]) is ok
     assert cs.check(board("DDR_ODT", .15, "DDR_VREF"), {"h616.command_gap_widths": 1., "h616.single_gap_widths": 1.})[1]
-    assert not {"h616.single_gap_widths", "h616.command_gap_widths"} & set(limits.waived())
+    assert {k: v for k, v in limits.waived().items() if k.startswith("h616.")} == {"h616.single_gap_widths": 1.025, "h616.command_gap_widths": 1.016, "h616.pair_gap_widths": 2.}  # rows 27 to 29
 
 
 @pytest.mark.parametrize("net", ["DDR_DQ3", "DDR_DM0", "DDR_RST_N", "DDR_DQS0_P", "DDR_A9", "DDR_RAS_N", "DDR_ODT"])
@@ -135,6 +135,10 @@ def test_the_three_runners_have_it_and_read_its_findings(capsys, monkeypatch):
     script = "rescope/command_space.py"
     assert [script] in check_design.AUDITS and script in release.AUDITS and script in layout_report.TOOLS and "command_space.py" in release.PROVES["R6.03"][1]
     monkeypatch.setattr("sys.argv", ["command_space.py"])
+    with pytest.raises(SystemExit) as stop:      # with the rows in force nothing is left on the board of the repository
+        cs.main()
+    assert not stop.value.code and "ERROR" not in capsys.readouterr().out
+    monkeypatch.setattr(limits, "waived", lambda *_: {})      # without them it is red
     with pytest.raises(SystemExit) as stop:
         cs.main()
     out = capsys.readouterr().out

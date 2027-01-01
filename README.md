@@ -19,8 +19,8 @@ Values marked **TBF** depend on the final layout. They are *to be filled from th
 | Storage | microSD socket and 16 MB SPI flash (Winbond W25Q128JV) |
 | Expansion | 40-pin header (pinout differs in part from a Raspberry Pi, see below) and J1, a 24-contact 0.5 mm ribbon connector |
 | Service | RESET and FEL buttons, 16 test pads (rails, UART, power-on, ground) |
-| Placement count, side of each part, part heights, pad positions | TBF |
-| Fit in a Raspberry Pi Zero case | **Not a target: a standard Pi Zero case does not fit.** The mini-HDMI connector sits 5.10 mm from the Pi Zero position and stays there ([table](docs/fab/hard-constraints.md)). Mounting holes and 40-pin header are at the Pi Zero positions. The holes are 2.7 mm, for M2.5 screws. The USB openings of that case are made for micro USB, and it leaves about 2.3 mm under the board including its own floor, where our back has parts up to 1.5 mm high and the header's legs stand out by 2.0 mm ([3D check](docs/fab/mechanical.md)) |
+| Parts, side and height | 242 parts: 39 on the front, 203 on the back. The 40-pin header is 8.5 mm high, the connectors at most 3.3 mm, parts on the back at most 1.2 mm ([3D check](docs/fab/mechanical.md)). Positions: the board file |
+| Fit in a Raspberry Pi Zero case | **Not a target: a standard Pi Zero case does not fit.** The mini-HDMI connector sits 5.10 mm from the Pi Zero position and stays there ([table](docs/fab/hard-constraints.md)). Mounting holes and 40-pin header are at the Pi Zero positions. The holes are 2.7 mm, for M2.5 screws. The USB openings of that case are made for micro USB, and it leaves about 2.3 mm under the board including its own floor, where our back has parts up to 1.2 mm high and the header's legs stand out by 2.0 mm ([3D check](docs/fab/mechanical.md)) |
 
 ### The board is thin: how to handle it
 
@@ -268,7 +268,7 @@ would connect our 5 V to its ground. Use only accessories wired to this table.
 | 7 | GND | 15 | PC15 | 23 | **5 V out** |
 | 8 | GND | 16 | PC1 | 24 | GND |
 
-Each contact is rated 0.4 A. Logic level of PC15, PC1 and PH10 is 3.3 V. The pin 1 mark on the board: TBF.
+Each contact is rated 0.4 A. Logic level of PC15, PC1 and PH10 is 3.3 V. Marks on the board: '1 +5V' and '24 GND' on the front, at the two ends of J1. 'NOT ORANGE PI' is on the back, under J1: you do not see it while you plug in the cable.
 
 **Do not plug in a cable before you have checked pin 1 and the contact side.** By the maker's drawing the contacts lie at the bottom of the slot: the bare conductors of the cable face the board, the stiffener faces up. The latch is on the side where the cable goes in: lift it, push the cable in, press it down. This is read from the drawing, not yet seen on a part. The drawing marks no contact 1. **A cable with its conductors on the same face at both ends, between J1 and another connector of the same type, reverses the order: contact 1 meets 24.** Then contact 18 (PWRON) meets ground: **the board switches off after about 6 seconds and does not start again until you take the cable out.**
 
@@ -318,7 +318,7 @@ software overlays do not apply. All signals are 3.3 V, none tolerates 5 V.
 
 | Path | What |
 |---|---|
-| [`hardware/`](hardware/) | KiCad 10 project. The schematic is current. The board file is a rehearsal of the leading layout: it matches the schematic, but 12 connections are open and errors are left. **Do not make it.** The final one replaces it: TBF |
+| [`hardware/`](hardware/) | KiCad 10 project. Schematic and board are the release candidate `h15f` (md5 1980e4c3): they match, no connection is open, KiCad's design check is clean. **Not ordered and not signed yet:** open questions are in [FINDINGS.md](docs/rescope/FINDINGS.md) |
 | [`firmware/`](firmware/) | Boot image sources, build script, pin check against the schematic, bring-up procedure |
 | [`fab/`](fab/) | **Files of the earlier ten-layer LPDDR4 board. Do not order from them.** Production files of this board: TBF |
 | [`docs/rescope/CHECKLIST.md`](docs/rescope/CHECKLIST.md) | What must be proven before an order, how, and its state |
