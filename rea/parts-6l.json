@@ -3501,7 +3501,7 @@
       "bottom_refs": "any"
     },
     "Nexperia PESD24VF1BL SOD882": {
-      "source": "Nexperia PESD24VF1BL Table 2, Fig 9. https://datasheet.lcsc.com/datasheet/pdf/a0a13a37652c10ad2f9b1e7a586598b3.pdf",
+      "source": "Nexperia PESD24VF1BL Table 2, Fig 9. https://datasheet.lcsc.com/datasheet/pdf/a0a13a37652c10ad2f9b1e7a586598b3.pdf Ours since h15g, 1 Jan 2027: mask margin 0.02 instead of the maker's 0.05 mm.",
       "sha256": "cbeb9da9c31a4ff082663662ddfb121807c3ee81e26beef81838e7473a80dab8",
       "basis": "recommendation",
       "parts": {
@@ -3539,8 +3539,8 @@
         }
       },
       "mask_margin_mm": {
-        "1": 0.05,
-        "2": 0.05
+        "1": 0.02,
+        "2": 0.02
       },
       "separate_paste": {
         "1": {
@@ -3566,7 +3566,7 @@
       }
     },
     "TI TUSB320LI RWB0012A": {
-      "source": "TI TUSB320LI SLLSEP2D Pin Functions (TUSB320L, GPIO mode), RWB0012A layout and stencil examples, pages 35-36. https://www.ti.com/lit/ds/symlink/tusb320li.pdf",
+      "source": "TI TUSB320LI SLLSEP2D Pin Functions (TUSB320L, GPIO mode), RWB0012A layout and stencil examples, pages 35-36. https://www.ti.com/lit/ds/symlink/tusb320li.pdf Ours since h15g, 1 Jan 2027: lands 0.25 mm wide, because JLCPCB asks for SMD lands of 0.25 x 0.25 mm at least, the maker has 0.20 mm. The paste stays the maker's. Mask margin 0.01 instead of 0.02 mm.",
       "sha256": "6e570c562b3bc9ee0c822353f3abebfad692ab27bfd862ff1c07da57e8c0ff81",
       "parts": {
         "U7": "C2836598"
@@ -3580,10 +3580,10 @@
           ],
           "size": [
             0.7,
-            0.2
+            0.25
           ],
           "shape": "roundrect",
-          "corner_ratio": 0.25
+          "corner_ratio": 0.2
         },
         "2": {
           "at": [
@@ -3592,10 +3592,10 @@
           ],
           "size": [
             0.7,
-            0.2
+            0.25
           ],
           "shape": "roundrect",
-          "corner_ratio": 0.25
+          "corner_ratio": 0.2
         },
         "3": {
           "at": [
@@ -3603,11 +3603,11 @@
             0.75
           ],
           "size": [
-            0.2,
+            0.25,
             0.5
           ],
           "shape": "roundrect",
-          "corner_ratio": 0.25
+          "corner_ratio": 0.2
         },
         "4": {
           "at": [
@@ -3615,11 +3615,11 @@
             0.75
           ],
           "size": [
-            0.2,
+            0.25,
             0.5
           ],
           "shape": "roundrect",
-          "corner_ratio": 0.25
+          "corner_ratio": 0.2
         },
         "5": {
           "at": [
@@ -3627,11 +3627,11 @@
             0.75
           ],
           "size": [
-            0.2,
+            0.25,
             0.5
           ],
           "shape": "roundrect",
-          "corner_ratio": 0.25
+          "corner_ratio": 0.2
         },
         "6": {
           "at": [
@@ -3639,11 +3639,11 @@
             0.75
           ],
           "size": [
-            0.2,
+            0.25,
             0.5
           ],
           "shape": "roundrect",
-          "corner_ratio": 0.25
+          "corner_ratio": 0.2
         },
         "7": {
           "at": [
@@ -3652,10 +3652,10 @@
           ],
           "size": [
             0.7,
-            0.2
+            0.25
           ],
           "shape": "roundrect",
-          "corner_ratio": 0.25
+          "corner_ratio": 0.2
         },
         "8": {
           "at": [
@@ -3664,10 +3664,10 @@
           ],
           "size": [
             0.7,
-            0.2
+            0.25
           ],
           "shape": "roundrect",
-          "corner_ratio": 0.25
+          "corner_ratio": 0.2
         },
         "9": {
           "at": [
@@ -3675,11 +3675,11 @@
             -0.75
           ],
           "size": [
-            0.2,
+            0.25,
             0.5
           ],
           "shape": "roundrect",
-          "corner_ratio": 0.25
+          "corner_ratio": 0.2
         },
         "10": {
           "at": [
@@ -3687,11 +3687,11 @@
             -0.75
           ],
           "size": [
-            0.2,
+            0.25,
             0.5
           ],
           "shape": "roundrect",
-          "corner_ratio": 0.25
+          "corner_ratio": 0.2
         },
         "11": {
           "at": [
@@ -3699,11 +3699,11 @@
             -0.75
           ],
           "size": [
-            0.2,
+            0.25,
             0.5
           ],
           "shape": "roundrect",
-          "corner_ratio": 0.25
+          "corner_ratio": 0.2
         },
         "12": {
           "at": [
@@ -3711,26 +3711,26 @@
             -0.75
           ],
           "size": [
-            0.2,
+            0.25,
             0.5
           ],
           "shape": "roundrect",
-          "corner_ratio": 0.25
+          "corner_ratio": 0.2
         }
       },
       "mask_margin_mm": {
-        "1": 0.02,
-        "2": 0.02,
-        "3": 0.02,
-        "4": 0.02,
-        "5": 0.02,
-        "6": 0.02,
-        "7": 0.02,
-        "8": 0.02,
-        "9": 0.02,
-        "10": 0.02,
-        "11": 0.02,
-        "12": 0.02
+        "1": 0.01,
+        "2": 0.01,
+        "3": 0.01,
+        "4": 0.01,
+        "5": 0.01,
+        "6": 0.01,
+        "7": 0.01,
+        "8": 0.01,
+        "9": 0.01,
+        "10": 0.01,
+        "11": 0.01,
+        "12": 0.01
       },
       "separate_paste": {
         "1": {
@@ -4413,7 +4413,7 @@
       "bottom_refs": "any"
     },
     "TECH PUBLIC RCLAMP0524P DFN2510-10": {
-      "source": "TECH PUBLIC RCLAMP0524P p5 DFN2510-10, pins 3 and 8 share one coincident X1 by Y1 land. https://datasheet.lcsc.com/datasheet/pdf/255871e3104154bf4ada2e8976236f76.pdf?productCode=C907837#page=5",
+      "source": "TECH PUBLIC RCLAMP0524P p5 DFN2510-10, pins 3 and 8 share one coincident X1 by Y1 land. https://datasheet.lcsc.com/datasheet/pdf/255871e3104154bf4ada2e8976236f76.pdf?productCode=C907837#page=5 Ours since h15g, 1 Jan 2027: lands 0.25 mm wide, because JLCPCB asks for SMD lands of 0.25 x 0.25 mm at least, the maker has 0.20 mm. The paste stays the maker's.",
       "sha256": "898ca23e2a35c0b282dd3b06861c15f89c1887e194cbd0cdc0a7d52b80f095c8",
       "basis": "recommendation",
       "parts": {
@@ -4425,6 +4425,111 @@
       },
       "bottom_refs": "any",
       "lands": {
+        "1": {
+          "at": [
+            -1.0,
+            0.4375
+          ],
+          "size": [
+            0.25,
+            0.675
+          ]
+        },
+        "2": {
+          "at": [
+            -0.5,
+            0.4375
+          ],
+          "size": [
+            0.25,
+            0.675
+          ]
+        },
+        "3": {
+          "at": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            0.4,
+            1.55
+          ]
+        },
+        "4": {
+          "at": [
+            0.5,
+            0.4375
+          ],
+          "size": [
+            0.25,
+            0.675
+          ]
+        },
+        "5": {
+          "at": [
+            1.0,
+            0.4375
+          ],
+          "size": [
+            0.25,
+            0.675
+          ]
+        },
+        "6": {
+          "at": [
+            1.0,
+            -0.4375
+          ],
+          "size": [
+            0.25,
+            0.675
+          ]
+        },
+        "7": {
+          "at": [
+            0.5,
+            -0.4375
+          ],
+          "size": [
+            0.25,
+            0.675
+          ]
+        },
+        "8": {
+          "at": [
+            0.0,
+            -0.0
+          ],
+          "size": [
+            0.4,
+            1.55
+          ]
+        },
+        "9": {
+          "at": [
+            -0.5,
+            -0.4375
+          ],
+          "size": [
+            0.25,
+            0.675
+          ]
+        },
+        "10": {
+          "at": [
+            -1.0,
+            -0.4375
+          ],
+          "size": [
+            0.25,
+            0.675
+          ]
+        }
+      },
+      "coincident_pins": {
+        "8": "3"
+      },
+      "separate_paste": {
         "1": {
           "at": [
             -1.0,
@@ -4443,16 +4548,6 @@
           "size": [
             0.2,
             0.675
-          ]
-        },
-        "3": {
-          "at": [
-            0.0,
-            0.0
-          ],
-          "size": [
-            0.4,
-            1.55
           ]
         },
         "4": {
@@ -4495,16 +4590,6 @@
             0.675
           ]
         },
-        "8": {
-          "at": [
-            0.0,
-            -0.0
-          ],
-          "size": [
-            0.4,
-            1.55
-          ]
-        },
         "9": {
           "at": [
             -0.5,
@@ -4525,9 +4610,6 @@
             0.675
           ]
         }
-      },
-      "coincident_pins": {
-        "8": "3"
       }
     },
     "TI TPS63802 DLA0010A": {

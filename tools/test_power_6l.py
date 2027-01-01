@@ -42,9 +42,9 @@ def test_u7_port_strap_and_controller_lands():
     drawing = db["land_patterns"]["TI TUSB320LI RWB0012A"]
     for k in pins:
         side = int(k) in (1, 2, 7, 8)
-        assert drawing["lands"][k]["size"] == ([.70, .20] if side else [.20, .50])
+        assert drawing["lands"][k]["size"] == ([.70, .25] if side else [.25, .50])        # h15g, TI has .20
         assert drawing["separate_paste"][k]["size"] == ([.67, .20] if side else [.20, .50])
-        assert drawing["mask_margin_mm"][k] == .02
+        assert drawing["mask_margin_mm"][k] == .01
 
 
 def test_straight_buck_switch_path():
