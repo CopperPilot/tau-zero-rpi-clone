@@ -5,6 +5,14 @@
 
 **Method.** The pads of the library footprint are turned by 0, 90, 180 and 270 degrees as seen from the part's own side, mirrored for the bottom, shifted by the mean and laid on our pads of the same number. "Off" is the largest distance of a pad with the same number, in mm. The best angle must be the angle that `cpl_angle()` writes. K is the angle of our export before the rule. Boards: the preview packages of 29 Dec, one of each layout.
 
+## Every code needs a proof
+
+`cpl_angle()` in `tools/jlc_angles.py` gives an angle only to a code in one of two lists. Every other code stops the export, a new one too, and no CPL is left behind.
+
+- **`SEEN`:** seen in JLCPCB's preview, with the date. For ED8, ED16, ED20 to ED27 and DP40 the picture shows the body on its lands, and the two ends are equal by the maker's sheet.
+- **`SYMMETRIC`:** two equal ends by the maker's sheet. **What this does not prove:** if JLCPCB's drawing of such a code lay a quarter turn off, no check here would find it. So whoever looks at the preview also looks whether every resistor, capacitor and inductor lies along its lands.
+- **`NOT_SEEN`:** codes of the board that are refused until they were seen: C461221, C436349 and C49260564 (TF1).
+
 ## Parts without a mark in the preview
 | Layout | Parts | LCSC | Side | K | Best angle | Off at the best | Off at the next best | Pads compared |
 |---|---|---|---|---|---|---|---|---|
@@ -25,7 +33,7 @@ The best angle is the one of the rule for all 22 placements. TF1 was C114218 the
 
 **C117562** (RClamp0502A, ED11 and ED12 since 29 Dec, both layouts): the best angle is 270 - K, a quarter turn more than C15999 before it. 0.056 mm off, the other three angles 1.33 mm or more. **Seen in the assembly preview** of h14 on 30 Dec: the pin 1 mark on our pad 1, both parts.
 
-**Since h15g C117562 is not on the board.** C461221 (ED11, ED12, ED28, ED29) and C436349 (ED30) took its place. **Their angles were not seen yet:** `NOT_SEEN` in `tools/jlc_angles.py` refuses both until somebody has looked at the preview. C461221 may lie either way round, but not a quarter turn off.
+**Since h15g C117562 is not on the board.** C461221 (ED11, ED12, ED28, ED29) and C436349 (ED30) took its place. **Their angles were not seen yet:** `tools/jlc_angles.py` refuses both until somebody has looked at the preview. C461221 may lie either way round, but not a quarter turn off.
 
 **C50311081** (Abracon AANI-CH-0070-T, ANT1 since 30 Dec): **half a turn more than the rule**, on both faces (`HALF_TURN`). C17531353 before it had none. 0.046 mm off with pin 1 on pin 1. The land looks the same after half a turn, so only the pad numbers show it: with the old angle the feed is on GND. **Seen in the assembly preview** of layout D on 30 Dec: K 270, CPL 90, the pin 1 mark on our pad 1 at the feed. The bottom is by geometry.
 

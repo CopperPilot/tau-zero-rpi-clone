@@ -204,10 +204,10 @@ def test_a_new_code_has_no_angle_in_rule_check_or_export(ref, tmp_path):
     assert not cpl.exists()
 
 
-def test_every_code_of_the_bom_is_proven_or_refused(parts):
+def test_every_code_of_the_bom_is_proven_or_refused():
     """One list each, and no code of the board beside them. The lists name no code that is not on the board."""
     names = jp.pin_names(PCB.with_suffix(".kicad_sch"))
-    used = {names[row["Designator"]][2] for row in parts[1]}
+    used = {code for _, _, code in names.values()} - {""}
     seen, equal, refused = set(jlc_angles.SEEN), set(jlc_angles.SYMMETRIC), set(jlc_angles.NOT_SEEN)
     assert seen | equal | refused == used
     assert not seen & equal and not seen & refused
@@ -229,7 +229,7 @@ def test_what_was_seen_is_what_the_record_of_the_preview_says():
     row = lambda start: set(re.findall(r"\b[A-Z]+[0-9]+\b", next(line for line in text.splitlines() if line.startswith("| " + start)).split("|")[2].split(":")[0]))  # noqa: E731
     marked = {names[ref][2] for ref in row("JLCPCB's own mark agrees") - {"ED11", "ED12"}}  # other codes on h15f
     oneway = {names[ref][2] for ref in row("No single pin 1 mark")}
-    assert len(marked) == 23 and len(oneway) == 2
+    assert len(marked) == 22 and len(oneway) == 2
     by = lambda how: {code for code, (kind, date, _) in jlc_angles.SEEN.items() if kind == how and date == "1 Jan 2027"}  # noqa: E731
     assert by("mark") == marked and by("one way") == oneway
     assert by("equal ends") == {names[ref][2] for ref in ("ED20", "ED8", "DP40")}

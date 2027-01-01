@@ -13,9 +13,9 @@ from test_hard_constraints_6l import moved
 
 SCH = rp.ROOT / "hardware" / f"{rp.SLUG}.kicad_sch"
 WHEN = datetime(2026, 12, 28, 10, 0, tzinfo=timezone.utc)
-PARTS = {"C1": ("100nF", "C_0201", "C1"), "C2": ("100nF", "C_0201", "C1"), "U1": ("H616", "BGA", "C9")}
-BOM = [{"Comment": "100nF", "Designator": "C1,C2", "Footprint": "C_0201", "LCSC Part #": "C1"},
-       {"Comment": "H616", "Designator": "U1", "Footprint": "BGA", "LCSC Part #": "C9"}]
+PARTS = {"C1": ("100nF", "C_0201", "C85923"), "C2": ("100nF", "C_0201", "C85923"), "U1": ("H616", "BGA", "C5365289")}
+BOM = [{"Comment": "100nF", "Designator": "C1,C2", "Footprint": "C_0201", "LCSC Part #": "C85923"},
+       {"Comment": "H616", "Designator": "U1", "Footprint": "BGA", "LCSC Part #": "C5365289"}]
 PLACES = {"C1": (120.0, -100.0, 90.0, "Top"), "C2": (121.0, -100.0, 0.0, "Bottom"), "U1": (140.0, -105.0, 270.0, "Top"), "TP1": (1.0, -1.0, 0.0, "Top")}
 
 
