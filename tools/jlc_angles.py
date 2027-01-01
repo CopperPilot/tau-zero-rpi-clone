@@ -30,7 +30,7 @@ HALF_TURN = {"C50311081", "C600583"}
 SEEN = {code: (how, date, what) for how, date, what, codes in (
     ("mark", "1 Jan 2027", "h15f", "C600583 C2798300 C22624 C5365290 C190862 C2845237 C1987384 C2870458 C3230039 C5187495 C2836598 C907837 C5210655 C136078 C15127 "
      "C113315 C5365289 C2940213 C5362158 C3662799 C130719 C130723"),
-    ("mark", "30 Dec 2026", "ANT1 on layout D, on the top: docs/fab/jlc-orientation.md. Not placed on h15f, no stock", "C50311081"),
+    ("mark", "1 Jan 2027", "ANT1 on the top, second upload of h15f. Before, on 30 Dec, on layout D: docs/fab/jlc-orientation.md", "C50311081"),
     ("one way", "1 Jan 2027", "h15f, opening outward, contacts on their lands", "C2682170 C165948"),
     ("equal ends", "1 Jan 2027", "h15f. Bidirectional clamp, drawn so between pins 1 and 2: TechPublic TPESD0P2RF-02LS p1", "C970028"),
     ("equal ends", "1 Jan 2027", "h15f. '1-Line Bi-directional TVS Diode': TECH PUBLIC AZ5825-01F p1", "C2905641"),

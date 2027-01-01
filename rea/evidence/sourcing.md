@@ -14,7 +14,7 @@
 
 - **One code was missing on that BOM: C114218, TF1, the microSD socket.** 0 at JLCPCB and 0 at LCSC, 5 needed. The gate `sourcing.bom` failed for this alone. TF1 is now C49260564; the gate has not been run on the changed BOM.
 - The other 83 codes covered the plan in all three columns.
-- **Thinnest:** C970028 (ED20 to ED27), 137 orderable for a plan of 44; C50311081 (ANT1), 40 for 5. Read both again right before the order.
+- **Thinnest:** C970028 (ED20 to ED27), 137 orderable for a plan of 44; C50311081 (ANT1), 40 for 5, on 1 Jan 2027 0 at 08:55 and 30 at 09:38. Read both again right before the order.
 - 79 of the codes are extended parts, each with a feeder fee.
 
 ## TF1
@@ -33,7 +33,7 @@ C114218 had shown 5 listed and 0 orderable at 06:29 the same day. **C49260564 is
 
 ## Replaced parts
 
-- ANT1 is C50311081 (Abracon) because C17531353 (Johanson) has no stock: 0 again at 08:27. It needs another matching network, R10 5.1 pF and CW29 2.2 nH. The values are calculated; the first board has to be tuned.
+- ANT1 is C50311081 (Abracon) because C17531353 (Johanson) has no stock: 0 again at 08:27. It needs another matching network, R10 5.1 pF and CW29 2.2 nH. The values are calculated; the first board has to be tuned. If C50311081 has no stock on the day of the order, the fallback is C43716014, the automotive grade of the same antenna: it fits, but its angle has not been seen, so it needs a new package, its checks and a review ([CHANGES.md](../../docs/fab/electrical/CHANGES.md#ant1-stays-c50311081-with-a-written-fallback-1-jan-2027-branch-fabant1-fallback)).
 - DP40 is C50980 on the BOM. The search for a narrower header is in [assembly.md](assembly.md).
 
 ## To fill in at the freeze
