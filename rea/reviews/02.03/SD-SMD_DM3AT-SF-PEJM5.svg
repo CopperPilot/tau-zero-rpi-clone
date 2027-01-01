@@ -69,7 +69,7 @@
 <text x="710" y="153">no conductive traces (maker)</text>
 <rect x="680" y="162" width="22" height="14" fill="none" stroke="#0a7d28" stroke-width="2.5" rx="7"/>
 <text x="710" y="173">pin 1</text>
-<text x="680" y="201" font-weight="bold">Source: Hirose EDC-325165-00-00</text>
+<text x="680" y="201" font-weight="bold">Source: Hirose EDC-325165-00-00, drawing of C114218</text>
 <text x="680" y="220">Pad 1: ours 0.700 x 1.200, theirs 0.700 x 1.200</text>
 <text x="680" y="239" font-weight="bold">largest edge difference 0.000; centres within 0.000 mm</text>
 <text x="680" y="258">Mask opening past the land: +0.000</text>
@@ -79,7 +79,10 @@
 <text x="680" y="331">not given, heel not given, side -0.175 / -0.039</text>
 <text x="680" y="350">Stack against IPC: no published least</text>
 <text x="680" y="369">Note: Hatched: no conductive traces (Hirose). The</text>
-<text x="680" y="385">board&#x27;s copper there is listed in the index</text>
-<text x="680" y="404">Copper in the hatched areas: via GND, 0.16 mm2</text>
-<text x="680" y="423" font-weight="bold">Result: fits</text>
+<text x="680" y="385">board&#x27;s copper there is listed in the index. The part</text>
+<text x="680" y="401">fitted is C49260564, the (21): no drawing of it was</text>
+<text x="680" y="417">found, the land is the sister part&#x27;s</text>
+<text x="680" y="436">Copper in the hatched areas: via GND, 0.16 mm2</text>
+<text x="680" y="455" font-weight="bold">Result: land taken from the sister part C114218, not</text>
+<text x="680" y="471" font-weight="bold">proven for this version</text>
 </svg>

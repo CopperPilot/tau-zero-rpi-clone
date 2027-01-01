@@ -1,8 +1,8 @@
 # Findings of the second reader on 02.03
 
-**NOT SIGNED.** Read on h12b (md5 1b384b66453dce36730cd495c8ae3e21) and again on the rehearsal board h14 (md5 43e7134c15531fd5d3220aa7164365e2, fab/trial-h14 01bd302), 30 Dec 2026. Every number is in [index.md](index.md) and its drawings, which `tools/land_overlays.py` writes again on the final board. This page is written by hand. All numbers in mm.
+**NOT SIGNED.** Read on h12b (md5 1b384b66453dce36730cd495c8ae3e21) and again on the rehearsal board h14 (md5 43e7134c15531fd5d3220aa7164365e2, fab/trial-h14 01bd302), 30 Dec 2026, and on the release board h15f (md5 1980e4c392baadc932a66b8b8d022273, fab/release d4f81c7), 1 Jan 2027. Every number is in [index.md](index.md) and its drawings, which `tools/land_overlays.py` writes again on the final board. This page is written by hand. All numbers in mm.
 
-**No wrong land, number or view.** No land of any part changed between the two boards. Two doubts are left, one is cured:
+**No wrong land, number or view.** Three doubts are left (1, 3 and 4), one is cured (2). What changed from h14 to h15f is under "The release board".
 
 1. **U1 and UD1 have ball lands under IPC-7352's least.** Neither maker gives a land. The least is 25 % under the ball, second hand (see Sources).
    - UD1: 0.350 for a 0.50 ball, 30 % under it. Least 0.375, nominal 0.40.
@@ -12,6 +12,36 @@
 2. **Cured in h14: U2 and U61 had paste on 100 % of the exposed pad.** Now U2 has 4 windows of 0.66 x 0.66 (64 %), U61 has 12 of 0.85 x 0.90 (63 %).
 3. **DP40's housing stands 0.14 from UW1's body, before tolerances.** It lies over the outer 0.11 of UW1's pads 23 to 33, where solder stands. The nearest copper is 0.22 away.
    No short, but the header can sit tilted. Fit DP40 after UW1 and look at it on the first board.
+4. **TF1's land is not proven for the part we order.** That is C49260564, DM3AT-SF-PEJM5(21). No drawing of the (21) was found. The land is that of the sister part C114218, and it fits that drawing.
+   The first proof is the part itself on the first board.
+
+## The release board
+
+Against h14, by `tools/land_overlays.py`: 48 footprints, 263 parts, 0 faults. No land, mask or paste opening changed. Parts that are new or on another land:
+
+| Parts | Land | Result |
+|---|---|---|
+| RS10-14 (C295718), RW11-15 (C77623) | R_Yageo_RC0201 | Yageo's own land, the same series as the other resistors |
+| CS5, CS7, CS22 (C5140319), CS11, CS14, CP12 (C2981729), CS9, CS10 (C2169138) | C_0201_0603Metric_C335103 | Bodies +/-0.09. The land is inside Murata's range for that. CS9 and CS10: length 0.05 over Taiyo Yuden's own range, see below |
+| CS8 (C161457) | C_0201_0603Metric | Same body as the part before it |
+| TF1 (C49260564) | unchanged | not proven, point 4 |
+
+- Nearest copper between two parts: 0.13 (CC7.2 to HDMI1.20, both GND), 0.152 between different nets (ED20 to ED27), as on h14. The ten new resistors stand 0.20 apart.
+- Nearest other copper to a ball land: U1 0.1005, UD1 0.1015. JLCPCB asks 0.10.
+
+## CS9 and CS10: Taiyo Yuden's own land
+
+| | Gap | Length of a land | Width |
+|---|---|---|---|
+| **Ours**, C_0201_0603Metric_C335103 | 0.29 | **0.35** | 0.40 |
+| Taiyo Yuden, type 0603, reflow | 0.20 to 0.30 | 0.20 to 0.30 | 0.25 to 0.40 |
+| Murata, 0603M with +/-0.09 | 0.23 to 0.30 | 0.25 to 0.35 | 0.30 to 0.40 |
+
+- Source: Taiyo Yuden specification No. MLRME220S0228, 12 April 2023, for MSASL063AB5105KF1A01, page 20 (PDF page 21), "Recommended land dimensions", reflow: [LCSC copy](https://atta.szlcsc.com/upload/public/pdf/source/20230504/8603A8BB7D27D1CAA6DE5718788EC569.pdf). Specification MLRME220E0193 (2022) and an older catalogue (RS, 2008, type 063) give the same three ranges.
+- It is a sheet of the same series and case, not of our part MSASL063BC6474KFNB33. The LCSC sheet of our part (C2169138, 3 pages) has no land. The maker's product page links a land drawing (DXF) and a dimensions sheet; neither could be downloaded.
+- **Gap and width fit. Our land is 0.05 longer at the outer end.** In my view acceptable, for the signer to decide: the joint cannot miss the land, it only gets more solder. Taiyo Yuden calls its table examples "to prevent excessive solder amounts", because too much solder can crack the chip when the board bends.
+- Its table is for the case in general. It notes that the land may differ with the size tolerance of the product. That sheet's part has +/-0.05, ours +/-0.09.
+- The land before this one, C_0201_0603Metric, was further off: gap 0.18, length 0.46.
 
 ## UD1: what the memory makers say
 
@@ -27,7 +57,7 @@ Read from the public board files on 30 Dec 2026. Diameter of the land, and how f
 
 | Board | H616 land / mask | 96-ball DDR3 land / mask | Does it work? |
 |---|---|---|---|
-| **Ours, h12b** | 0.256 / 0 | 0.350 / 0 | - |
+| **Ours, h12b to h15f** | 0.256 / 0 | 0.350 / 0 | - |
 | YuzukiHD Chameleon, Gerber 2022-09-27, commit 611f6246 | **0.254** / +0.050 | **0.356** / +0.102 | On sale. README: DRAM tested |
 | Kononenko-K H616_DDR3, commit 94fe1071 | 0.350 / 0 | 0.400 / 0 | Boots Linux, no stress test (its author, issue 2) |
 | Olimex A64-OLinuXino Rev H, STMP157-OLinuXino-LIME2 Rev B1, commit 85eee9c1 | - | 0.400 / +0.050 | Olimex's released files |
@@ -47,7 +77,7 @@ Other notes:
 - Bogdan8266/h616-board (0.31 and 0.40) is untested by its own README, so it is no proof. MangoPi: no public board file found.
 - JLCPCB: BGA lands of 0.20 and up, 0.20 to 0.25 only with ENIG, 0.10 from land to track (0.09 at the least). U4, U5 and U9 have 0.20, so the board needs ENIG.
 
-Room on h12b if the lands grow, against JLCPCB's 0.10 from a BGA land to other copper (0.09 at the least):
+Room on h12b if the lands grow (not repeated on h15f), against JLCPCB's 0.10 from a BGA land to other copper (0.09 at the least):
 
 | Land | Balls that end under 0.10 | Balls that end under 0.09 |
 |---|---|---|

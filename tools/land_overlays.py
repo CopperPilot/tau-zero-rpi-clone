@@ -589,6 +589,8 @@ def report(pads, m, r, k):
         verdict = "fits"
     else:
         verdict = "accepted, see note"
+    if m.get("verdict") and not r["faults"]:
+        verdict = m["verdict"]
     t.append("*Result: " + verdict)
     return t, "; ".join(short), verdict
 

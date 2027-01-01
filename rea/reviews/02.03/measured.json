@@ -1,6 +1,6 @@
 {
  "board": "tau-zero-rpi-clone.kicad_pcb",
- "sha256": "c249a4e35dbbd6314a4e83b2c193ee75014dea7e5bda46c4e1fc77f4a219644f",
+ "sha256": "2888f5c49d30fc90aeaf704cd2a82243a3aa1477e1619029630c3fab4ae7bf13",
  "footprints": {
   "ANT-SMD_4P-L1.0-W0.5_2450AT07A0100001T": {
    "geometry": "41977dec8e59b61f",
@@ -49,8 +49,8 @@
   },
   "C_0201_0603Metric": {
    "geometry": "631c73579e6604d6",
-   "refs": "CD2-5 CD16 CE1 CP12-13 CP15 CS1-3 CS7-11 CS14 CS20 CW20-21 CW27-29",
-   "codes": "C62164 C76932 C85901 C170153 C190183 C272854 C285110 C326573 C541209 C1329438",
+   "refs": "CD2-5 CD16 CE1 CP13 CP15 CS1-3 CS8 CS20 CW20-21 CW27-29",
+   "codes": "C62164 C85901 C161457 C170153 C190183 C272854 C285110 C541209 C1329438",
    "file": "C_0201_0603Metric.svg",
    "difference": 0.085,
    "verdict": "accepted, see note",
@@ -58,11 +58,11 @@
   },
   "C_0201_0603Metric_C335103": {
    "geometry": "a7763735d73bf582",
-   "refs": "C3-4 C52 C55-57 CP11 CS12",
-   "codes": "C335103 C6204143",
+   "refs": "C3-4 C52 C55-57 CP11-12 CS5 CS7 CS9-12 CS14 CS22",
+   "codes": "C335103 C2169138 C2981729 C5140319 C6204143",
    "file": "C_0201_0603Metric_C335103.svg",
    "difference": 0.062,
-   "verdict": "fits",
+   "verdict": "fits Murata's range; CS9 and CS10: 0.05 longer than Taiyo Yuden asks, see note",
    "stack": "+0.075 / +0.134 / -0.215 / -0.100 / -0.072 / -0.013 / 0.035 / -: BELOW IPC least, with the maker's own land: heel -0.100 (pad 1), least +0.00"
   },
   "C_0402_1005Metric_C15525": {
@@ -94,7 +94,7 @@
   },
   "C_Murata_GRM033_KE14": {
    "geometry": "a087b8d124767967",
-   "refs": "C12 C42 C51 CC2 CC4-6 CC8 CD6-15 CH1 CP14 CP27 CS5 CS13 CS15-19 CU7 CW24 CW26",
+   "refs": "C12 C42 C51 CC2 CC4-6 CC8 CD6-15 CH1 CP14 CP27 CS13 CS15-19 CU7 CW24 CW26",
    "codes": "C85923 C170153",
    "file": "C_Murata_GRM033_KE14.svg",
    "difference": 0.057,
@@ -265,8 +265,8 @@
   },
   "R_Yageo_RC0201": {
    "geometry": "40bdd450d235e5c4",
-   "refs": "R4-10 R15 R19-20 R23 R32-33 R38-39 R42 R44-49 R52-56 RC1 RC3-5 RD1-6 RE1-2 RH2-4 RH6-7 RH12-15 RP1-7 RS1 RS3-4 RS7-9 RW9-10 RW21-22",
-   "codes": "C57784 C77623 C106224 C106225 C138135 C138163 C138165 C142018 C155737 C155745 C273283 C274341 C274346 C295780 C295785 C295786 C295794 C295802 C327390 C327392 C541189 C851667",
+   "refs": "R4-10 R15 R19-20 R23 R32-33 R38-39 R42 R44-49 R52-56 RC1 RC3-5 RD1-6 RE1-2 RH2-4 RH6-7 RH12-15 RP1-7 RS1 RS3-4 RS7-14 RW9-15 RW21-22",
+   "codes": "C57784 C77623 C106224 C106225 C138135 C138163 C138165 C142018 C155737 C155745 C273283 C274341 C274346 C295718 C295780 C295785 C295786 C295794 C295802 C327390 C327392 C541189 C851667",
    "file": "R_Yageo_RC0201.svg",
    "difference": 0.0,
    "verdict": "fits",
@@ -293,10 +293,10 @@
   "SD-SMD_DM3AT-SF-PEJM5": {
    "geometry": "6067be82ba53d553",
    "refs": "TF1",
-   "codes": "C114218",
+   "codes": "C49260564",
    "file": "SD-SMD_DM3AT-SF-PEJM5.svg",
    "difference": 0.0,
-   "verdict": "fits",
+   "verdict": "land taken from the sister part C114218, not proven for this version",
    "stack": "not given / not given / -0.175 / -0.039 / not given / -: no published least"
   },
   "SOD-323_L1.8-W1.3-LS2.5-RD": {
