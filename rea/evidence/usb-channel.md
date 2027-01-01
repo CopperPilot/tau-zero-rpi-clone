@@ -46,9 +46,9 @@ Assumed: edges of 300 or 500 ps, 1 to 10 pF in the SoC, 0.5 pF for an open conta
 | **h15f** Difference, at most, mm | 0.20 | 0.09 | 0.24 | 0.09 |
 | **h15f** Vias per line | 2 | 2 | 2 | 2 |
 | **h15f** Copper without GND on a neighbour layer, P / N, mm, short pieces at pads and vias added up | 1.5 / 1.8 | 2.2 / 1.5 | 0.4 / 0.4 | 0.5 / 0.4 |
-| **h15f** Impedance seen from the connector, 1 pF in the SoC, Ohm (target 90). The low end is the protection part and the pins | 66 to 91 | 63 to 91 | 70 to 91 | 73 to 91 |
-| **h15f** Sending over the template, mV | 29 | 36 | 30 | 29 |
-| **h15f** Receiving, worst and best, mV | 138, 155 | 138, 156 | 137, 154 | 136, 154 |
+| **h15f** Impedance seen from the connector, 1 pF in the SoC, Ohm (target 90). The low end is the protection part and the pins | 63 to 91 | 60 to 91 | 69 to 91 | 73 to 91 |
+| **h15f** Sending over the template, mV | 24 | 32 | 27 | 25 |
+| **h15f** Receiving, worst and best, mV | 137, 155 | 138, 155 | 136, 154 | 136, 154 |
 | **h15f** Time outside 70 to 110 Ohm with 10 pF, ps, lands included | **972** | **867** | 747 | 737 |
 
 - **h15f** Board: MD5 1980e4c392baadc932a66b8b8d022273, SHA-256 2888f5c49d30fc90aeaf704cd2a82243a3aa1477e1619029630c3fab4ae7bf13
