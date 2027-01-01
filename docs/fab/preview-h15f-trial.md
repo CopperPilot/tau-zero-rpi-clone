@@ -20,7 +20,19 @@
 | No mark and no polarity, in place (3) | C51, CS13, LW1 |
 | The dot is at the other end, not turned (2) | ED16, ED8: C2905641, whose data sheet calls it "1-Line Bi-directional TVS Diode", so the end does not matter ([jlc-orientation.md](jlc-orientation.md)) |
 | **OPEN (2)** | **TF1**: JLCPCB draws no body for C49260564. **ANT1**: not placed, C50311081 had no stock at 08:55 |
-| Outside the 50: JLCPCB draws a checker square instead of a body (5) | LP1, LP2, LP3 on the top, L2 and RE2 on the bottom. Seen by the reviewer in the two full views; RE2 identified by its place in the CPL. They have no direction, so no turn is open, but their fit on the lands was **not seen** |
+| Outside the 50: position seen, body not drawn (5) | LP1, LP2, LP3 on the top, L2 and RE2 on the bottom. JLCPCB draws a checker square instead of a body. Each square lies within 0.11 mm of its CPL position, on the right face; the next part beside RE2's square, CP27, is 0.93 mm away. Body size, angle and fit on the lands were **not seen**. The parts have no direction, so no turn is open |
+
+TF1 has the same checker square, 0.14 mm from its CPL position. These six are all: a search of both full views found no other. Picture: `/media/NG/tau-fab/jlc-work/h15f-checker/found.png` (SHA-256 `9ce960ce1a4a041087a003986a59b8ca854f47350d17eab6f9043f8577b96c50`), not in the repository. `result.txt` does not name the five.
+
+The fit of the five rests on the makers' recommended lands, not on the preview. The board's lands are the same in number, place and size:
+
+| Part | Maker's recommended lands | Lands on h15f |
+|---|---|---|
+| LP1, LP2, LP3 (C5122469) | Cybermax CMLO252010T, p1: 1.0 mm apart, 2.8 mm overall, 2.1 mm wide | 0.9 x 2.1 mm at -0.95 and +0.95 mm |
+| L2 (C24383011) | Abracon AOTA-B252010S, p3: 1.0 x 2.0 mm, 0.8 mm apart | 1.0 x 2.0 mm at -0.9 and +0.9 mm |
+| RE2 (C851667) | Yageo mounting guide V10, p4 table 1, 0201 reflow: 0.35 x 0.4 mm at -0.325 and +0.325 mm | 0.35 x 0.4 mm at -0.325 and +0.325 mm |
+
+The maker's figures stand in `land_patterns` of `rea/critical.json`. h15g's lands are compared with them again.
 
 So `rea/tau-zero-rpi-clone.jlc-preview.json` is not written from this, and the package row "Pin 1 seen in JLCPCB's preview" stays red.
 One line for each part: `/media/NG/tau-fab/jlc-work/h15f-preview/result.txt` (SHA-256 `8ff4f142a95b3ddc8343a3d3059fb45b7935460abe1474a2659d2f7f7684db09`), 50 pictures in `parts/` beside it. They are not in the repository. The mark of J1 is cut off in `parts/44-J1.png`; it stands in the full view `/media/NG/tau-fab/jlc-work/shots/h15f-top.png`, a triangle at pin 1. The reviewer looked at all 50 pictures and both full views and finds the same 31 marks.
