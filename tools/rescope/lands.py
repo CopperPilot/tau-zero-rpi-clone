@@ -14,12 +14,14 @@ from scipy.sparse.linalg import spsolve
 
 from rea_hardware import quasitem as qt
 from rea_hardware.gates import dc_drop
+from rea_hardware.gates.reference import filled_planes
 
 if __package__:
     from . import channel as ch
 else:
     import channel as ch
 
+LOOK = 1.5                                                       # mm beyond a land in which its opening must end
 REACH, HIGH, END = 1.3, .15, .03                                 # mm; END: the field at each end of a land, about .4 of the prepreg
 TAIL = {"HDMI1": .15, "TYPEC1": .25, "TYPEC2": .25, "J1": .2}    # mm. HDMI1 by its drawing, the others assumed
 
@@ -111,13 +113,37 @@ def of(board, p, mate, wide=(), opening=None):
     return *(share * q + (1 - share) * p for p, q in zip(whole, open_)), far - near
 
 
+def opening_under(land, plane):
+    """(x0, y0, x1, y1) of the rectangular opening of the plane under a land, None for a whole plane. A hole of another shape (round a via) counts as
+    plane, which gives the land more capacitance than it has."""
+    x0, y0, x1, y1 = land.bounds
+    area = sh.box(x0 - LOOK, y0 - LOOK, x1 + LOOK, y1 + LOOK)
+    if not plane.intersects(land.centroid.buffer(LOOK)):
+        raise ValueError("no plane near the land")
+    holes = [h for h in sh.get_parts(area.difference(plane)) if h.intersection(land).area > .02 * land.area]
+    holes = [h for h in holes if h.area > .93 * sh.box(*h.bounds).area]
+    return max(holes, key=lambda h: h.intersection(land).area).bounds if holes else None
+
+
+def openings(board, root, nets):
+    """{"REF.PIN": opening} in the saved fill of the GND plane next to the lands of the nets. Lines that run over an opening are not in it."""
+    fills, out = filled_planes(root, "GND"), {}
+    for p in board.pads:
+        for outer, inner in ((0, 1), (-1, -2)):
+            if p.net in nets and p.ref != "U1" and p.on(board.stack.copper[outer]):
+                hole = opening_under(dc_drop.land_polygon(p), fills[board.stack.copper[inner]])
+                if hole:
+                    out[f"{p.ref}.{p.num}"] = hole
+    return out
+
+
 def shunts(board, fields, net, mate, skip, wide=()):
     """[(x, y, farad)] of the lands of a net off the end of the line, less the track inside them."""
     out = []
     for p in board.pads:
         if p.net != net or p.ref == "U1" or f"{p.ref}.{p.num}" in skip:
             continue
-        c, _, mm = of(board, p, mate, wide)
+        c, _, mm = of(board, p, mate, wide, getattr(fields, "openings", {}).get(f"{p.ref}.{p.num}"))
         land = dc_drop.land_polygon(p)
         track = sum(sh.LineString([t.a, t.b]).intersection(land).length * fields.alone(t.layer, t.w)[0] for t in board.tracks if t.net == net and p.on(t.layer) and t.length)
         out.append((p.x, p.y, max(0., c * (mm + 2 * END) - track)))
@@ -126,7 +152,7 @@ def shunts(board, fields, net, mate, skip, wide=()):
 
 def at_end(chain, board, p, mate, wide=()):
     """Puts land p, the connector end of the line, over its full length in place of the track inside it."""
-    c, l, mm = of(board, p, mate, wide)
+    c, l, mm = of(board, p, mate, wide, getattr(chain.fields, "openings", {}).get(f"{p.ref}.{p.num}"))
     a, b, x1, y1 = dc_drop.land_polygon(p).bounds
     line, f = chain.line, chain.f
     for k, step in enumerate(line.steps):
