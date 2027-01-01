@@ -27,7 +27,7 @@ GATES_NOT = {"board.critical": "runs through check_design.py", "board.prototype"
              "board.fit": "enclosure"}
 # Tests that look at the board in hardware/, found by recording which tests open it. The others try the checks themselves on planted boards
 LIMITS = ("test_pair_skew_keeps_the_old_limits", "test_spacing_to_other_groups_keeps_five_widths", "test_process_of_this_board")
-TESTS = ["test_antenna_loop_6l.py", "test_assembly_6l.py", "test_board_current.py", "test_bulk_place_6l.py", "test_bus.py", "test_cec_6l.py", "test_control_paths_6l.py", "test_converter_caps_6l.py",
+TESTS = ["test_antenna_loop_6l.py", "test_fab_limits_6l.py", "test_mark_owner_6l.py", "test_assembly_6l.py", "test_board_current.py", "test_bulk_place_6l.py", "test_bus.py", "test_cec_6l.py", "test_control_paths_6l.py", "test_converter_caps_6l.py",
          "test_critical_6l.py", "test_dram_caps_6l.py", "test_dram_clock_6l.py", "test_fitted_parts_6l.py", "test_header_6l.py", "test_j1_marks_6l.py", "test_lands_6l.py",
          "test_orientation_6l.py", "test_patterns.py", "test_power_6l.py", "test_process_6l.py", "test_radio_connections_6l.py",
          "test_reference.py", "test_rf_6l.py", "test_rf_neighbours_6l.py", "test_same_net_6l.py", "test_sd_plane_6l.py", "test_sd_protection_6l.py", "test_sections.py", "test_spec_6l.py",
