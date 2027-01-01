@@ -293,7 +293,7 @@ Simulated with `tools/rescope/startup_sim.py`, worst case: 8.2 uF left on +5V1, 
 - **What the dip does:** HDMI 5 V and the 5 V of J1 and the header share +5V1. They fall below their limits (4.8 V and 4.75 V) for 10 to 30 us, and a device there can restart. +5V, the SoC and the SD card do not see it. +5V1 stays at about 2.2 V or more, over the 1.8 V that U5 and U9 need. What C52, C3 and CH2 hold up behind the switches was not simulated.
 - **The references:** R1 has 10 uF (C5) directly on its 5 V input, R2 47 uF (C79) on the input shared with the board. Neither has a switch. R3 has no capacitor at the port. None has 120 uF. **Allwinner's guide has more:** 100 nF, 10 uF and an electrolytic of 220 uF at VBUS of each port, behind the switch SY6280 (G p13, section 1.11, printed 12). That is the case "behind U4" below.
 - **What a capacitor would do:** KEMET T520B157M006ATE035, 150 uF, 6.3 V, 35 mOhm, 3528 (C212682), on USB1_VBUS beside TYPEC2. It meets the rule for a load behind a cable, with nothing to spare.
-  It needs 3.5 x 2.8 mm. Its price: U4 then charges up to 180 uF at each attach. With the board at its absolute peak and 4.845 V at the plug, **+5V falls to 3.4 V and the board resets**; at 60 % of the peak it holds.
+  It needs 3.5 x 2.8 mm. Its price: U4 then charges up to 180 uF at each attach. With the board at its absolute peak and 4.845 V at the plug, **+5V falls to 3.4 V and the board resets**. With the copper of h15f that already happens at 60 % of the peak; at 50 % it holds (one-point model: holds at 60 %, falls at 70 %).
   On +5V1 it works as well, but a short on J1 then resets the board at 60 % load, where it survives now. TC allows it (up to 3000 uF, table 4-2).
 - **Decided 28 Dec: not fitted.** The rule protects the neighbours on a hub. Here a short dip on HDMI and J1 would be traded for a reset of the whole board. The limit is stated in README: plug the device into the adapter first, then the adapter into the board.
 - **Accepted by the owner on 29 Dec at this size:** at most 2.8 V, and at most 30 us over 330 mV. `startup_sim.py` ends with an error if a later calculation is worse.
@@ -364,7 +364,8 @@ Calculated, not measured. Two models that share no code: ours, `startup_sim.py` 
 
 - "Low": CP26 -20 % (80 uF), ceramics on +5V 48.4 uF (152 nominal), behind U8 69 (96) and behind U3 123 uF (145).
 - **0.06 V are left to 3.94 V, in a calculated model with assumed efficiencies.** The U8 of that corner stops only at 3.70 V. The one that stops at 3.94 V has 0.12 V over its own stop.
-- **At 70 % efficiency, outside the sweep:** 3.90 V for the U8 that stops at 3.70 V, so it goes on. 3.93 V for the one that stops at 3.94 V: it stops for a moment after 93 %. Both come up.
+- **At 70 % efficiency, outside the sweep, calculated again for h15f:** every one of the 3840 corners comes up, with up to seven starts of U8. One-point model: 3.90 V for the U8 that stops at 3.70 V, so it goes on; 3.93 V for the one that stops at 3.94 V: it stops for a moment after 93 %, in one corner. With a path of 45 or 60 mOhm instead of 36: 3.89 and 3.90 V, and U8 does not stop. Two-point model with the copper of h15f: 4.13 V, U8 does not stop.
+- **Copper of h15f (md5 1980e4c3):** the table is the one-point model, which takes +5V as one voltage. With the 35.3 mOhm of h15f between U6 and U8, and CP26 and U3 on the side of U8, the lowest voltage at U8 is 4.055 V, 0.115 V over 3.94 V; up to six starts, every corner up. The lower figure, 4.00 V, stays the one that counts. [STARTUP.md](STARTUP.md) has the copper and the output files.
 - An aged or cold CP26 of 60 uF, 5 to 70 mOhm, gives 3.97 V for a U8 that stops at 3.94 V, and 3.93 V for one that stops at 3.70 V. Neither stops, both come up.
 - **How often U8 starts depends on its hysteresis**, and the sheet gives no smallest one. With 4.32/3.94 V up to three starts, with 4.09/3.94 V up to six; four or more in 95 of the 960 corners of that chip. All come up, and none falls under 4.5 V after 93 %.
 - The old T490 is not better: 4.01 V with low capacitors, also every corner up.
@@ -380,7 +381,7 @@ Calculated, not measured. Two models that share no code: ours, `startup_sim.py` 
 
 The other loads: U3 needs 3.69 V, with an assumed highest resistance of its switch (the sheet has 110 mOhm typical only). U10 is specified from 3.3 V in, 1.5 V over its output. The dropout of the PMIC's 3.3 V output is not published.
 
-**Limits for the first board (BRINGUP 11.18, WAIVERS.md row 38):** +5V at least 3.94 V after it has passed 4.5 V, 20 of 20 starts end at 5.04 V nominal on +5V1. The number of starts of U8 is recorded, it is no limit. More than six, or a +5V1 that does not settle, is a finding.
+**Limits for the first board (BRINGUP 11.18, WAIVERS.md row 38):** +5V at least 3.94 V after it has passed 4.5 V, 20 of 20 starts end at 5.04 V nominal on +5V1. The number of starts of U8 is recorded, it is no limit. More than six, or a +5V1 that does not settle, is a finding. Inside the sweep, at 75 % efficiency, six is the most; seven is calculated only at 70 %. So seven starts on the first board point to a low efficiency and are recorded as a finding.
 
 **Hold-up: time from a pulled cable until +5V is under 3.47 V.**
 
