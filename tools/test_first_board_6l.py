@@ -183,6 +183,13 @@ def test_r4_06_stays_open_while_a_row_of_section_3_is_not_settled():
     assert "R9, first board" in rows_of_section_8()["6a"]
 
 
+def test_both_guides_keep_a_charger_away_from_typec2():
+    """Over U4's 6 V by estimate, and only the user can prevent it. The warning closes nothing: the row of TABLES stays open."""
+    for text in (README, BRINGUP):
+        line, = [x for x in text.splitlines() if x.startswith("**") and "Never" in x and "into TYPEC2.**" in x or x.startswith("**Never connect") and "to TYPEC2.**" in x]
+        assert all(word in line for word in ("charger", "cable that already has power", "PC", "ower goes only into TYPEC1", "no power for devices", "6 V at most"))
+
+
 def test_pwron_is_never_strapped_to_ground():
     """Over 6 s low switches the AXP313A off, and it stays off (REG1BH default 06H)."""
     assert not re.search(r"add a strap", BRINGUP + TABLES + README, re.I)
