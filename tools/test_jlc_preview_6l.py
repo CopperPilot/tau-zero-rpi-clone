@@ -286,6 +286,16 @@ def test_accepted_by_the_owner_is_not_seen(tmp_path):
     assert "OPEN: TF1 (C49260564): accepted by the owner, not seen" in jp.open_points(parts, cpl, bom, record, tmp_path)
 
 
+def test_parts_without_a_drawing_are_in_the_look_after_the_order():
+    """JLCPCB has no footprint for these codes, so no preview shows whether they lie a quarter turn off. Every part with one of them is named."""
+    names = jp.pin_names(PCB.with_suffix(".kicad_sch"))
+    refs = {ref for ref, (_, _, code) in names.items() if code in ("C5122469", "C24383011", "C851667", TF1)}
+    assert refs == {"LP1", "LP2", "LP3", "L2", "RE2", "TF1"}
+    read = lambda path, start, end: (t := (jp.ROOT / path).read_text())[(i := t.index(start)):t.index(end, i)]  # noqa: E731
+    for text in (read("README.md", "5. Choose **Confirm Parts Placement", "\n6. "), read("docs/rescope/CHECKLIST.md", "- [ ] R9.01", "\n")):
+        assert all(ref in text for ref in refs) and "end caps" in text
+
+
 def test_what_was_seen_is_what_the_record_of_the_preview_says():
     """docs/fab/preview-h15f-trial.md, 1 Jan 2027, by reference. ANT1 was not placed there; it was seen on 30 Dec 2026. TF1 has no picture."""
     import re

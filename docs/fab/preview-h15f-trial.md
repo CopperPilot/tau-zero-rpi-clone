@@ -20,7 +20,7 @@
 | No mark and no polarity, in place (3) | C51, CS13, LW1 |
 | The dot is at the other end, not turned (2) | ED16, ED8: C2905641, whose data sheet calls it "1-Line Bi-directional TVS Diode", so the end does not matter ([jlc-orientation.md](jlc-orientation.md)) |
 | **OPEN (2)** | **TF1**: JLCPCB draws no body for C49260564. **ANT1**: not placed, C50311081 had no stock at 08:55 |
-| Outside the 50: position seen, body not drawn (5) | LP1, LP2, LP3 on the top, L2 and RE2 on the bottom. JLCPCB draws a checker square instead of a body. Each square lies within 0.11 mm of its CPL position, on the right face; the next part beside RE2's square, CP27, is 0.93 mm away. Body size, angle and fit on the lands were **not seen**. The parts have no direction, so no turn is open |
+| Outside the 50: position seen, body not drawn (5) | LP1, LP2, LP3 on the top, L2 and RE2 on the bottom. JLCPCB draws a checker square instead of a body. Each square lies within 0.11 mm of its CPL position, on the right face; the next part beside RE2's square, CP27, is 0.93 mm away. Body size, angle and fit on the lands were **not seen**. The ends are equal, so half a turn does not matter. **A quarter turn was not seen** |
 
 TF1 has the same checker square, 0.14 mm from its CPL position. These six are all: a search of both full views found no other. Picture: `/media/NG/tau-fab/jlc-work/h15f-checker/found.png` (SHA-256 `9ce960ce1a4a041087a003986a59b8ca854f47350d17eab6f9043f8577b96c50`), not in the repository. `result.txt` does not name the five.
 
@@ -36,6 +36,23 @@ The maker's figures stand in `land_patterns` of `rea/critical.json`. h15g's land
 
 So `rea/tau-zero-rpi-clone.jlc-preview.json` is not written from this, and the package row "Pin 1 seen in JLCPCB's preview" stays red.
 One line for each part: `/media/NG/tau-fab/jlc-work/h15f-preview/result.txt` (SHA-256 `8ff4f142a95b3ddc8343a3d3059fb45b7935460abe1474a2659d2f7f7684db09`), 50 pictures in `parts/` beside it. They are not in the repository. The mark of J1 is cut off in `parts/44-J1.png`; it stands in the full view `/media/NG/tau-fab/jlc-work/shots/h15f-top.png`, a triangle at pin 1. The reviewer looked at all 50 pictures and both full views and finds the same 31 marks.
+
+## Resistors, capacitors and inductors along their lands
+
+Looked at on 1 Jan 2027, all 189 of h15f: **184 lie along their two lands, none of them a quarter turn off. 5 cannot be judged.** Two ways for each of the 184:
+
+- **Calculated:** the pads of JLCPCB's own library, turned by the angle in the CPL and mirrored for the bottom, against the line from pad 1 to pad 2 on the board. All within 1 degree.
+- **Seen:** the body in the two full views of the preview. LW1 (C2849424) is the weak case: its drawn body shows no end caps, so the picture alone would not prove it.
+
+**The 5:** LP1, LP2, LP3 (C5122469), L2 (C24383011) and RE2 (C851667). JLCPCB has no footprint for these codes, and a new preview will not change that. They are looked at in JLCPCB's placement picture after the order, like TF1: [README](../../README.md#for-the-order-four-routed-edges-10-mm-jlc06101h-1080b-enig), step 5.
+
+This says nothing about the size of the lands. For h15g it holds for every part whose row in the CPL and code in the BOM are the same. Pictures in `/media/NG/tau-fab/jlc-work/h15f-along/`, not in the repository:
+
+| File | SHA-256 |
+|---|---|
+| `sheet1.png` | `17ba82c2d444305d25b7a53993c7398588ada3e1bb4a811d1fd8fd5aff0f8c4c` |
+| `sheet2.png` | `66a317d8a2a4a1709c4945f95df17dd442512e2f6f046caa5aaa1eb68cb1546a` |
+| `axis.py`, the calculation | `1f3c410f3af3f6a9251119326437c68e3a54cfc479f5ecb55d7827952f9db6a1` |
 
 ## What counts for h15g
 

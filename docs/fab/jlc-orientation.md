@@ -7,11 +7,13 @@
 
 ## Every code needs a proof
 
-`cpl_angle()` in `tools/jlc_angles.py` gives an angle only to a code in one of two lists. Every other code stops the export, a new one too, and no CPL is left behind.
+`cpl_angle()` in `tools/jlc_angles.py` gives an angle only to a code in `SEEN`, `SYMMETRIC` or `OWNER`. Every other code stops the export, a new one too, and no CPL is left behind.
 
 - **`SEEN`:** seen in JLCPCB's preview, with the date. For ED8, ED16, ED20 to ED27 and DP40 the picture shows the body on its lands, and the two ends are equal by the maker's sheet.
-- **`SYMMETRIC`:** two equal ends by the maker's sheet. **What this does not prove:** if JLCPCB's drawing of such a code lay a quarter turn off, no check here would find it. So whoever looks at the preview also looks whether every resistor, capacitor and inductor lies along its lands.
-- **`NOT_SEEN`:** codes of the board that are refused until they were seen: C461221, C436349 and C49260564 (TF1).
+- **`SYMMETRIC`:** two equal ends by the maker's sheet. That says nothing about a quarter turn, and no check of the export would find one. **Looked at on h15f:** 184 of its 189 resistors, capacitors and inductors lie along their two lands, by JLCPCB's pads and by its picture ([record](preview-h15f-trial.md#resistors-capacitors-and-inductors-along-their-lands)). A new or changed part is looked at again.
+- **Quarter turn not seen, and it cannot be seen in the preview:** LP1, LP2, LP3 (C5122469), L2 (C24383011) and RE2 (C851667). JLCPCB has no footprint for them and draws a checker square. The owner looks at them in the placement picture after the order, with TF1.
+- **`OWNER`:** accepted by the owner, not proven. Only TF1 with C49260564, on the top, at 90 degrees, and only while his words of 1 Jan stand in [BRIEF.md](../BRIEF.md). He was told that the rotation is inferred; the 90 degrees are our figure. The row "Pin 1 seen in JLCPCB's preview" stays red for TF1.
+- **`NOT_SEEN`:** codes of the board that are refused until they were seen: C461221 and C436349.
 
 ## Parts without a mark in the preview
 | Layout | Parts | LCSC | Side | K | Best angle | Off at the best | Off at the next best | Pads compared |
