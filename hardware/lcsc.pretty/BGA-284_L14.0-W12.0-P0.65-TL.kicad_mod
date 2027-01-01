@@ -90,6 +90,17 @@
 	(solder_paste_margin 0.022)
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle
+		(center -7.58 -5.53)
+		(end -7.53 -5.53)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "9b00c230-d6db-4319-840d-04ce0d4dd639")
+	)
 	(fp_line
 		(start -7.3 -6.3)
 		(end -6.7 -6.3)
@@ -159,28 +170,6 @@
 		)
 		(layer "F.Fab")
 		(uuid "2d5a0192-bd4c-4f73-861b-13aad61e9504")
-	)
-	(fp_circle
-		(center -7.58 -5.53)
-		(end -7.53 -5.53)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill no)
-		(layer "F.SilkS")
-		(uuid "9b00c230-d6db-4319-840d-04ce0d4dd639")
-	)
-	(fp_circle
-		(center -7 -6)
-		(end -6.97 -6)
-		(stroke
-			(width 0.06)
-			(type solid)
-		)
-		(fill no)
-		(layer "F.SilkS")
-		(uuid "ceec919a-1f74-46e8-947b-e3af11488089")
 	)
 	(fp_poly
 		(pts

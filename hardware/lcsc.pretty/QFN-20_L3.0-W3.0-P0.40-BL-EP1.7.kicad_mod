@@ -3,6 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
+	(descr "Lands 0.25 mm wide for JLCPCB (Minimum SMD pad 0.25 x 0.25), the maker has 0.20; paste stays at the 0.20 width")
 	(property "Reference" "REF**"
 		(at 0 -5.407 0)
 		(layer "F.SilkS")
@@ -168,28 +169,6 @@
 		)
 		(layer "F.Fab")
 		(uuid "6e491664-b506-4ddf-a77a-d761de6a5c3a")
-	)
-	(fp_circle
-		(center -1.5 1.5)
-		(end -1.47 1.5)
-		(stroke
-			(width 0.06)
-			(type solid)
-		)
-		(fill no)
-		(layer "F.SilkS")
-		(uuid "dd265b31-9b90-4193-a55c-a9e5be057aca")
-	)
-	(fp_circle
-		(center -1.18 1.77)
-		(end -1.11 1.77)
-		(stroke
-			(width 0.15)
-			(type solid)
-		)
-		(fill no)
-		(layer "F.SilkS")
-		(uuid "347ccf52-9897-46a2-8973-4607c12c9498")
 	)
 	(fp_circle
 		(center -0.8 1.8)

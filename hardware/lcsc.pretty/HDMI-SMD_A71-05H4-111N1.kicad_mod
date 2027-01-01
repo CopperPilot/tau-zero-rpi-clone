@@ -3,6 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
+	(descr "Lands 0.25 mm wide for JLCPCB (Minimum SMD pad 0.25 x 0.25), the maker has 0.20; paste stays at the 0.20 width")
 	(property "Reference" "REF**"
 		(at 0 -6.825 0)
 		(layer "F.SilkS")

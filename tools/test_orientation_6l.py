@@ -21,7 +21,7 @@ def test_board_level_pin_one_marks():
     for row in manifest:
         dot = by_id[row["uuid"]]
         ref, number = row["ref"].split(".")
-        assert number in {"1", "A1"}
+        assert number == "A1B12" if ref.startswith("TYPEC") else number in {"1", "A1"}, ref  # contact A1 of a USB-C socket shares its land with B12
         part = fp[ref]
         layer = row["layer"]
         assert part.layer == layer + ".Cu", ref

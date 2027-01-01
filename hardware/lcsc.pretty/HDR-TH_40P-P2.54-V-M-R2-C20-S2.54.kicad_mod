@@ -130,17 +130,6 @@
 		(layer "F.SilkS")
 		(uuid "c480898a-6d9e-4ebf-816a-b544b30e41b8")
 	)
-	(fp_circle
-		(center -25.4 2.5)
-		(end -25.37 2.5)
-		(stroke
-			(width 0.06)
-			(type solid)
-		)
-		(fill no)
-		(layer "F.SilkS")
-		(uuid "6cb0000f-3f4e-438f-b77f-ba385036d465")
-	)
 	(fp_line
 		(start -25.4 -2.5)
 		(end 25.4 -2.5)

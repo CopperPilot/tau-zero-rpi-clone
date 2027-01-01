@@ -117,21 +117,21 @@
 		(start -0.14058 -0.51)
 		(end 0.14058 -0.51)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "2389d8d5-5de8-4a02-abeb-1c8f9c2ab9cc")
+		(uuid "e8d80a87-9303-4a09-b0b4-392a9f0466bb")
 	)
 	(fp_line
 		(start -0.14058 0.51)
 		(end 0.14058 0.51)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "4f76540c-69aa-4ad3-8615-98230805f53b")
+		(uuid "58ab5ed6-6b93-4ef0-9bdf-8f6da63e592a")
 	)
 	(fp_rect
 		(start -1.48 -0.73)

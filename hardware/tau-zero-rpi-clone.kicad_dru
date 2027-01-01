@@ -39,3 +39,20 @@
   (layer inner)
   (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type != 'Via'")
   (constraint hole_clearance (min 0.3mm)))
+
+# JLCPCB, "Pad to track clearance (1oz) 0.1mm ... Min. 0.09 mm locally for BGA pads": all six layers, the ball parts are U1, UD1, U4, U5 and U9.
+# These rules stand last, so they come before the wider ones above. RF50 keeps the 0.15 mm of its net class.
+(rule "pad_to_track"
+  (condition "A.Type == 'Pad' && B.Type == 'Track' && !A.memberOfFootprint('U1') && !A.memberOfFootprint('UD1') && !A.memberOfFootprint('U4') && !A.memberOfFootprint('U5') && !A.memberOfFootprint('U9') && !A.hasNetclass('RF50') && !B.hasNetclass('RF50')")
+  (constraint clearance (min 0.1mm)))
+# "Keep at least 0.09 mm clearance between soldermask openings and neighboring traces", read for fills too: U4's openings are 0.025 mm wider than the land.
+# Bound to the fills that ask for 0.09 themselves. A rule replaces the clearance of a zone, so the GND zones (0.20) must not match.
+(rule "mask_opening_to_fill"
+  (condition "A.Type == 'Pad' && B.Type == 'Zone' && B.NetName == '*USB1_VBUS' && A.memberOfFootprint('U4')")
+  (constraint clearance (min 0.12mm)))
+(rule "mask_opening_to_fill_ED3"
+  (condition "A.Type == 'Pad' && B.Type == 'Zone' && B.NetName == '*TYPEC1_VBUS' && A.memberOfFootprint('ED3')")
+  (constraint clearance (min 0.12mm)))
+(rule "land_to_fill_ED17"
+  (condition "A.Type == 'Pad' && B.Type == 'Zone' && B.NetName == '*LRADC' && A.memberOfFootprint('ED17')")
+  (constraint clearance (min 0.12mm)))
