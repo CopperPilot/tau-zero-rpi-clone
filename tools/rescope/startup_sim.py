@@ -144,21 +144,29 @@ ACCEPTED_DROOP = (2.8, 30.)
 CABLE = {"plugged in directly": (.06, 20e-9), "1 m cable": (.524, 1e-6)}
 
 
-def droop(spice, cable, lag=4e-6, bulk_uF=0, esr=.035, at_port=False, load="usb"):
+# Farad left at 5 V, least: tolerance, -15 % X5R, -5 % age, the maker's small-signal curve at bias. C46, C47, C49 (CL10A226MP8NUNE) 8.2 uF together;
+# C50, CC7, CU4 (CL05A106MP5NUNC) 1.03 uF each. CP27 100 nF: 24 nF, no curve of its maker at hand, taken is a Samsung 0201 of the same value. RC: 2.2 uF C307418.
+FIVE1, FIVE1_TYPICAL, CP27, TUNED = 11.3e-6, 19e-6, .024e-6, 8.2e-6     # TUNED: the response of U8 was set to TI's plot with this value and stays as it is
+RC_PORT = dict(farad=.40e-6, ohm=1.5)
+
+
+def droop(spice, cable, lag=4e-6, bulk_uF=0, esr=.035, at_port=False, load="usb", c=FIVE1, volt=4.95, top=2.6, ron=.034, rc=None):
     """The test load of USB 2.0 7.2.4.1 on TYPEC2 while VBUS is already on. Returns (dip of +5V1 in V, time in us that it is over 330 mV).
-    +5V1 has 8.2 uF left of its ceramics. U4 passes everything for 5 us and holds its highest limit then. load="step": U8 alone, 0.1 to 1 A."""
-    volt, c, idle = 4.95, 8.2e-6, .061 if load == "usb" else .1
+    U4 passes everything for 5 us (typical, no maximum published) and holds its highest limit then. load="step": U8 alone, 0.1 to 1 A.
+    top: most that U8 gives, estimated. ron: U4. rc: {farad, ohm} from USB1_VBUS to GND."""
+    idle = .061 if load == "usb" else .1
+    damper = f"Rq u q {rc['ohm']}\nCq q 0 {rc['farad']} ic={volt}" if rc else ""
     ohm, henry = CABLE[cable]
     bulk = f"Rb {'u' if at_port else 'e'} b {esr}\nCb b 0 {bulk_uF * 1e-6} ic={volt}" if bulk_uF else ""
     device = (f"Bd u x I=v(s)*(v(u)-v(x))/0.001\nRx x y {ohm}\nLx y d {henry} ic=0\nCd d 0 10u ic=0\nRd d 0 44\nRo x 0 1meg"
               if load == "usb" else "Bd e 0 I=v(s)*0.9")
-    gain = c / lag
+    gain = TUNED / lag
     d = spice.run(f"""* droop of +5V1
 * U8: proportional and integral part, one lag, 2.6 A at most
-Bi 0 i I=(v(ic)<2.6 || v(e)>{volt})?{gain / (4 * lag)}*({volt}-v(e))*1e-3:0
+Bi 0 i I=(v(ic)<{top} || v(e)>{volt})?{gain / (4 * lag)}*({volt}-v(e))*1e-3:0
 Ci i 0 1m ic={idle}
 Ri i 0 1g
-Bc 0 ic I=min(2.6,max(0,v(i)+({volt}-v(e))*{gain}))
+Bc 0 ic I=min({top},max(0,v(i)+({volt}-v(e))*{gain}))
 Rc ic 0 1
 Cl ic 0 {lag / 2} ic={idle}
 B8 0 e I=v(ic)
@@ -166,11 +174,12 @@ C8 e 0 {c} ic={volt}
 Bb e 0 I={idle}
 {bulk}
 Vh h 0 pwl(0 0 0.02m 0 0.0201m 1 0.025m 1 0.0251m 0)
-B4 e u I=min((v(h)>0.5)?200:0.99,max(0,(v(e)-v(u))/0.034))
-Cu u 0 0.1u ic={volt}
+B4 e u I=min((v(h)>0.5)?200:0.99,max(0,(v(e)-v(u))/{ron}))
+Cu u 0 {CP27} ic={volt}
 Ru u 0 1meg
 Vs s 0 pwl(0 0 0.02m 0 0.02001m 1)
 {device}
+{damper}
 .options reltol=1e-3 method=gear
 .tran 0.02u 0.4m 0 0.02u uic
 .end""", ("time", "e"))
@@ -265,7 +274,8 @@ def start_faults(rows):
 
 
 LAGS = 2e-6, 4e-6
-DROOP = {"as it is": {}, "120 uF, 35 mOhm on +5V1": dict(bulk_uF=120), "120 uF, 35 mOhm behind U4": dict(bulk_uF=120, at_port=True)}
+SPREAD = [dict(c=c, volt=volt, top=top, ron=ron) for c in (FIVE1, FIVE1_TYPICAL) for volt in (4.95, 5.2) for top in (2.1, 2.6) for ron in (.028, .034)]     # ron: .034 typical at 25 C, .028 assumed for a cold or good part
+DROOP = {"as it is": {}, "2.2 uF and 1.5 Ohm behind U4": dict(rc=RC_PORT), "120 uF, 35 mOhm on +5V1": dict(bulk_uF=120), "120 uF, 35 mOhm behind U4": dict(bulk_uF=120, at_port=True)}
 
 
 def solve(spice, name):
@@ -301,10 +311,11 @@ def main():
     built = {}
     for cable in CABLE:
         for name, kw in DROOP.items():
-            got = [droop(spice, cable, lag, **kw) for lag in LAGS]
+            got = [droop(spice, cable, lag, **kw, **x) for lag in LAGS for x in (SPREAD if "120" not in name else [{}])]
+            volts, times = zip(*got)
             if not kw:
-                built |= {f"USB hot-plug, {cable}, response of U8 {lag * 1e6:.0f} us": row for lag, row in zip(LAGS, got)}
-            print(f"USB hot-plug, {cable}, {name}: dip {got[0][0]} to {got[1][0]} V, over 330 mV for {got[0][1]} to {got[1][1]} us")
+                built[f"USB hot-plug, {cable}"] = max(volts), max(times)
+            print(f"USB hot-plug, {cable}, {name}: dip {min(volts)} to {max(volts)} V, over 330 mV for {min(times)} to {max(times)} us")
     rows = sweep(spice)
     for name in SWEEP["caps"]:
         some = [r for r in rows if r["corner"]["caps"] == name and r["dip"] is not None]
