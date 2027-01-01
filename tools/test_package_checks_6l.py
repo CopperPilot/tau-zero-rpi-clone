@@ -2,8 +2,10 @@
 import copy
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 import shutil
+import subprocess
 import zipfile
 
 import pytest
@@ -288,3 +290,17 @@ def test_a_supplier_record_turned_by_180_degrees_is_found():
         for turn in (90, 180, 270):
             assert [e.split(":")[0] for e in rp.turn_errors(good | {ref: (angle + turn) % 360}, places, codes)] == [ref]
     assert list(rp.turn_errors({"U9": 0}, places, codes))
+
+
+def test_the_date_in_the_files_is_that_of_the_hardware_alone(tmp_path, monkeypatch):
+    """A signature, a page or a merge after the export leaves the checksums of the Gerbers as they were. A change under hardware/ does not."""
+    def commit(name, when):
+        (tmp_path / name).parent.mkdir(exist_ok=True)
+        (tmp_path / name).write_text(str(when))
+        for args in (["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "t"]):
+            subprocess.run(["git", "-C", str(tmp_path), *args], check=True, env={**os.environ, "GIT_COMMITTER_DATE": f"{when} +0000", "GIT_AUTHOR_DATE": f"{when} +0000"})
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    monkeypatch.setattr(rp, "ROOT", tmp_path)
+    for name, when, seen in (("hardware/b", 1700000000, 1700000000), ("rea/r", 1700000100, 1700000000), ("docs/d", 1700000200, 1700000000), ("hardware/b", 1700000300, 1700000300)):
+        commit(name, when)
+        assert rp.commit_time().timestamp() == seen

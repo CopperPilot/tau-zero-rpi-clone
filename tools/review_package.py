@@ -6,7 +6,7 @@ Writes NEW_DIR/fab: Gerber zip with drill files and the impedance table, BOM, CP
 every check. All files are written even when a check fails, then NEW_DIR/HOLD.txt says so and the exit code is 1. The export runs twice, and
 both must have identical checksums (--once skips that and is itself a failure). Nothing in the repository is changed, fab/ included.
 
-Dates inside the files are set to the date of the last commit of hardware/ or rea/. KiCad writes the colour records of a STEP file in random
+Dates inside the files are set to the date of the last commit of hardware/, so a signature or a page in rea/ does not change the Gerbers. KiCad writes the colour records of a STEP file in random
 order, so they are sorted. Nothing else is altered after KiCad wrote it.
 Rotations: rea/tau-zero-rpi-clone.jlc-pads.json records supplier pads per part. The face of a part is taken from the board, since that file
 was written for another layout. A part without a record keeps KiCad's angle. tools/jlc_angles.py then turns the angles to those that JLCPCB
@@ -236,7 +236,7 @@ def supplier_angles(work, pcb):
 # ---------------------------------------------------------------- files
 
 def commit_time():
-    run = subprocess.run(["git", "-C", str(ROOT), "log", "-1", "--format=%ct", "--", "hardware", "rea"], capture_output=True, text=True)
+    run = subprocess.run(["git", "-C", str(ROOT), "log", "-1", "--format=%ct", "--", "hardware"], capture_output=True, text=True)
     if run.returncode or not run.stdout.strip():
         raise ValueError("Not a git checkout, the date of the commit is unknown")
     return datetime.fromtimestamp(int(run.stdout), timezone.utc).replace(microsecond=0)
