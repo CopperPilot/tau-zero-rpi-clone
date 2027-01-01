@@ -284,3 +284,46 @@ For A to D I accept that a bad result could cost the first boards. No further pr
 These answers close only the points named here. Your planned questions 5b, 15 and 16, row 30, and the Wi-Fi loss while HDMI runs at 720p60 (not the picture, which is Q4) stay open until I answer them. Send them in one letter with h15's figures, each with your recommendation and what happens if I say no.
 
 Then update the matching rows in TABLES.md, CHECKLIST.md, WAIVERS.md and BRINGUP.md. No reply needed beyond your usual status updates.
+
+## Owner decisions, 1 Jan
+
+Owner answers of 1 Jan to your third letter (sent 05:27, docs/fab/OWNER-LETTER-3.md; numbers are the letter's), plus points F to I, which came up since. The goal and the rest of the brief stay as they are. Don't stop or restart running work for this. Add this text word for word to docs/BRIEF.md under "Owner decisions, 1 Jan", and carry it into fab/release.
+
+A. Questions 1, 3, 4, 5 and 9: yes. They can't be proven on paper, so they are proven on the first boards. They move to R9 and don't block R1–R8, each with a BRINGUP.md step, a stop limit and a fallback. I accept that a bad result could cost the whole first batch. No more boards are ordered until these tests pass.
+- Q1: processor, system, memory and 1.8 V supplies under load steps.
+- Q3: hold time of SD card and Wi-Fi.
+- Q4: ground slots under SD D0 and D1, and the two I2C2 lines on In3.
+- Q5: missing ground beside Wi-Fi line D2. If the measured peak is too high, try larger series resistors first, as BRINGUP.md 11.16 says. Wi-Fi is switched off only if that doesn't help.
+- Q9: my acceptance of the memory timing also covers 50 and 55 ohm.
+
+B. Question 2, ground vias beside the memory lines: accepted as they are. No rerouting of the memory for this.
+
+For Q2, Q4 and Q5 I accept the values in the letter, compared at the letter's rounding: number and distance of vias, lengths without ground, calculated margins, set-up times and voltage peaks. The final board may not be worse. If h15g is worse on one of them, first try to cure it before freezing. If that fails, tell me the figure and ask, and keep working on everything else meanwhile.
+
+C. Question 6, microSD socket C49260564: accepted. I will order with "Confirm Parts Placement: Yes" and "Do not confirm automatically", and check the socket in JLCPCB's picture before production. Put what I must see there into the README order steps. My check belongs to R9.01 and doesn't block R1–R8.
+
+D. Question 7, 26 parts near the board edge: accepted, if JLCPCB confirms it in writing. This is a condition for the order (R9.01), not for R1–R8. I will send JLCPCB texts A and B myself and pass on the answers. If JLCPCB says no to either, ask me. If h15g changes a number in the texts, tell me.
+
+E. Question 8, weaker Wi-Fi at 720p60: accepted as a stated limit. The README advises 1080p60, or a Wi-Fi channel outside 7 to 10. Keep the README's finer channel advice.
+
+F. USB data lines on USB-C 1 and USB-C 2. For these two ports this replaces my USB answer of 30 Dec (second set, point A, Q3). The other two USB ports keep that answer. The USB addendum to letter 3 is no longer needed.
+- Use the fix that calculates best on h15g. The choice of chip and copper changes is yours.
+- Before ordering, both ports must calculate inside 800 ps on the final board as drawn, with 10 pF in the processor, 0.5 pF at an open USB-C contact and the worst of your three pulse shapes. The signal margin must be positive.
+- Results outside 800 ps under harsher assumptions, such as 1.0 pF at the contact or the spread of production, I accept as not proven. State them in TABLES.md. The USB test on the first board decides (R9.23). Ask me about USB again only if the condition above fails.
+
+G. USB-C 2 and a live cable plugged in by mistake (U4, 6 V maximum): make one attempt at a damping capacitor with a resistor.
+- It goes in only if it fits without moving another part, lowers the calculated live-cable peak, doesn't raise the static-discharge peak, and breaks no other limit. USB-C 2's supply must still fall below 0.8 V within 650 ms of unplugging (USB-C tVBUSOFF), calculated with R49 alone, because U4's own discharge isn't certain. Try it before h15g is frozen; if it isn't ready by then, leave it out.
+- With or without it, I accept the remaining live-cable risk, with the "PWR" and "USB" labels and the README warning. List it in the README as a known limit. If a label can't be placed so that it reads clearly, ask me.
+- A static discharge on that supply pin is not covered by this answer.
+
+H. h15g is the last layout round. Until you freeze it, keep fixing what its checks find, in as many builds as that takes (d4, d5 and so on). After that, only these reopen the layout: a broken JLCPCB limit, a wrong connection, a broken hard constraint, a required check that fails and that I haven't accepted, or a function that is calculated not to work. If a calculation or an assumption turns out to be wrong, correct it first; the corrected result counts. A harsher assumption without a source doesn't reopen it. Anything else you find goes on a list for me, with the risk in plain words. Give me this list before I order; I decide on it then. This doesn't remove or loosen any check.
+
+I. Order options.
+- Edge rails: JLCPCB removes them. Quote it that way.
+- Quote 5 assembled boards, and also 5 bare boards with only 2 of them assembled, if JLCPCB offers that. Still no cart, order or payment.
+
+For the definition of done and the final check by a fresh sub-agent, the points accepted in A to G count as closed by the owner within the limits given here, even if an automatic check stays red only because of them. Report them as "accepted by the owner, not proven", never as passed. Don't loosen any check to turn it green. Every other check must still pass.
+
+Then update the matching rows in TABLES.md, CHECKLIST.md, WAIVERS.md, COMMON_ROWS.md, BRINGUP.md and the README. Continue with h15g, the full release run, the JLCPCB preview and quote, and the final check. No reply needed beyond your usual status updates.
+
+- I also accept the risk of a static discharge on that supply pin, at the values you calculated (17 to 23 V). List it in the README as a known limit.
