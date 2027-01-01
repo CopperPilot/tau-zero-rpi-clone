@@ -25,7 +25,7 @@ The best angle is the one of the rule for all 22 placements. TF1 was C114218 the
 
 **C117562** (RClamp0502A, ED11 and ED12 since 29 Dec, both layouts): the best angle is 270 - K, a quarter turn more than C15999 before it. 0.056 mm off, the other three angles 1.33 mm or more. **Seen in the assembly preview** of h14 on 30 Dec: the pin 1 mark on our pad 1, both parts.
 
-**C50311081** (Abracon AANI-CH-0070-T, ANT1 since 30 Dec): **half a turn more than the rule**, on both faces (`HALF_TURN`). C17531353 before it had none. 0.046 mm off with pin 1 on pin 1. The land looks the same after half a turn, so only the pad numbers show it: with the old angle the feed is on GND. **Seen in the assembly preview** of layout D on 30 Dec: K 270, CPL 90, the pin 1 mark on our pad 1 at the feed. The bottom is by geometry.
+**C50311081** (Abracon AANI-CH-0070-T, ANT1 since 30 Dec): **half a turn more than the rule**, on both faces (`HALF_TURN`). C17531353 before it had none. 0.046 mm off with pin 1 on pin 1. The land looks the same after half a turn, so only the pad numbers show it: with the old angle the feed is on GND. **Seen in the assembly preview** of layout D on 30 Dec: K 270, CPL 90, the pin 1 mark on our pad 1 at the feed; again on 1 Jan 2027 with the files of h15f ([record](preview-h15f-trial.md)). The bottom is by geometry.
 
 **C43716014** (Abracon AANI-CH-0070-Q-T, fallback for ANT1, not on the BOM): **angle not seen**, [below](#ant1-fallback-c43716014-angle-not-seen).
 

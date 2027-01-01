@@ -19,7 +19,8 @@
 | On its lands, but the picture shows no pin 1 (9) | ED20, ED21, ED22, ED23, ED24, ED25, ED26, ED27, DP40. Their angle rests on JLCPCB's library footprints, see [jlc-orientation.md](jlc-orientation.md) |
 | No mark and no polarity, in place (3) | C51, CS13, LW1 |
 | The dot is at the other end, not turned (2) | ED16, ED8: C2905641, whose data sheet calls it "1-Line Bi-directional TVS Diode", so the end does not matter ([jlc-orientation.md](jlc-orientation.md)) |
-| **OPEN (2)** | **TF1**: JLCPCB draws no body for C49260564. **ANT1**: not placed, C50311081 had no stock at 08:55. It had stock again at 09:38 and stays on the BOM. The fallback C43716014 was tried at 09:15: placed, but without a body and without pin 1 ([record](jlc-orientation.md#ant1-fallback-c43716014-angle-not-seen)) |
+| **Seen in a second upload (1)** | **ANT1**, C50311081: not placed in the first one, since it had no stock at 08:55. Uploaded again with the same two files at 09:52, picture of 09:55 IST: on the top at 90, body drawn, JLCPCB's pin 1 mark on our pad 1 at the feed, away from the board edge. Picture, not in the repository: `/media/NG/tau-fab/jlc-work/h15f-ant1r/ANT1.png` (SHA-256 `7d070a37ebabf08e5f12d282f4d52b39a08e29596e740491c41c81b915ee0530`), full view `top.png` (`9107de1dae909e900ea2d0c8621ad6c5bd0b7058d4bfd6345af3c6411e58325d`). Stock then 33, 30 orderable. The fallback C43716014 stays without an angle ([record](jlc-orientation.md#ant1-fallback-c43716014-angle-not-seen)) |
+| **OPEN (1)** | **TF1**: JLCPCB draws no body for C49260564 |
 | Outside the 50: position seen, body not drawn (5) | LP1, LP2, LP3 on the top, L2 and RE2 on the bottom. JLCPCB draws a checker square instead of a body. Each square lies within 0.11 mm of its CPL position, on the right face; the next part beside RE2's square, CP27, is 0.93 mm away. Body size, angle and fit on the lands were **not seen**. The parts have no direction, so no turn is open |
 
 TF1 has the same checker square, 0.14 mm from its CPL position. These six are all: a search of both full views found no other. Picture: `/media/NG/tau-fab/jlc-work/h15f-checker/found.png` (SHA-256 `9ce960ce1a4a041087a003986a59b8ca854f47350d17eab6f9043f8577b96c50`), not in the repository. `result.txt` does not name the five.
@@ -45,7 +46,7 @@ Decided by the coordinator on 1 Jan 2027:
 2. If ANT1 changes, ANT1 and its matching parts are looked at again in h15g's preview. The rest carries over.
 3. Any other difference in BOM or CPL: that part is looked at again too.
 4. Upload, quote and DFM are done with h15g's files in any case. At least CP26, ED11, ED12, UW1, D17, U2, U61 and the parts whose lands h15g widens are then compared once more, and LP1, LP2, LP3, L2 and RE2 are looked at again.
-5. TF1 and ANT1 stay open until a picture shows them. Nothing carries over for them.
+5. TF1 stays open until a picture shows it. Nothing carries over for it. ANT1 was seen on h15f and carries over under rules 1 and 2.
 
 | | h15f | h15g |
 |---|---|---|
