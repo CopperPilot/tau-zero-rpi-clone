@@ -75,7 +75,7 @@ def test_the_shapes_of_the_board_are_read():
 
 def test_every_part_with_a_direction_has_to_have_a_mark(marks):
     """Ordered for h15g on 1 Jan: U9, Y3, ANT1, HDMI1, TYPEC1, TYPEC2. Those with a dot on h15f may not lose its record either. J1 is held by j1_marks.py."""
-    wanted = {"U9", "Y3", "ANT1", "HDMI1", "TYPEC1", "TYPEC2"} | {"ED7", "ED9", "ED10", "ED11", "ED12", "ED15", "ED17", "D1", "D2", "D17", "CP26", "U3", "U4", "U5", "U7"}
+    wanted = {"U9", "Y3", "ANT1", "HDMI1", "TYPEC1", "TYPEC2"} | {"ED7", "ED9", "ED10", "ED15", "ED17", "ED30", "D1", "D2", "D17", "CP26", "U3", "U4", "U5", "U7"}
     for ref in sorted(wanted):
         assert errors(legend_widths.check([m for m in marks if m[0] != ref]), "no pin 1 mark") == {ref}
 

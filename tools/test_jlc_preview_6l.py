@@ -122,29 +122,6 @@ def test_the_rule_of_the_cpl():
         assert jlc_angles.drawing_angle(jlc_angles.cpl_angle(k, "Bottom", "C1"), "Bottom") == k == jlc_angles.drawing_angle(k, "Top")
 
 
-def test_the_quarter_turn_of_the_usb_clamps():
-    """RClamp0502A, ED11 and ED12: JLCPCB's library footprint has its pads along x, ours along y. Only one of the four CPL angles lays pad on pad."""
-    from pathlib import Path
-
-    from rea_hardware import sexpr as sx
-
-    # EasyEDA / JLCPCB library, C117562, SOT-666-6_L1.6-W1.2-P0.50-LS1.6-BL, mm, y down
-    theirs = {"1": (-.5, .749), "2": (0, .749), "3": (.5, .749), "4": (.5, -.749), "5": (0, -.749), "6": (-.5, -.749)}
-    land = sx.load(Path(jlc_angles.__file__).resolve().parents[1] / "hardware/libs/tau_zero.pretty/USBLC6-2P6_ST_SOT-666.kicad_mod")
-    ours = {sx.value(p): (sx.num(sx.child(p, "at"), 1), sx.num(sx.child(p, "at"), 2)) for p in sx.children(land, "pad")}
-
-    def off(k, cpl):
-        """Largest distance of a pad on the bottom: both drawings mirrored in y, then turned."""
-        at = lambda pads, n, angle: complex(pads[n][0], -pads[n][1]) * (-1j) ** (angle // 90)
-        return max(abs(at(ours, n, k) - at(theirs, n, int(jlc_angles.drawing_angle(cpl, "Bottom")))) for n in theirs)
-
-    assert ours.keys() == theirs.keys()
-    for k in (0, 90, 180, 270):
-        right = jlc_angles.cpl_angle(k, "Bottom", "C117562")
-        assert right == (270 - k) % 360 and off(k, right) < .06
-        assert all(off(k, other) > 1.3 for other in (0, 90, 180, 270) if other != right)
-
-
 def test_the_half_turn_of_the_antenna():
     """ANT1, Abracon C50311081: JLCPCB's library footprint has the feed where ours has GND. The other angle would connect the feed to GND."""
     from pathlib import Path
@@ -184,10 +161,32 @@ def test_the_half_turn_of_the_polymer_capacitor():
             assert jlc_angles.cpl_angle(k, face, "C600583") == (jlc_angles.cpl_angle(k, face, "C696794") + 180) % 360
 
 
-@pytest.mark.parametrize("face,code", [("Top", "C2870458"), ("Top", "C117562"), ("bottom", "C1"), ("", "C1"), ("Bottom", ""), ("Bottom", None)])
+@pytest.mark.parametrize("face,code", [("Top", "C2870458"), ("bottom", "C1"), ("", "C1"), ("Bottom", ""), ("Bottom", None)])
 def test_no_angle_without_evidence(face, code):
     with pytest.raises(ValueError):
         jlc_angles.cpl_angle(0, face, code)
+
+
+@pytest.mark.parametrize("ref,code", [("ED11", "C1973332"), ("ED30", "C436349")])
+def test_a_new_clamp_has_no_angle_until_the_preview_was_seen(ref, code, tmp_path):
+    """New codes on h15g. Nobody has seen JLCPCB's drawing of them, so neither the rule nor the preview table nor the export may make up an angle."""
+    import review_package
+
+    for face in ("Top", "Bottom"):
+        with pytest.raises(ValueError, match=f"{code}.*not seen"):
+            jlc_angles.cpl_angle(0, face, code)
+        assert "not seen" in next(jp.wrong_angles([SimpleNamespace(ref=ref, face=face, code=code, kicad=0, angle=0)]))
+    cpl = tmp_path / "cpl.csv"
+    cpl.write_text(f"Designator,Mid X,Mid Y,Layer,Rotation\n{ref},1mm,1mm,Top,0\n")
+    with pytest.raises(ValueError, match=f"{ref}.*not seen"):
+        review_package.jlc_rule(cpl, [{"Designator": ref, "LCSC Part #": code}])
+    assert not cpl.exists()
+
+
+def test_only_the_supply_clamp_has_a_direction():
+    """Toshiba p7: either pin may be the line. TI table 4-1: pin 1 is the line."""
+    assert jp.symmetric("C1973332", {"1": "1", "2": "2"}, {"1", "2"})
+    assert not jp.symmetric("C436349", {"1": "IO", "2": "GND"}, {"1", "2"}) and "C436349" not in jp.SYMMETRIC
 
 
 def test_a_cpl_that_does_not_follow_the_rule_is_refused():

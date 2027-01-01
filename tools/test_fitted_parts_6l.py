@@ -22,7 +22,7 @@ def test_fitted_pin_and_land_tables():
     assert result.status == "PASS", result.findings
     diodes = {"ED2", "ED3", "ED4", "ED13", "ED14"}
     assert {k: row["matched"] for k, row in result.metrics["pin_tables"].items()} == {
-        "D17": 2, "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U9": 6, "U8": 10, "U10": 7, "L3": 2, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(diodes, 2),
+        "D17": 2, "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U9": 6, "U8": 10, "U10": 7, "L3": 2, "U7": 12, "UD1": 96, "UW1": 47, **dict.fromkeys(("ED11", "ED12", "ED28", "ED29", "ED30"), 2), "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(diodes, 2),
         "LP1": 2, "LP2": 2, "LP3": 2, "TF1": 14, "D1": 2, "D2": 2,
         "ED7": 10, "ED9": 10, "ED10": 10, "ED15": 10, "ED17": 10}
     socket = result.metrics["package_keepouts"]["TF1"]
@@ -36,7 +36,7 @@ def test_fitted_pin_and_land_tables():
         else:
             assert region["gap_mm"] >= .10
     assert diodes <= set(result.metrics["spacing_screen"]["evaluated_refs"])
-    assert {"D17", "LP1", "LP2", "LP3", "U7", "UW1", "ED11", "ED12"} <= set(result.metrics["spacing_screen"]["evaluated_refs"])
+    assert {"D17", "LP1", "LP2", "LP3", "U7", "UW1", "ED11", "ED12", "ED28", "ED29", "ED30"} <= set(result.metrics["spacing_screen"]["evaluated_refs"])
     data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
     samsung = data["pin_tables"]["UD1"]["pins"]
     assert samsung["M7"] == dict(name="NC", kind="passive", net="DDR_A15")
@@ -84,20 +84,33 @@ def test_lot_prices_and_failing_retail_inventory():
         availability.check([row, row])
 
 
-def test_usb_dual_clamp_polarity_and_net_assignment():
+USB1_VBUS = "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS"
+
+
+def test_one_clamp_on_each_usb_c_line():
+    """Since h15g: one DF2B6M4SL on each data line, a TPD1E05U06 on USB1_VBUS. Its pin 1 is the line, turned round it conducts."""
     data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
-    for i, ref in enumerate(("ED11", "ED12")):
-        table = data["pin_tables"][ref]
-        assert (table["lcsc"], table["mpn"]) == ("C117562", "RClamp0502A")
-        pins = table["pins"]
-        assert pins["1"] == pins["6"] == dict(name="IO1", kind="passive", net=f"USB{i}_DM")
-        assert pins["3"] == pins["4"] == dict(name="IO2", kind="passive", net=f"USB{i}_DP")
-        assert pins["2"] == dict(name="GND", kind="passive", net="GND")
-        assert pins["5"]["name"] == "VCC"
-        assert pins["5"]["net"] == (None if not i else "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS")
-    drawing = data["land_patterns"]["Semtech RClamp0502A on the ST SOT-666 land"]
-    assert drawing["parts"] == {"ED11": "C117562", "ED12": "C117562"} and drawing["bottom_refs"] == "any"
-    assert drawing["lands"]["1"] == dict(at=[0.805, 0.5], size=[0.99, 0.30])
+    for ref, net in {"ED11": "USB0_DM", "ED28": "USB0_DP", "ED12": "USB1_DM", "ED29": "USB1_DP", "ED30": USB1_VBUS}.items():
+        table, last = data["pin_tables"][ref], ref == "ED30"
+        assert (table["lcsc"], table["mpn"]) == (("C436349", "TPD1E05U06DPYR") if last else ("C1973332", "DF2B6M4SL"))
+        assert table["pins"] == {"1": dict(name="IO" if last else "1", kind="passive", net=net), "2": dict(name="GND" if last else "2", kind="passive", net="GND")}
+    four = data["land_patterns"]["Toshiba DF2B6M4SL on the DFN0603-2 land"]
+    assert four["parts"] == dict.fromkeys(["ED11", "ED12", "ED28", "ED29"], "C1973332") and four["bottom_refs"] == "any"
+    assert four["lands"] == {"1": dict(at=[0, -.2], size=[.3, .25]), "2": dict(at=[0, .2], size=[.3, .25])}
+    one = data["land_patterns"]["TI DPY0002A"]
+    assert one["parts"] == {"ED30": "C436349"} and one["basis"] == "recommendation"
+    assert [one["lands"][n]["at"] for n in "12"] == [[-.35, 0], [.35, 0]] and all(x["size"] == [.3, .5] for x in one["lands"].values())
+    assert not any("RClamp0502A" in name for name in data["land_patterns"])
+
+
+def test_no_open_rail_pin_is_declared_any_more():
+    """ED11.5 was the only one. A single clamp has no rail pin."""
+    from rea_hardware.spec import Spec
+
+    import yaml
+
+    spec = Spec.model_validate(yaml.safe_load((parts.ROOT / "rea/spec.yaml").read_text()))
+    assert spec.electrical.open_rail_pins == []
 
 
 def test_cc_diodes_and_ground_returns():
