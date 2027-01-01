@@ -88,14 +88,14 @@ USB1_VBUS = "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS"
 
 
 def test_one_clamp_on_each_usb_c_line():
-    """Since h15g: one DF2B6M4SL on each data line, a TPD1E05U06 on USB1_VBUS. Its pin 1 is the line, turned round it conducts."""
+    """Since h15g: one Nexperia PESD5V0R1BSF on each data line, a TPD1E05U06 on USB1_VBUS. Its pin 1 is the line, turned round it conducts."""
     data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
     for ref, net in {"ED11": "USB0_DM", "ED28": "USB0_DP", "ED12": "USB1_DM", "ED29": "USB1_DP", "ED30": USB1_VBUS}.items():
         table, last = data["pin_tables"][ref], ref == "ED30"
-        assert (table["lcsc"], table["mpn"]) == (("C436349", "TPD1E05U06DPYR") if last else ("C1973332", "DF2B6M4SL"))
+        assert (table["lcsc"], table["mpn"]) == (("C436349", "TPD1E05U06DPYR") if last else ("C461221", "PESD5V0R1BSFYL"))
         assert table["pins"] == {"1": dict(name="IO" if last else "1", kind="passive", net=net), "2": dict(name="GND" if last else "2", kind="passive", net="GND")}
-    four = data["land_patterns"]["Toshiba DF2B6M4SL on the DFN0603-2 land"]
-    assert four["parts"] == dict.fromkeys(["ED11", "ED12", "ED28", "ED29"], "C1973332") and four["bottom_refs"] == "any"
+    four = data["land_patterns"]["Nexperia PESD5V0R1BSF on the DFN0603-2 land"]
+    assert four["parts"] == dict.fromkeys(["ED11", "ED12", "ED28", "ED29"], "C461221") and four["bottom_refs"] == "any"
     assert four["lands"] == {"1": dict(at=[0, -.2], size=[.3, .25]), "2": dict(at=[0, .2], size=[.3, .25])}
     one = data["land_patterns"]["TI DPY0002A"]
     assert one["parts"] == {"ED30": "C436349"} and one["basis"] == "recommendation"

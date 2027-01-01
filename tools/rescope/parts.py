@@ -61,8 +61,8 @@ def audit(root=ROOT, tables=ROOT / "rea/parts-6l.json"):
     # two-terminal leaded package proxy until supplier-specific DFM is available.
     sizes = {"D17": (1.8, 1.4), "U7": (1.6, 1.6), "UW1": (12, 12)}
     classes = {"D17": "SOT", "U7": "QFN", "UW1": "QFN"}
-    # Toshiba DF2B6M4SL p8, maximum body, long axis as the footprint. TI DPY0002A p34, maximum body
-    sizes.update(dict.fromkeys(USB_CLAMPS, (.35, .65)) | {"ED30": (1.1, .7)})
+    # Nexperia PESD5V0R1BSF p7, maximum body, long axis as the footprint. TI DPY0002A p34, maximum body
+    sizes.update(dict.fromkeys(USB_CLAMPS, (.325, .625)) | {"ED30": (1.1, .7)})
     classes.update(dict.fromkeys(USB_CLAMPS, "0201") | {"ED30": "0402"})
     # Nexperia SOD882. A custom name must never remove these devices from spacing checks.
     sizes.update(dict.fromkeys(SHUNTS, (1.0, .6)))

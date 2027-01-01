@@ -73,3 +73,54 @@ def test_the_ends_must_not_be_swapped_and_the_nets_must_fit():
     assert failed(seen) == {("1 +5V", "J1.1"), ("24 GND", "J1.24")}
     seen["j1"] = {}
     assert {("1 +5V", "J1.1"), ("24 GND", "J1.24")} <= failed(seen)
+
+
+def sockets():
+    """TYPEC1 and TYPEC2 side by side, a mounting hole left of TYPEC1."""
+    words = lambda name, ink: {**planted()["texts"][0], "text": name, "ink": [ink]}
+    return {"outline": [box(0, 0, 40, 20)], "j1": {},
+            "bodies": [{"ref": "TYPEC1", "face": "F", "drawn": [], "yard": [box(10, 0, 19, 7)]}, {"ref": "TYPEC2", "face": "F", "drawn": [], "yard": [box(24, 0, 33, 7)]}],
+            "openings": [*({"pad": f"{ref}.", "face": "F", "ink": [box(x, y, x + 2, y + 2)]} for ref, x, y in (("H1", 3, 2), ("H2", 36, 2), ("H3", 3, 16), ("H4", 36, 16))),
+                         {"pad": "TYPEC1.1", "face": "F", "ink": [box(10, 6, 11, 7)]}],
+            "texts": [words("PWR", box(11, 7.5, 14, 8.5)), words("USB", box(25, 7.5, 28, 8.5))]}
+
+
+def wrong(seen):
+    return {(mark, what) for mark, what, _, _, ok in j1_marks.judge_sockets(seen) if not ok}
+
+
+def test_the_two_usb_sockets_are_named_on_this_board():
+    """Power only into TYPEC1: both sockets look alike, so the words are on the board from h15g on."""
+    bad = [r for r in j1_marks.judge_sockets(j1_marks.read(j1_marks.BOARD)) if not r[-1]]
+    assert not bad, "\n".join(f"{mark}: {what}: {value} (limit: {limit})" for mark, what, limit, value, _ in bad)
+
+
+def test_good_socket_names_pass_and_swapped_ones_fail():
+    seen = sockets()
+    assert wrong(seen) == set()
+    one, two = seen["texts"]
+    one["ink"], two["ink"] = two["ink"], one["ink"]
+    assert wrong(seen) == {("PWR", "distance to TYPEC1"), ("USB", "distance to TYPEC2")}
+
+
+@pytest.mark.parametrize("change, what", [
+    ({"text": "POWER"}, "printed"), ({"face": "B", "mirrored": True}, "on the socket's face"), ({"height": .8}, "letters"), ({"ink": [box(20.2, 1, 23.2, 2)]}, "distance to TYPEC1"),
+    ({"ink": [box(6.5, 2, 9.5, 3)]}, "distance to a mounting hole"), ({"ink": [box(12, 5, 15, 6)]}, "under a part")])
+def test_a_spoiled_socket_name_fails(change, what):
+    seen = sockets()
+    seen["texts"][0].update(change)
+    assert ("PWR", what) in wrong(seen)
+
+
+def test_a_missing_socket_fails():
+    seen = sockets()
+    seen["bodies"] = seen["bodies"][1:]
+    assert ("PWR", "distance to TYPEC1") in wrong(seen)
+
+
+@pytest.mark.parametrize("gone", [["H1"], ["H4"], ["H1", "H2", "H3", "H4"]])
+def test_a_mounting_hole_that_is_not_found_fails(gone):
+    """Without the hole there is no distance, and that is no pass."""
+    seen = sockets()
+    seen["openings"] = [p for p in seen["openings"] if p["pad"].split(".")[0] not in gone]
+    assert wrong(seen) == {("PWR", "distance to a mounting hole"), ("USB", "distance to a mounting hole")}
