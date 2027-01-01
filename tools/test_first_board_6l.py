@@ -150,7 +150,7 @@ def test_the_rows_that_the_owner_accepted_say_so_and_stand_in_the_readme():
         line, = [x for x in known.splitlines() if x.startswith(start)]
         assert figure in line and "U4 takes 6 V" in line and "PASS" not in line
         assert ("the owner accepted 17 to 23 V, the higher figures are with him" if "discharge" in start else "Accepted by the owner, not proven.") in line
-    for text in ("up to 0.15 ms", "The owner accepted 30 µs, the longer time is with him", "plug the device into the adapter first", "picture drops out", "5.6 W", "2.9 W", "drop out or do not start", "Linux gives no reason"):
+    for text in ("up to 0.15 ms", "The owner accepted 30 µs, he has not decided on the longer time", "plug the device into the adapter first", "picture drops out", "5.6 W", "2.9 W", "drop out or do not start", "Linux gives no reason"):
         assert text in known, text
 
 
@@ -176,7 +176,7 @@ def test_r4_06_stays_open_while_a_row_of_section_3_is_not_settled():
     assert re.search(r"^- \[ \] R4\.06 ", CHECKLIST, re.M), "accepted without a proof is not a tick"
     assert "accepted by the owner, not proven (30 Dec, second set, point A, Q11)" in re.search(r"^- \[ \] R4\.06 .*\n.*$", CHECKLIST, re.M)[0]
     left = {row[0].strip("*"): row[-1] for row in rows if not row[-1].startswith("PASS")}
-    assert left.pop("Coming back after that cut-off").startswith("**With the owner**")
+    assert left.pop("Coming back after that cut-off").startswith("**To be asked of the owner**")
     assert set(left) == {"U6 IN, slew when a live cable is plugged in", "U6 IN, slew at unplug and in a short", "Over-current report to the software", "Resistance VBUS to GND, TYPEC2 off", "5 V fed into J1 or the header", "ESD strike on USB1_VBUS, seen by U4", "Live cable pushed into TYPEC2, seen by U4", "USB0/1 data ESD"}
     # Single clamps since h15g: no pin 5, so rows 25 and 26 settle nothing any more, and they stay readable
     assert not re.search(r"^\| 2[56] ACCEPTED", waivers := (ROOT / "docs/WAIVERS.md").read_text(), re.M) and len(re.findall(r"^\| 2[56] NO LONGER APPLIES", waivers, re.M)) == 2
@@ -403,13 +403,17 @@ ASKED = {"Row 6": "11.35", "TYPEC2 strike": None, "VCC_IO and +3V3": "11.23", "A
          "No protection parts at the 40-pin header and J1": None, "U6 stays off after a voltage spike": None}
 
 
+# The questions that have not gone out yet. Once they have, this is empty and the rows read "asked, not answered"
+TO_ASK = {"Row 6", "No protection parts at the 40-pin header and J1", "U6 stays off after a voltage spike"}
+
+
 def test_what_lies_with_the_owner_has_a_row_and_is_not_accepted():
     """One table, so that his answer changes one place. Nothing in it may read as accepted or passed."""
     text = TABLES[TABLES.index("### With the owner since 1 Jan 2027"):TABLES.index("Facts behind the three accepted rows of 29 Dec")]
     rows = {line.split("|")[1].strip(): [c.strip() for c in line.strip("| ").split(" | ")] for line in text.splitlines() if line.startswith("| ") and not line.startswith("| What")}
     assert set(rows) == set(ASKED)
     for name, step in ASKED.items():
-        assert rows[name][-1] == "**asked, not answered**" and "PASS" not in " ".join(rows[name]), name
+        assert rows[name][-1] == ("**to be asked**" if name in TO_ASK else "**asked, not answered**") and "PASS" not in " ".join(rows[name]), name
         assert step is None or f"BRINGUP.md {step}](../../../firmware/BRINGUP.md#{anchor(step)})" in " ".join(rows[name]), name
 
 
@@ -435,7 +439,7 @@ def test_what_the_review_of_the_schematic_found_is_said_to_the_user_and_the_owne
     assert "can stay off, although the supply is good again" in README and "have no protection against static discharge" in README
     assert "No protection parts at the 40-pin header and at contacts 15 to 17 of J1" in owner
     red = CHECKLIST[CHECKLIST.index("### `review.design`, red"):CHECKLIST.index("- **The seven `[checklist]` rows")]
-    assert "**Wrong.** AP6212 sheet, PDF p17" in red and red.count("**with the owner**") == 2 and "accepted" not in red
+    assert "**Wrong.** AP6212 sheet, PDF p17" in red and red.count("**to be asked of the owner**") == 2 and "accepted" not in red
 
 
 def test_the_rows_that_only_the_order_or_the_owner_can_close_are_named_red():
