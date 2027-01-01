@@ -111,6 +111,19 @@ def test_two_webs_on_one_fill_are_both_found():
     assert [w[0] for w in fill_webs.webs(shape)] == [.03, .07]
 
 
+def test_a_small_piece_that_shrinks_away_does_not_hide_the_next_web():
+    """Found by the reviewer: the count of pieces stayed at 2."""
+    shape = union_all([box(0, 0, 3, 3), box(3.2, .5, 3.26, .9), box(2.9, .6, 3.21, .615), box(3.2, 2, 3.8, 2.8), box(2.9, 2.4, 3.3, 2.455)])
+    assert [w[0] for w in fill_webs.webs(shape)] == [.02, .06]
+
+
+def test_a_chain_of_two_webs_is_found_whole():
+    """Found by the reviewer: the second piece touched the side found first."""
+    shape = union_all([box(0, 0, 3, 3), box(3.2, 0, 3.8, 1), box(2.9, .5, 3.3, .515), box(4, 0, 4.6, 1), box(3.7, .5, 4.1, .55)])
+    found = fill_webs.webs(shape)
+    assert [w[0] for w in found] in ([.02, .05], [.02, .06]) and found[0][2].area > found[1][2].area
+
+
 def test_what_stands_on_the_smaller_side_is_named(board):
     pad, = [p for p in board.pads if (p.ref, p.num) == ("C40", "1")]
     layer = "F.Cu" if pad.on("F.Cu") else "B.Cu"
