@@ -84,13 +84,15 @@ def smatrix(chain, ohm):
     return (a + b / ohm - c * ohm - d) / den, 2 / den
 
 
-def tdr(pair_at, ohm, y_soc, rise_10_90_ps, look_ps=8000):
-    """(t ps, differential ohm) on the screen of a TDR at the connector. pair_at: f -> Pair."""
+def tdr(pair_at, ohm, y_soc, rise_10_90_ps, look_ps=8000, before_ps=500):
+    """(t ps, differential ohm) on the screen of a TDR at the connector. pair_at: f -> Pair. t = 0: middle of the edge at the connector.
+    The record begins before_ps earlier, as USB 7.1.6.2 asks: the edge shows what lies behind the connector before its middle arrives."""
     wave = ch.Wave(20e-9, 2, 8192)                                # 2.4 ps a sample: the limits are judged by counting them
     g = pair_at(wave.f).back(ohm, y_soc(wave.f))
     rho = wave.pulse(g, rise_10_90_ps / .8 * 1e-12)
-    keep = wave.t < look_ps * 1e-12
-    return 1e12 * wave.t[keep], 2 * ohm * (1 + rho[keep]) / (1 - rho[keep])
+    step = wave.ui / wave.per * 1e12
+    at = np.arange(-round(before_ps / step), round(look_ps / step))   # the record is periodic, so times before 0 are its end
+    return at * step, 2 * ohm * (1 + rho[at]) / (1 - rho[at])
 
 
 def mask(wave, p, low, points, over):
@@ -125,7 +127,7 @@ def hdmi(board, fields, wide=()):
         wide = pair(np.linspace(5e7, 2.97e9, 150))
         t, z = tdr(pair, 50., lambda f: 1 / 50. + 0j * f, 200.)
         delay = p.delay_ps(50.)
-        row = dict(mm=[x.mm for x in p.lines], coupled=p.coupled, delay_ps=delay, skew_ps=abs(delay[0] - delay[1]), tdr=(float(z[t > 50].min()), float(z[t > 50].max())), modes={})
+        row = dict(mm=[x.mm for x in p.lines], coupled=p.coupled, delay_ps=delay, skew_ps=abs(delay[0] - delay[1]), tdr=(float(z.min()), float(z[t > 50].max())), modes={})
         for k, (mode, mhz) in enumerate(HDMI_MODES.items()):
             ui = 1e-7 / mhz
             wave = ch.Wave(ui, 24, 96)
@@ -191,8 +193,10 @@ def receive(chain, zs, yl):
 
 def outside(t, z, lo=70., hi=110., window=1400., longest=800.):
     """USB 7.1.6.2: (least, most ohm, ps outside 70 to 110 ohm in total, longest single excursion ps, ohm at the end, ok).
-    The end is 8 ns, what the standard asks for an A connector (4 ns for a B)."""
+    The end is 8 ns, what the standard asks for an A connector (4 ns for a B). An excursion open at either end of the record is an error."""
     bad = (z < lo) | (z > hi)
+    if bad[0] or bad[-1]:
+        raise ValueError("the record cuts an excursion off")
     step = t[1] - t[0]
     runs, n = [], 0
     for x in [*bad, False]:

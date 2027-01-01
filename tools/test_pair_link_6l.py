@@ -37,6 +37,24 @@ def test_tdr_shows_the_impedance_of_the_line_and_then_the_end():
     assert z[np.argmin(abs(t - 1200))] == pytest.approx(120, rel=.01) and z[-1] == pytest.approx(100, rel=.01)
 
 
+def test_record_holds_the_front_of_an_excursion_at_the_connector():
+    """20 pF at the connector of a matched line: the reflection is an edge of 500 ps behind a low pass of tau = 20 pF * 22.5 ohm, so it starts at -250 ps."""
+    t, z = pl.tdr(fake(z=45., farad=20e-12), 45., lambda f: 1 / 45. + 0j * f, 400.)
+    tau, edge = 20e-12 * 22.5 * 1e12, 500.
+    x = t + edge / 2
+    rho = -tau / edge * np.where(x < 0, 0, np.where(x < edge, 1 - np.exp(-np.maximum(x, 0) / tau), np.exp(-np.maximum(x - edge, 0) / tau) * (1 - np.exp(-edge / tau))))
+    low = 90 * (1 + rho) / (1 - rho) < 70
+    assert t[0] == pytest.approx(-500, abs=3) and t[low][0] < -100
+    assert pl.outside(t, z, longest=1e4)["longest_ps"] == pytest.approx(low.sum() * (t[1] - t[0]), abs=8)
+
+
+def test_an_excursion_cut_off_by_the_record_is_an_error():
+    t = np.arange(-500, 8000, 10.)
+    for low in (t < -300, t > 7900):
+        with pytest.raises(ValueError, match="cuts"):
+            pl.outside(t, np.where(low, 60., 90.))
+
+
 def test_windows_of_the_usb_through_impedance():
     t = np.arange(0, 4000, 10.)
     z = np.where((t > 1000) & (t <= 1500), 60., 90.)
