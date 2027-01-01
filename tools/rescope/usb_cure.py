@@ -2,9 +2,9 @@
 
     PYTHONPATH=<rea-hardware>/src python3 tools/rescope/usb_cure.py BOARD.kicad_pcb
 
-10 pF assumed in the SoC, 0.5 pF for each open contact, ESD parts at the maximum of their sheets, TDR of pair_link.py. Per case and side: ps (limit 800), the lowest
-ohm of the dip at the connector, both again with 10 % more capacitance in all lands and the ESD part, and the least eye over template 1. Below 70 ohm the time of
-that dip joins the one of the SoC.
+10 pF assumed in the SoC, 0.5 pF for each open contact, ESD parts at the maximum of their sheets, TDR of pair_link.py. Per case and side: ps (limit 800), the
+ohm at the shoulder of the connector (the flattest place of the curve between 85 and 60 ohm, on its way down to the dip of the SoC), both again with 10 % more
+capacitance in all lands and the ESD part, and the least eye over template 1. Near 70 ohm at the shoulder the time reacts strongly to small changes.
 Left out: where a new part would stand (it takes the place of ED11, ED12 and keeps their tracks), and the tracks inside an opening (kept as over the plane)."""
 from dataclasses import replace
 from itertools import product
@@ -79,16 +79,16 @@ class Study:
         t, z = pl.tdr(pair, 45., lambda f: 1 / 45. + 2j * np.pi * f * pf * 1e-12, 400.)
         r = pl.outside(t, z)
         soc = int(z.argmin())
-        front = z[(z < 80).argmax(): soc]                       # from the front of the connector's dip to the bottom of the one of the SoC
-        rise = np.diff(front) > 0
-        between = (float(front[int(rise.argmax())]), float(front[int(rise.argmax()):].max())) if rise.any() else None
+        fall = (t > t[(z < 85).argmax()]) & (t < t[(z < 60).argmax()] if (z < 60).any() else t < t[soc])
+        k = np.flatnonzero(fall)
+        shoulder = float(z[k[np.gradient(z, t)[k].argmax()]])   # where the fall is flattest between 85 and 60 ohm
         least = None
         if eye:
             wave = ch.Wave(1e-12 * pl.BIT_USB, 16, 128)
             q = pair(wave.f)
             least = min(pl.mask(wave, wave.pulse(q.through(o, 2j * np.pi * wave.f * c * 1e-12, 1 / 45.) * (o + 45.) / 45., e / .8 * 1e-12), 360., [(.375, .625, 300.), (.075, .925, 0.)], 440.)[0]
                         for o, c, e in product((40.5, 49.5), pl.SOC_PF_USB, pl.EDGE_USB))
-        return r["longest_ps"], between, least
+        return r["longest_ps"], shoulder, least
 
     def place(self, chain, caps, tvs, net, shift, f):
         """Lumps along the line, those of the ESD part moved towards the SoC (the start of the chain)."""
@@ -108,9 +108,9 @@ class Study:
     def show(self, title, sides=(("USB0", "A"), ("USB0", "B"), ("USB1", "A"), ("USB1", "B")), **k):
         cells = []
         for port, side in sides:
-            ps, between, eye = self.case(port, side, **k)
-            more, dip, _ = self.case(port, side, **{"more": 1.1, "eye": False, **k})
-            cells.append(f"{port}{side} {ps:4.0f} /{more:4.0f} ps, {' / '.join('none' if q is None else f'{q[0]:.1f}' for q in (between, dip))} ohm, {eye:+.0f} mV")
+            ps, level, eye = self.case(port, side, **k)
+            more, lower, _ = self.case(port, side, **{"more": 1.1, "eye": False, **k})
+            cells.append(f"{port}{side} {ps:4.0f} /{more:4.0f} ps, {level:.1f} / {lower:.1f} ohm, {eye:+.0f} mV")
         print(f"{title:58s} | " + " | ".join(cells), flush=True)
 
 
@@ -123,7 +123,7 @@ IN4 = {"ED11.1": (127.54, 95.5, 128.46, 95.8), "ED11.3": (127.48, 96.5, 128.46, 
 
 if __name__ == "__main__":
     s = Study(Path(sys.argv[1]))
-    print("ps as drawn / with 10 % more land and ESD capacitance (800 allowed), lowest ohm of the dip at the connector (none: no rise before the dip of the SoC) as drawn / with 10 % more, least eye over the mask")
+    print("ps as drawn / with 10 % more land and ESD capacitance (800 allowed), ohm at the shoulder of the connector as drawn / with 10 % more, least eye over the mask")
     h, dk = s.board.stack.gaps[-1][:2]
     one = 1e12 * lands.charge(((-.125, .125, 1., 0.),), h, s.board.stack.cu_t["B.Cu"], dk)[0] * (.3 + 2 * lands.END)      # land 0.25 x 0.30 on B.Cu, the track inside it not taken off
     dfn = (.8, 1, .116)

@@ -31,10 +31,12 @@ At the ball of U1, starting from the least eye that the compulsory template 4 al
 
 | Check | Limit | Worst case in the sweep |
 |---|---|---|
-| Sending, over template 1 at the connector | 0 mV, compulsory | USB0 29, USB1 36, USB2 30, USB3 29 mV |
-| Impedance outside 70 to 110 Ohm at once | 800 ps, compulsory (U 7.1.6.2) | USB0 781, USB1 752, USB2 742, USB3 732 ps, with 10 pF in the SoC. With 1 pF at most 264 ps |
+| Sending, over template 1 at the connector | 0 mV, compulsory | USB0 24, USB1 32, USB2 27, USB3 25 mV |
+| Impedance outside 70 to 110 Ohm at once | 800 ps, compulsory (U 7.1.6.2) | **USB0 972, USB1 867 ps: outside.** USB2 747, USB3 737 ps, with 10 pF in the SoC. With 1 pF at most 393 ps |
 
-Assumed: edges of 300 or 500 ps, 1 to 10 pF in the SoC. USB0 has only 19 ps left at 10 pF.
+Assumed: edges of 300 or 500 ps, 1 to 10 pF in the SoC, 0.5 pF for an open contact of a Type-C connector, ESD parts at their maximum. The lands of connectors and ESD parts are in it. Left out: tolerance of copper, prepreg and etching, body of the connector.
+
+**Withdrawn 1 Jan:** 781, 752, 742 and 732 ps, at most 264 ps, and 29, 36, 30 and 29 mV. They left the lands out. "19 ps left on USB0" is wrong: the limit is broken by 172 ps on USB0 and 67 ps on USB1, if the SoC has 10 pF.
 
 ## Copper of the release board
 
@@ -47,7 +49,7 @@ Assumed: edges of 300 or 500 ps, 1 to 10 pF in the SoC. USB0 has only 19 ps left
 | **h15f** Impedance seen from the connector, 1 pF in the SoC, Ohm (target 90). The low end is the protection part and the pins | 66 to 91 | 63 to 91 | 70 to 91 | 73 to 91 |
 | **h15f** Sending over the template, mV | 29 | 36 | 30 | 29 |
 | **h15f** Receiving, worst and best, mV | 138, 155 | 138, 156 | 137, 154 | 136, 154 |
-| **h15f** Time outside 70 to 110 Ohm with 10 pF, ps | 781 | 752 | 742 | 732 |
+| **h15f** Time outside 70 to 110 Ohm with 10 pF, ps, lands included | **972** | **867** | 747 | 737 |
 
 - **h15f** Board: MD5 1980e4c392baadc932a66b8b8d022273, SHA-256 2888f5c49d30fc90aeaf704cd2a82243a3aa1477e1619029630c3fab4ae7bf13
 - **h15f** Distance of USB1 to the Wi-Fi feed: 0.374 mm (0.2 mm allowed, and its 0.2 dB are counted in the 3 dB of `sensitivity.md`)
