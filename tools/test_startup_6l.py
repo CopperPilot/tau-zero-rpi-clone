@@ -77,7 +77,7 @@ def test_a_worse_dip_fails(row, fails):
 def test_the_script_ends_with_an_error_when_the_dip_is_worse(spice, monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["startup_sim.py"])
     monkeypatch.setattr(sim, "CASES", {})
-    monkeypatch.setattr(sim, "sweep", lambda s: [START | dict(corner=dict(caps=c)) for c in ("nominal", "low")])
+    monkeypatch.setattr(sim, "sweep", lambda s, **k: [START | dict(corner=dict(caps=c)) for c in ("nominal", "low")])
     sim.main()
     monkeypatch.setattr(sim, "ACCEPTED_DROOP", (2.7, 30.))
     with pytest.raises(SystemExit, match="plugged in directly.*Accepted are 2.7 V"):
@@ -105,6 +105,20 @@ START_FLOOR_V = 3.94    # docs/WAIVERS.md row 38, was 4.5
 def test_a_start_does_not_depend_on_the_assumed_numbers(corners):
     """STARTUP.md, row "Start, 3840 corners"."""
     assert len(corners) == 3840 and min(r["dip"] for r in corners) >= START_FLOOR_V == sim.HOLD_V
+
+
+def test_the_copper_of_the_board_does_not_lower_the_start(spice):
+    """STARTUP.md: +5V as two nodes, 35 mOhm between U6 and U8, judged at U8. The corners with the lowest +5V of each set."""
+    worst = dict(pmic_ms=(.4, .5, .7, .75), u8_max=(1.7, 2.1, 2.2), load=("half of the peak",), u8=((4.32, 3.94), (4.32, 3.70)))
+    rows = sim.sweep(spice, copper=True, **worst)
+    assert len(rows) == 48 and not sim.start_faults(rows) and min(r["dip"] for r in rows) == pytest.approx(4.055, abs=.01)
+    flat = sim.sweep(spice, **worst)
+    assert min(r["dip"] for r in flat) == pytest.approx(4.00, abs=.01)
+
+
+def test_a_deck_without_the_lines_that_the_copper_splits_is_refused():
+    with pytest.raises(ValueError, match="the deck has changed"):
+        sim.with_copper(sim.deck().replace("Rbulk", "Rother"))
 
 
 def test_every_start_comes_up_and_is_the_one_in_the_tables(corners):
