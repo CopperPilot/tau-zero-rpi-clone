@@ -1,6 +1,6 @@
 # Land overlays
 
-Written by `tools/land_overlays.py tau-zero-rpi-clone.kicad_pcb`. Do not edit. Board sha256 `c249a4e35dbbd6314a4e83b2c193ee75014dea7e5bda46c4e1fc77f4a219644f`.
+Written by `tools/land_overlays.py tau-zero-rpi-clone.kicad_pcb`. Do not edit. Board sha256 `2888f5c49d30fc90aeaf704cd2a82243a3aa1477e1619029630c3fab4ae7bf13`.
 
 Red: our copper from the board file. Blue: the land in the source, drawn from the numbers in `tools/land_makers.py`. No picture of a maker is copied.
 Ours is moved and turned onto the maker's pin by pin name, never mirrored. All numbers in mm, seen from the top of the part.
@@ -8,10 +8,10 @@ Ours is moved and turned onto the maker's pin by pin name, never mirrored. All n
 
 | Refs | Codes | Drawing | Compared with | Source | Result | Verdict |
 |---|---|---|---|---|---|---|
-| C3-4 C52 C55-57 CP11 CS12 | C335103 C6204143 | [C_0201_0603Metric_C335103](C_0201_0603Metric_C335103.svg) | maker's land | Murata reflow table, 0603M +/-0.09 | gap, length and width in the maker's range | fits |
+| C3-4 C52 C55-57 CP11-12 CS5 CS7 CS9-12 CS14 CS22 | C335103 C2169138 C2981729 C5140319 C6204143 | [C_0201_0603Metric_C335103](C_0201_0603Metric_C335103.svg) | maker's land | Murata reflow table, 0603M +/-0.09 | gap, length and width in the maker's range | fits |
 | C5 C40 C44 CP1 CP6 CP9 | C86295 C96446 | [C_0603_1608Metric_C96446](C_0603_1608Metric_C96446.svg) | maker's land | Samsung, sheet of CL05A106MQ5NUNC (C15525) PDF p32, 1608M +/-0.20 | gap, length and width in the maker's range | fits |
 | C11 C16-17 C50 C58-59 CC1 CC7 CD1 CH2 CP2-5 CP7-8 CP10 CS4 CS6 CS21 CU4 | C15525 C307331 C315248 | [C_0402_1005Metric_C15525](C_0402_1005Metric_C15525.svg) | maker's land | Samsung, sheet of CL05A106MQ5NUNC (C15525) PDF p32, 1005M +/-0.20 | gap, length and width in the maker's range | fits |
-| C12 C42 C51 CC2 CC4-6 CC8 CD6-15 CH1 CP14 CP27 CS5 CS13 CS15-19 CU7 CW24 CW26 | C85923 C170153 | [C_Murata_GRM033_KE14](C_Murata_GRM033_KE14.svg) | maker's land | Murata reflow table, 0603M +/-0.03 | gap, length and width in the maker's range | fits |
+| C12 C42 C51 CC2 CC4-6 CC8 CD6-15 CH1 CP14 CP27 CS13 CS15-19 CU7 CW24 CW26 | C85923 C170153 | [C_Murata_GRM033_KE14](C_Murata_GRM033_KE14.svg) | maker's land | Murata reflow table, 0603M +/-0.03 | gap, length and width in the maker's range | fits |
 | C41 C43 C45-49 C53-54 CW23 CW25 | C59461 C86295 C140782 | [C_0603_1608Metric](C_0603_1608Metric.svg) | maker's land | Samsung, sheet of CL05A106MQ5NUNC (C15525) PDF p32, 1608M +/-0.20 | largest edge difference 0.075; centres within 0.020 | accepted, see note |
 | D1-2 | C130719 C130723 | [LED-SMD_L1.0-W0.5_FC-F1005UGK](LED-SMD_L1.0-W0.5_FC-F1005UGK.svg) | maker's land | NationStar FC-F1005 p2 | largest edge difference 0.005; centres within 0.005 | fits |
 | D17 | C22624 | [SOD-323_L1.8-W1.3-LS2.5-RD](SOD-323_L1.8-W1.3-LS2.5-RD.svg) | maker's land | JCET SOD-323 p3 | largest edge difference 0.000; centres within 0.000 | fits |
@@ -21,7 +21,7 @@ Ours is moved and turned onto the maker's pin by pin name, never mirrored. All n
 | L3 | C668312 | [L_Murata_DFE201612E_2016](L_Murata_DFE201612E_2016.svg) | package outline, no land from the maker | Murata DFE201612E p1 (outline only) | land reaches +0.100 past the terminal at its nearest edge | fits |
 | Q2 | C15127 | [SOT-23_L2.9-W1.3-P1.90-LS2.4-BR](SOT-23_L2.9-W1.3-P1.90-LS2.4-BR.svg) | IPC-7351 method, no land from the maker | AO3401A: the sheet has no outline | largest edge difference 0.450; centres within 0.212 | accepted, see note |
 | Q4-5 | C113315 | [SOT-323_L2.0-W1.3-P1.30-LS2.1-TR](SOT-323_L2.0-W1.3-P1.30-LS2.1-TR.svg) | library land, no land from the maker | ROHM 2SK3018 p1, UMT3 (outline only) | largest edge difference 0.300; centres within 0.200 | accepted, see note |
-| R4-10 R15 R19-20 R23 R32-33 R38-39 R42 R44-49 R52-56 RC1 RC3-5 RD1-6 RE1-2 RH2-4 RH6-7 RH12-15 RP1-7 RS1 RS3-4 RS7-9 RW9-10 RW21-22 | C57784 C77623 C106224 C106225 C138135 C138163 C138165 C142018 C155737 C155745 C273283 C274341 C274346 C295780 C295785 C295786 C295794 C295802 C327390 C327392 C541189 C851667 | [R_Yageo_RC0201](R_Yageo_RC0201.svg) | maker's land | Yageo mounting guide V.10 p4 table 1, reflow | largest edge difference 0.000; centres within 0.000 | fits |
+| R4-10 R15 R19-20 R23 R32-33 R38-39 R42 R44-49 R52-56 RC1 RC3-5 RD1-6 RE1-2 RH2-4 RH6-7 RH12-15 RP1-7 RS1 RS3-4 RS7-14 RW9-15 RW21-22 | C57784 C77623 C106224 C106225 C138135 C138163 C138165 C142018 C155737 C155745 C273283 C274341 C274346 C295718 C295780 C295785 C295786 C295794 C295802 C327390 C327392 C541189 C851667 | [R_Yageo_RC0201](R_Yageo_RC0201.svg) | maker's land | Yageo mounting guide V.10 p4 table 1, reflow | largest edge difference 0.000; centres within 0.000 | fits |
 | R40 R50 | C852795 C852949 | [R_Yageo_RT0402](R_Yageo_RT0402.svg) | maker's land | Yageo mounting guide V.10 p4 table 1, reflow | largest edge difference 0.000; centres within 0.000 | fits |
 | R41 R51 | C852211 | [R_Yageo_RT0201](R_Yageo_RT0201.svg) | maker's land | Yageo mounting guide V.10 p4 table 1, reflow | largest edge difference 0.000; centres within 0.000 | fits |
 | U1 | C5365289 | [BGA-284_L14.0-W12.0-P0.65-TL](BGA-284_L14.0-W12.0-P0.65-TL.svg) | IPC-7351 method, no land from the maker | H616 data sheet Rev 1.0 p59 fig 7-2 (outline only); ball map p58 | largest edge difference 0.012; centres within 0.000 | fits |
@@ -34,7 +34,7 @@ Ours is moved and turned onto the maker's pin by pin name, never mirrored. All n
 | U10 | C2870458 | [WSON-6-1EP_2x2_P0.65_TI_DRV0006A](WSON-6-1EP_2x2_P0.65_TI_DRV0006A.svg) | maker's land | TLV767 p38 DRV0006A | largest edge difference 0.000; centres within 0.000 | fits |
 | U61 | C190862 | [WSON-8_L6.0-W5.0-P1.27-BL-EP](WSON-8_L6.0-W5.0-P1.27-BL-EP.svg) | IPC-7351 method, no land from the maker | W25Q128JV PDF page 70 section 10.3, package P (outline only) | largest edge difference 0.573; centres within 0.310 | accepted, see note |
 | Y3 | C1987384 | [OSC_Epson_TG-3541CE](OSC_Epson_TG-3541CE.svg) | maker's land | TG-3541CE rev 3.0 p3 | largest edge difference 0.000; centres within 0.000 | fits |
-| CD2-5 CD16 CE1 CP12-13 CP15 CS1-3 CS7-11 CS14 CS20 CW20-21 CW27-29 | C62164 C76932 C85901 C170153 C190183 C272854 C285110 C326573 C541209 C1329438 | [C_0201_0603Metric](C_0201_0603Metric.svg) | maker's land | Samsung, sheet of CL05A106MQ5NUNC (C15525) PDF p32, 0603M +/-0.03. CW29: Murata LQP03HQ p9, gap 0.30, over all 0.90 | largest edge difference 0.085; centres within 0.025 | accepted, see note |
+| CD2-5 CD16 CE1 CP13 CP15 CS1-3 CS8 CS20 CW20-21 CW27-29 | C62164 C85901 C161457 C170153 C190183 C272854 C285110 C541209 C1329438 | [C_0201_0603Metric](C_0201_0603Metric.svg) | maker's land | Samsung, sheet of CL05A106MQ5NUNC (C15525) PDF p32, 0603M +/-0.03. CW29: Murata LQP03HQ p9, gap 0.30, over all 0.90 | largest edge difference 0.085; centres within 0.025 | accepted, see note |
 | CP26 | C600583 | [KEMET_T490_B_3528_21_DensityB](KEMET_T490_B_3528_21_DensityB.svg) | maker's land | KEMET T2076 T520 p37 table 2, case B, density B | largest edge difference 0.000; centres within 0.000 | fits |
 | CW22 | C368809 | [C_Samsung_CL05_015](C_Samsung_CL05_015.svg) | maker's land | Samsung, sheet of CL05A106MQ5NUNC (C15525) PDF p32, 1005M +/-0.15 | gap, length and width in the maker's range | fits |
 | DP40 | C50980 | [HDR-TH_40P-P2.54-V-M-R2-C20-S2.54](HDR-TH_40P-P2.54-V-M-R2-C20-S2.54.svg) | maker's land | Bomu 2.54-2*NP H2.54 L11.2 (holes only, no land) | largest edge difference 0.050 | fits |
@@ -47,7 +47,7 @@ Ours is moved and turned onto the maker's pin by pin name, never mirrored. All n
 | LW1 | C2849424 | [IND-SMD_L2.5-W2.0-B](IND-SMD_L2.5-W2.0-B.svg) | package outline, no land from the maker | PNLS252010 p3 (outline only) | land reaches +0.050 past the terminal at its nearest edge | fits |
 | RW20 | C100162 | [R_0201_0603Metric](R_0201_0603Metric.svg) | maker's land | Yageo mounting guide V.10 p4 table 1, as class land | largest edge difference 0.060; centres within 0.005 | accepted, see note |
 | SW1-2 | C231329 | [SW_SPST_B3U-1000P](SW_SPST_B3U-1000P.svg) | maker's land | Omron B3U p A-241 | largest edge difference 0.050; centres within 0.000 | fits |
-| TF1 | C114218 | [SD-SMD_DM3AT-SF-PEJM5](SD-SMD_DM3AT-SF-PEJM5.svg) | maker's land | Hirose EDC-325165-00-00 | largest edge difference 0.000; centres within 0.000 | fits |
+| TF1 | C49260564 | [SD-SMD_DM3AT-SF-PEJM5](SD-SMD_DM3AT-SF-PEJM5.svg) | maker's land | Hirose EDC-325165-00-00, drawing of C114218 | largest edge difference 0.000; centres within 0.000 | land taken from the sister part C114218, not proven for this version |
 | TP1-16 | - | [TestPoint_Pad_D1.0mm](TestPoint_Pad_D1.0mm.svg) | no part | no part | - | no part |
 | UD1 | C2940213 | [TFBGA-96_L13.0-W7.5-R16-C6-P0.80-TL](TFBGA-96_L13.0-W7.5-R16-C6-P0.80-TL.svg) | IPC-7351 method, no land from the maker | Samsung K4B4G1646E Rev 1.1 p7 (outline only) | largest edge difference 0.025; centres within 0.000 | fits |
 | UW1 | C2798300 | [AP6212_12x12_P0.90_AMPAK](AP6212_12x12_P0.90_AMPAK.svg) | maker's land | AP6212 p14 (PDF page 16), body p13 | largest edge difference 0.000; centres within 0.000 | fits |
@@ -71,10 +71,10 @@ Overlap = the shortest length of a terminal that still lies on its land, every t
 
 | Refs | Toe | Heel | Side | Overlap | Play in hole | IPC table | Against IPC's least | Size of the terminal from |
 |---|---|---|---|---|---|---|---|---|
-| C3-4 C52 C55-57 CP11 CS12 | +0.075 / +0.134 | -0.215 / -0.100 | -0.072 / -0.013 | 0.035 | - | IPC-7351B, chip under 1608 | BELOW IPC least, with the maker's own land: heel -0.100 (pad 1), least +0.00 | Murata GRM035 |
+| C3-4 C52 C55-57 CP11-12 CS5 CS7 CS9-12 CS14 CS22 | +0.075 / +0.134 | -0.215 / -0.100 | -0.072 / -0.013 | 0.035 | - | IPC-7351B, chip under 1608 | BELOW IPC least, with the maker's own land: heel -0.100 (pad 1), least +0.00 | Murata GRM035, GRT033; Taiyo Yuden MSASL063, all +/-0.09 |
 | C5 C40 C44 CP1 CP6 CP9 | +0.213 / +0.280 | -0.238 / -0.040 | -0.100 / -0.033 | 0.100 | - | IPC-7351B, chip 1608 and over | BELOW IPC least, with the maker's own land: heel -0.040 (pad 1), least +0.00 | Samsung CL10, +/-0.20 |
 | C11 C16-17 C50 C58-59 CC1 CC7 CD1 CH2 CP2-5 CP7-8 CP10 CS4 CS6 CS21 CU4 | +0.073 / +0.140 | -0.237 / -0.091 | -0.095 / -0.028 | 0.113 | - | IPC-7351B, chip under 1608 | BELOW IPC least, with the maker's own land: heel -0.091 (pad 1), least +0.00 | Samsung CL05, +/-0.20 |
-| C12 C42 C51 CC2 CC4-6 CC8 CD6-15 CH1 CP14 CP27 CS5 CS13 CS15-19 CU7 CW24 CW26 | +0.020 / +0.070 | -0.170 / -0.066 | -0.075 / -0.025 | 0.080 | - | IPC-7351B, chip under 1608 | BELOW IPC least, with the maker's own land: toe +0.070 (pad 1), least +0.10; heel -0.066 (pad 1), least +0.00 | CS19 C170153, Samsung +/-0.05 (part code S, PDF p4, and the size on its product page); Murata GRM033 +/-0.03 |
+| C12 C42 C51 CC2 CC4-6 CC8 CD6-15 CH1 CP14 CP27 CS13 CS15-19 CU7 CW24 CW26 | +0.020 / +0.070 | -0.170 / -0.066 | -0.075 / -0.025 | 0.080 | - | IPC-7351B, chip under 1608 | BELOW IPC least, with the maker's own land: toe +0.070 (pad 1), least +0.10; heel -0.066 (pad 1), least +0.00 | CS19 C170153, Samsung +/-0.05 (part code S, PDF p4, and the size on its product page); Murata GRM033 +/-0.03 |
 | C41 C43 C45-49 C53-54 CW23 CW25 | +0.250 / +0.317 | -0.200 / -0.003 | -0.100 / -0.033 | 0.100 | - | IPC-7351B, chip 1608 and over | at or above IPC least | Samsung CL10, +/-0.20 |
 | D1-2 | -0.080 / -0.020 | -0.120 / -0.060 | -0.075 / -0.015 | 0.180 | - | IPC-7351B, chip under 1608 | BELOW IPC least, with the maker's own land: toe -0.020 (pad 1), least +0.10; heel -0.060 (pad 1), least +0.00 | NationStar p2 |
 | D17 | -0.025 / +0.035 | +0.075 / +0.192 | +0.100 / +0.150 | 0.225 | - | IPC-7351B 3-2, gull wing | BELOW IPC least, with the maker's own land: toe +0.035 (pad 1), least +0.15; heel +0.192 (pad 1), least +0.25 | JCET p3 |
@@ -83,7 +83,7 @@ Overlap = the shortest length of a terminal that still lies on its land, every t
 | L3 | +0.025 / +0.092 | -0.375 / -0.138 | -0.075 / -0.008 | 0.200 | - | - | no published least | Murata p1 |
 | Q2 | +0.255 / +0.324 | -0.275 / -0.122 | -0.025 / +0.035 | 0.325 | - | IPC-7351B 3-2, gull wing | BELOW IPC least: heel -0.122 (pad 1), least +0.25 | JEDEC TO-236 AB as KiCad's generator quotes it; the AOS sheet has no outline |
 | Q4-5 | +0.075 / +0.135 | +0.275 / +0.405 | +0.125 / +0.185 | 0.100 | - | IPC-7351B 3-2, gull wing | BELOW IPC least: toe +0.135 (pad 1), least +0.15 | ROHM p1; +/-0.1 is assumed, the sheet gives no tolerance |
-| R4-10 R15 R19-20 R23 R32-33 R38-39 R42 R44-49 R52-56 RC1 RC3-5 RD1-6 RE1-2 RH2-4 RH6-7 RH12-15 RP1-7 RS1 RS3-4 RS7-9 RW9-10 RW21-22 | +0.110 / +0.152 | -0.140 / -0.057 | -0.040 / +0.002 | 0.060 | - | IPC-7351B, chip under 1608 | BELOW IPC least, with the maker's own land: heel -0.057 (pad 1), least +0.00 | Yageo RC, I2 |
+| R4-10 R15 R19-20 R23 R32-33 R38-39 R42 R44-49 R52-56 RC1 RC3-5 RD1-6 RE1-2 RH2-4 RH6-7 RH12-15 RP1-7 RS1 RS3-4 RS7-14 RW9-15 RW21-22 | +0.110 / +0.152 | -0.140 / -0.057 | -0.040 / +0.002 | 0.060 | - | IPC-7351B, chip under 1608 | BELOW IPC least, with the maker's own land: heel -0.057 (pad 1), least +0.00 | Yageo RC, I2 |
 | R40 R50 | +0.125 / +0.185 | -0.225 / -0.095 | -0.050 / -0.000 | 0.125 | - | IPC-7351B, chip under 1608 | BELOW IPC least, with the maker's own land: heel -0.095 (pad 1), least +0.00 | Yageo RT, I2 |
 | R41 R51 | +0.110 / +0.152 | -0.140 / -0.057 | -0.040 / +0.002 | 0.060 | - | IPC-7351B, chip under 1608 | BELOW IPC least, with the maker's own land: heel -0.057 (pad 1), least +0.00 | Yageo RT, I2 |
 | U1 | land is 73 % of the ball | 51 to 102 % over all tolerances | - | - | - | IPC-7352 3-11, collapsing ball | BELOW IPC least: land 0.256, least 0.262 | H616 p59 |
@@ -96,7 +96,7 @@ Overlap = the shortest length of a terminal that still lies on its land, every t
 | U10 | +0.075 / +0.135 | -0.175 / -0.073 | -0.100 / -0.050 | 0.125 | - | IPC-7351B 3-15, flat no-lead | BELOW IPC least, with the maker's own land: toe +0.135 (pad 1), least +0.20; heel -0.073 (pad 1), least +0.00; side -0.050 (pad 1), least -0.04 | TLV767 p37 |
 | U61 | +0.523 / +0.583 | -0.147 / -0.045 | -0.030 / +0.025 | 0.503 | - | IPC-7351B 3-15, flat no-lead | BELOW IPC least: heel -0.045 (pad 1), least +0.00 | W25Q128JV PDF page 70 |
 | Y3 | +0.025 / +0.092 | -0.095 / -0.028 | -0.095 / -0.076 | 0.525 | - | - | no published least | TG-3541CE p3, terminal without tolerance; TG-3541CE p3 |
-| CD2-5 CD16 CE1 CP12-13 CP15 CS1-3 CS7-11 CS14 CS20 CW20-21 CW27-29 | +0.150 / +0.200 | -0.140 / -0.036 | -0.050 / +0.000 | 0.100 | - | IPC-7351B, chip under 1608 | BELOW IPC least: heel -0.036 (pad 1), least +0.00 | Samsung C170153 +/-0.05 (part code S, PDF p4, and the size on its product page); the others are +/-0.03 |
+| CD2-5 CD16 CE1 CP13 CP15 CS1-3 CS8 CS20 CW20-21 CW27-29 | +0.150 / +0.200 | -0.140 / -0.036 | -0.050 / +0.000 | 0.100 | - | IPC-7351B, chip under 1608 | BELOW IPC least: heel -0.036 (pad 1), least +0.00 | Samsung C170153 +/-0.05 (part code S, PDF p4, and the size on its product page); the others are +/-0.03 |
 | CP26 | +0.435 / +0.502 | +0.115 / +0.312 | -0.110 / -0.050 | 0.500 | - | IPC-7351B, moulded body, inward L (its heel is our outer end) | at or above IPC least | KEMET T2076 T520 dimensions, case B |
 | CW22 | +0.070 / +0.135 | -0.200 / -0.061 | -0.090 / -0.025 | 0.150 | - | IPC-7351B, chip under 1608 | BELOW IPC least, with the maker's own land: heel -0.061 (pad 1), least +0.00 | Samsung CL05, +/-0.15 |
 | DP40 | - | - | - | - | +0.115 | - | no published least | 0.64 square pin over its corners |

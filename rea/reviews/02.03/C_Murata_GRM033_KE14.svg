@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 640" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">
 <rect width="1130" height="640" fill="#fff"/>
 <text x="16" y="26" font-size="17" font-weight="bold">C_Murata_GRM033_KE14</text>
-<text x="16" y="46" fill="#444">C12 C42 C51 CC2 CC4-6 CC8 CD6-15 CH1 CP14 CP27 CS5 CS13 CS15-19 CU7 CW24 CW26   31 on the board</text>
+<text x="16" y="46" fill="#444">C12 C42 C51 CC2 CC4-6 CC8 CD6-15 CH1 CP14 CP27 CS13 CS15-19 CU7 CW24 CW26   30 on the board</text>
 <rect x="161.43" y="240.71" width="357.14" height="178.57" fill="none" stroke="#000" stroke-width="1.2"/>
 <polygon points="90.0,434.17 268.57,434.17 268.57,225.83 90.0,225.83" fill="#d62728" fill-opacity=".38"/>
 <polygon points="411.43,434.17 590.0,434.17 590.0,225.83 411.43,225.83" fill="#d62728" fill-opacity=".38"/>
