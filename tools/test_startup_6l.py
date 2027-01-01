@@ -116,6 +116,16 @@ def test_the_copper_of_the_board_does_not_lower_the_start(spice):
     assert min(r["dip"] for r in flat) == pytest.approx(4.00, abs=.01)
 
 
+@pytest.mark.parametrize("extra, load, holds", [(dict(volt=5.1, short_ms=30), .6, True), (dict(volt=5.1, short_ms=30), .7, False),
+                                                (dict(sim.LOW, u9_limit=.99, short_ms=30), .3, True), (dict(sim.LOW, u9_limit=.99, short_ms=30), .4, False),
+                                                (dict(sim.LOW, extra=sim.attach(port_uF=180)), .5, True), (dict(sim.LOW, extra=sim.attach(port_uF=180)), .6, False)])
+def test_loads_at_which_the_board_falls_with_its_copper(spice, extra, load, holds):
+    """STARTUP.md, short on J1. TABLES.md 2c, 150 uF at TYPEC2 (not fitted), 0.061 A on +5V1 before the device."""
+    peak = dict(sim.part(load), **({"u8_load": .061} if "extra" in extra else {}))
+    d = spice.run(sim.with_copper(sim.deck(**extra, peak=peak, c=sim.BIASED)), ("time", "fb"))
+    assert (min(v for t, v in zip(d["time"], d["fb"]) if t > .03) > 3.6) == holds
+
+
 def test_a_deck_without_the_lines_that_the_copper_splits_is_refused():
     with pytest.raises(ValueError, match="the deck has changed"):
         sim.with_copper(sim.deck().replace("Rbulk", "Rother"))
