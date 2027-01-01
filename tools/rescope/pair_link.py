@@ -275,12 +275,14 @@ def main():
     fields = ch.Fields(board.stack)
     nets = {n for n in board.nets() if n.startswith("HTX" if args.bus == "hdmi" else "USB")}
     fields.returns = ch.Returns(board, root, nets, False)
+    fields.openings = lands.openings(board, root, nets)
     rows = (hdmi if args.bus == "hdmi" else usb)(board, fields, None if args.no_lands else {r: float(w) for r, w in (x.split("=") for x in args.wide)})
     if args.bus == "hdmi":
         for r in rows.values():
             for m in r["modes"].values():
                 m["skew_ps_left"] = m["skew_limit_ps"] - r["skew_ps"]
     print(f"{args.pcb.name}, planes at the vias {fields.returns.planes}")
+    print("Openings in the plane under lands, read from the fill: " + ("; ".join(f"{k} " + " ".join(f"{x:.2f}" for x in v) for k, v in sorted(fields.openings.items())) or "none"))
     bad = (show_hdmi if args.bus == "hdmi" else show_usb)(rows)
     if args.json:
         args.json.write_text(json.dumps(rows, indent=1, default=lambda x: x.item() if hasattr(x, "item") else str(x), skipkeys=True))
