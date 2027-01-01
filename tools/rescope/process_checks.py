@@ -13,6 +13,7 @@ Limits: section "process" of rea/critical-limits.json.
 import argparse
 from dataclasses import asdict
 import json
+import math
 from pathlib import Path
 
 from shapely import LineString, Point, STRtree, box
@@ -31,6 +32,7 @@ def limits():
 
 
 FACES = ("F.Cu", "B.Cu")
+BALLS = {"U4", "U5", "U9"}      # JLCPCB lets a track come to 0.09 mm "locally for BGA pads", which the DRC holds. U1 and UD1 have bga_trace_gap_mm
 REACH = .6      # mm: gaps up to this are measured, so that the least gap is known on a good board too
 
 
@@ -89,6 +91,21 @@ def near_pairs(shapes):
     return sorted(out)
 
 
+def small_lands(board, least):
+    """[("REF.PIN", width, length)] of SMD lands under `least` in either direction, without the ball lands, which have their own row"""
+    out = []
+    for p in board.pads:
+        if p.kind != "smd" or not (p.on("F.Cu") or p.on("B.Cu")) or p.ref in BALLS or p.ref in limits()["bgas"]:
+            continue
+        w, h = p.w, p.h
+        if p.shape == "custom":      # w and h are those of its anchor
+            (a, b, c, *_) = p.geom().minimum_rotated_rectangle.exterior.coords
+            w, h = math.dist(a, b), math.dist(b, c)
+        if min(w, h) < least - 1e-6:
+            out.append((f"{p.ref}.{p.num}", round(w, 4), round(h, 4)))
+    return out
+
+
 def parts(board, cfg, fills, margins, res):
     """JLCPCB's limits at part holes, SMD lands and mask openings"""
     name = lambda p: f"{p.ref}.{p.num}"
@@ -122,6 +139,31 @@ def parts(board, cfg, fills, margins, res):
                 res.error(f"[requirement] {mm:.4f} mm {what}, JLCPCB asks {limit} mm", where)
 
     judge("between the holes", [(mm, f"{name(holes[i])}, {name(holes[j])}") for mm, i, j in near_pairs([(hole(p), p.drill / 2) for p in holes])], cfg["hole_hole_mm"])
+    # KiCad's hole_to_hole leaves out every slot (drc_test_provider_hole_to_hole.cpp of 10.0: "Slots are generally milled _after_ drilling, so we ignore them").
+    # It does not leave out pairs on one net. Tried with 10.0.4, bores 0.05 mm apart: round holes, plated or not, and vias are found, a plated slot is not.
+    # JLCPCB's page: "Plated slot is made by drill tools."
+    tree, wide = STRtree([Point(v.x, v.y) for v in board.vias]), max((v.drill / 2 for v in board.vias), default=0.)
+    rows = [(hole(p).distance(Point(v.x, v.y)) - (p.drill + v.drill) / 2, f"{name(p)}, via at ({v.x:.3f}, {v.y:.3f})")
+            for p in holes for v in (board.vias[i] for i in tree.query(hole(p), predicate="dwithin", distance=p.drill / 2 + wide + REACH))]
+    judge("between the hole of a part and the bore of a via", sorted(rows), cfg["via_part_hole_mm"])
+    small = res.metrics["small_lands"] = small_lands(board, cfg["land_mm"])
+    for ref in sorted({where.rsplit(".", 1)[0] for where, *_ in small}):
+        rows = [row for row in small if row[0].rsplit(".", 1)[0] == ref]
+        res.error(f"[requirement] {len(rows)} lands under {cfg['land_mm']} x {cfg['land_mm']} mm, least {min(min(r[1:]) for r in rows)} mm", ref)
+    for layer in board.copper:
+        tracks = [(line(t), t.w / 2, t.net) for t in board.tracks if t.layer == layer]
+        tree, wide = STRtree([t[0] for t in tracks]), max((t[1] for t in tracks), default=0.)
+        rows = {}
+        for p in board.pads:
+            if p.kind == "np_thru_hole" or not p.on(layer) or p.ref in BALLS or p.ref in cfg["bgas"]:
+                continue
+            shape, r = land(p)
+            for i in tree.query(shape, predicate="dwithin", distance=r + wide + REACH):
+                wire, half, net = tracks[i]
+                if net != p.net or not net:
+                    mm, where = shape.distance(wire) - r - half, f"{name(p)}, {net}"
+                    rows[where] = min(mm, rows.get(where, mm))
+        judge(f"between a land and a track on {layer}", sorted((mm, where) for where, mm in rows.items()), cfg["pad_track_mm"])
     for face in FACES:
         smd = [p for p in board.pads if p.kind == "smd" and p.on(face)]
         judge(f"between the lands on {face}", [(mm, f"{name(smd[i])}, {name(smd[j])}") for mm, i, j in near_pairs([land(p) for p in smd]) if smd[i].net != smd[j].net], cfg["land_land_mm"])
@@ -134,6 +176,18 @@ def parts(board, cfg, fills, margins, res):
                 rows += sorted((shape.distance(tracks[i][0]) - r - margin - tracks[i][1], f"{name(p)}, {tracks[i][2]}")
                                for i in tree.query(shape, predicate="dwithin", distance=r + margin + wide + REACH) if tracks[i][2] != p.net)[:1]
         judge(f"from the mask opening to a track on {face}", sorted(rows), cfg["mask_track_mm"])
+        # JLCPCB's page says "neighboring traces". Fills and via lands are our stricter reading.
+        other = [(shape, 0., net) for on, net, shape, *_ in fills if on == face] + [(Point(v.x, v.y), v.size / 2, v.net) for v in board.vias]
+        tree, wide = STRtree([c[0] for c in other]), max((c[1] for c in other), default=0.)
+        rows = {}
+        for p, margin in zip(board.pads, margins, strict=True):
+            if p.on(face) and p.kind != "np_thru_hole":
+                shape, r = land(p)
+                for i in tree.query(shape, predicate="dwithin", distance=r + margin + wide + REACH):
+                    if other[i][2] != p.net:
+                        mm, where = shape.distance(other[i][0]) - r - margin - other[i][1], f"{name(p)}, {other[i][2]}"
+                        rows[where] = min(mm, rows.get(where, mm))
+        judge(f"from the mask opening to a fill or via land on {face}", sorted((mm, where) for where, mm in rows.items()), cfg["mask_track_mm"])
 
 
 def check(board, cfg, fills, margins):

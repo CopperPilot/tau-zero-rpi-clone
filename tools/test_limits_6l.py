@@ -40,7 +40,7 @@ def test_the_old_limit_of_the_5v_pins_is_in_the_baseline():
 @pytest.mark.parametrize("name, value", [
     ("groups.DDR_CTRL.tolerance_mm", 50.), ("ddr.ck_pn", 2.), ("ddr.dqs_pn", 2.), ("ddr.space_other", 3.), ("ddr.ck_leads_dqs", 0.),
     ("dc_drop.DRAM UD1.B2.available_mV", 36.), ("dc_drop.VCC_DRAM U1.L9.available_mV", 36.), ("reference.max_gap_mm", 5.), ("supply.rail_floor_V", 3.),
-    ("usb.USB1.min_coupling", .01), ("sections.tolerance", .4), ("mlcc.vbat.minimum_uF", .067), ("process.slot_ring_mm", .1), ("process.hole_track_mm", .2), ("process.hole_inner_copper_mm", .2), ("process.hole_hole_mm", .4), ("process.land_land_mm", .1), ("process.mask_track_mm", .05),
+    ("usb.USB1.min_coupling", .01), ("sections.tolerance", .4), ("mlcc.vbat.minimum_uF", .067), ("process.slot_ring_mm", .1), ("process.hole_track_mm", .2), ("process.hole_inner_copper_mm", .2), ("process.hole_hole_mm", .4), ("process.via_part_hole_mm", .1), ("process.pad_track_mm", .09), ("process.land_mm", .2), ("process.land_land_mm", .1), ("process.mask_track_mm", .05),
     ("bodies.C85923.CS13.minimum_gap_mm", .01), ("feedback.SD.limits_V", [1, 9]), ("startup.oscillator.min_ns", 0)])
 def test_a_loosened_limit_is_seen(name, value):
     now = limits.current()
@@ -451,6 +451,22 @@ def test_two_part_holes_need_their_web(copper, process):
     assert at(.44) == at(.44, "np_thru_hole") == {"DP40.5, DP40.7"} and not at(.451)
 
 
+@pytest.mark.parametrize("kind", ["thru_hole", "np_thru_hole"])
+@pytest.mark.parametrize("name", HOLES)
+def test_a_via_bore_near_the_hole_of_a_part_fails_on_its_own_net_too(copper, process, name, kind):
+    """1 Jan: a GND via 0.016 mm from the slot HDMI1.20, also GND. No check saw it."""
+    def at(mm):
+        pad, (a, b) = beside(copper, name, mm + .075)
+        via = replace(copper.vias[0], x=(a[0] + b[0]) / 2, y=(a[1] + b[1]) / 2, size=.3, drill=.15, net=pad.net, uuid="planted")
+        pads = [replace(p, kind=kind) if p is pad else p for p in copper.pads]
+        return errors(process(replace(copper, pads=pads, vias=[via])), "bore of a via")
+    assert [where.split(",")[0] for where in at(.19)] == [".".join(name)] and not at(.201)
+
+
+def test_every_via_bore_of_the_board_keeps_off_the_holes_of_parts(copper, process):
+    assert not errors(process(copper), "bore of a via")
+
+
 def test_two_lands_of_different_nets_need_their_gap(copper, process):
     """JLCPCB: 0.15 mm between SMD lands of different nets. ED20 has exactly that."""
     one, two = [p for p in copper.pads if p.ref == "ED20" and p.num in ("1", "2")]
@@ -459,6 +475,50 @@ def test_two_lands_of_different_nets_need_their_gap(copper, process):
         moved = replace(two, x=two.x - nearer * (two.x - one.x) / apart, y=two.y - nearer * (two.y - one.y) / apart, **other)
         return errors(process(replace(copper, pads=[moved if p is two else p for p in copper.pads])), "between the lands")
     assert at(.01) == {"ED20.1, ED20.2"} and not at(0.) and not at(.01, net=one.net)
+
+
+def track_beside(copper, pad, mm, layer, net):
+    """A short track `mm` above the upper edge of a land"""
+    y = pad.y + (pad.w if pad.rot % 180 else pad.h) / 2 + mm + .05
+    return replace(copper.tracks[0], a=(pad.x - .01, y), b=(pad.x + .01, y), w=.1, layer=layer, net=net)
+
+
+@pytest.mark.parametrize("name, layer", [(("DP40", "11"), layer) for layer in ("F.Cu", *INNER, "B.Cu")] + [(("C40", "1"), None)])
+def test_a_track_near_the_land_of_another_net_fails(copper, process, name, layer):
+    """1 Jan: 73 places between 0.0900 and 0.0993 mm on h15f, none of them at a ball. JLCPCB: 0.1 mm, 0.09 only "locally for BGA pads"."""
+    pad, = [p for p in copper.pads if (p.ref, p.num) == name]
+    layer = layer or ("F.Cu" if pad.on("F.Cu") else "B.Cu")
+    def at(mm, net="PLANTED"):
+        return errors(process(replace(copper, tracks=[track_beside(copper, pad, mm, layer, net)])), f"between a land and a track on {layer}")
+    assert at(.095) == {".".join(name) + ", PLANTED"} and not at(.101) and not at(.095, pad.net)
+
+
+def test_a_ball_land_may_have_its_track_at_the_drc_gap(copper, process):
+    """U4, U5 and U9. U1 and UD1 have their own row, 0.1 mm."""
+    ball = next(p for p in copper.pads if p.ref == "U4")
+    near = track_beside(copper, ball, .095, "F.Cu" if ball.on("F.Cu") else "B.Cu", "PLANTED")
+    assert not errors(process(replace(copper, tracks=[near])), "between a land and a track")
+
+
+def test_every_track_of_the_board_keeps_off_the_lands_of_other_nets(copper, process):
+    assert not errors(process(copper), "between a land and a track")
+
+
+def test_a_fill_or_a_via_land_near_a_mask_opening_fails(copper, process, fills):
+    """1 Jan: ED3.2, 0.0638 mm to a fill. The page says "neighboring traces" only, so this is our stricter reading."""
+    pad, = [p for p in copper.pads if (p.ref, p.num) == ("C40", "1")]
+    layer = "F.Cu" if pad.on("F.Cu") else "B.Cu"
+    top = pad.y + (pad.w if pad.rot % 180 else pad.h) / 2
+    def planted(mm):
+        via = replace(copper.vias[0], x=pad.x, y=top + mm + .15, size=.3, drill=.15, net="PLANTED", uuid="planted")
+        shape = LineString([(pad.x - .01, top + mm + .05), (pad.x + .01, top + mm + .05)]).buffer(.05)
+        return ["C40.1, PLANTED" in errors(r, "mask opening to a fill or via") for r in
+                (process(replace(copper, vias=[via])), process(copper, fills=[*fills, (layer, "PLANTED", shape, "")]))]
+    assert planted(.08) == [True, True] and planted(.095) == [False, False]
+
+
+def test_every_mask_opening_of_the_board_keeps_off_the_fills_and_vias(copper, process):
+    assert not errors(process(copper), "mask opening to a fill or via")
 
 
 def test_a_wider_mask_opening_counts_against_the_neighbouring_track(copper, process):

@@ -20,15 +20,21 @@
 | Ring of plated part holes and slots | 0.15 mm absolute minimum, 0.20 recommended | 0.20 mm, warning below; error below 0.15 (`process_checks.py`) | **h13** ____________ |
 | Via hole to via hole | 0.2 mm | 0.2 mm | **h13** ____________ |
 | Part hole to part hole | 0.45 mm | 0.45 mm, plated or not (`process_checks.py`) | **h13** ____________ |
+| Via hole to part hole or slot, any net [3] | no row; 0.2 mm is its row for two via holes | 0.2 mm, plated or not (`process_checks.py`) | **h13** ____________ |
 | Via hole to track | 0.2 mm | 0.2 mm | **h13** ____________ |
 | Inner via hole to copper | 0.2 mm | 0.2 mm | **h13** ____________ |
 | Inner part hole to copper [2] | 0.3 mm | 0.3 mm to tracks, vias and fills on In1 to In4 (`process_checks.py`); tracks and fills also in the `.kicad_dru` | **h13** ____________ |
 | Part hole to track [2] | 0.28 mm, 0.35 recommended | 0.28 mm on F.Cu and B.Cu (`process_checks.py` and `.kicad_dru`) | **h13** ____________ |
+| Land to track of another net, no ball | 0.1 mm, "stay well above if possible" | 0.1 mm on all six layers (`process_checks.py`); the DRC asks 0.09 | **h13** ____________ |
 | Ball land to track | 0.1 mm, 0.09 at least on multilayer | 0.1 mm (`process_checks.py`) | **h13** ____________ |
 | SMD land to land, different nets | 0.15 mm | 0.15 mm (`process_checks.py`) | **h13** ____________ |
 | Same-net track spacing | 0.25 mm | see `same_net.py` | **h13** ____________ |
 | Mask bridge | 0.10 mm, green | 0.10 mm (gate `fab.mask_web`, run by `review_package.py` on the plots) | **h13** ____________ |
 | Mask opening to a neighbouring track | 0.09 mm | 0.09 mm (`process_checks.py`) | **h13** ____________ |
+| Mask opening to a fill or via land | no row, "neighboring traces" only | 0.09 mm by our stricter reading (`process_checks.py`) | **h13** ____________ |
+| SMD land, no ball | 0.25 x 0.25 mm | 0.25 mm (`process_checks.py`) | **h13** ____________ |
+| Legend shapes | 0.15 mm wide | 0.15 mm, pin 1 marks also on the plot (`legend_widths.py`) | **h13** ____________ |
+| Web in a fill | no row; 0.09 mm is its row for tracks | 0.09 mm by our reading (`fill_webs.py`) | **h13** ____________ |
 | Plated slot width | 0.35 mm | 0.35 mm, and at least twice as long as wide (`process_checks.py`) | **h13** ____________ |
 | Hole position, hole size | ±0.075 mm, +0.13 / -0.08 mm | none, a tolerance [1] | |
 | Routed outline | ±0.2 mm, ±0.1 mm "Precision" | none, a tolerance [1]; copper stands 0.30 mm from the edge | |
@@ -37,6 +43,9 @@
 
 [2] Words of the [capability page][c], section "Traces", read on 31 Dec 2026, 03:03: "Inner layer PTH pad hole to copper clearance | 0.3mm" and "PTH to Track | 0.28mm | 0.35mm is recommended, minimum 0.28mm".
 
+[3] KiCad's `hole_to_hole` leaves out slots: the source of 10.0 says "Slots are generally milled _after_ drilling, so we ignore them". JLCPCB's page says "Plated slot is made by drill tools." A small trial board with `kicad-cli` 10.0.4 and bores 0.05 mm apart agreed: round part holes, plated or not, and pairs of vias were found, on one net too; a plated slot was not. **Before figures**, board h15f, MD5 1980e4c3, withdrawn: HDMI1.20 0.016 mm, TYPEC2.1 0.112 and 0.129 mm, all GND vias at GND slots.
+
+- **Before figures**, board h15f, MD5 1980e4c3, withdrawn, read from its Gerbers by the second reader: 73 places from a land to a track of another net between 0.0900 and 0.0993 mm, none at a ball, 39 of them at DP40. Four fills or via lands on B.Cu stood under 0.09 mm from a mask opening, the least 0.0638 mm at ED3.2. Until 1 Jan no check of ours asked either.
 - We measure from the wall of the hole as drawn, not from its ring. **Not stated by JLCPCB:** whether it means the finished or the drilled hole, whether planes count as copper, and whether slots count as holes. We take planes and slots (HDMI1, TYPEC1, TYPEC2) as included.
 - JLCPCB's [article on plated holes](https://jlcpcb.com/blog/pcb-pth) says "Anti-pad clearance in internal planes should be at least 0.2 mm". That is general advice and less strict. We hold the 0.3 mm.
 - Until 31 Dec our files asked for 0.20 mm only, the value for vias. **Before figures**, trial board MD5 edce0245, withdrawn: 97 places under the limit, counted once per hole, net and layer: In1 31, In2 14, In3 30, In4 22. The least was 0.2005 mm, a fill at DP40.1. One was a track: I2C2_SDA on In3, 0.220 mm from DP40.23. None on F.Cu or B.Cu; the least there was 0.2998 mm.
@@ -47,6 +56,21 @@
 
 - JLCPCB fills with epoxy and plates over. By its page this is the default from 6 layers up, for vias of 0.15 to 0.55 mm, and vias may stand in BGA pads.
 - 0.15 mm through 1.0 mm is an aspect ratio of 6.7 to 1.
+- **Via wider than its land, outside U1 and UD1.** JLCPCB's [via-in-pad guide](https://jlcpcb.com/help/article/via-in-pad-pofv-guide) says "the via size must not exceed the pad size". It speaks of BGA pads, so we hold it at U1 and UD1 (`ball_vias.py`) and name the other places here. Board h15f, MD5 1980e4c3, withdrawn: 35 places, counted on its Gerbers by the second reader and by us on the board file. At all 35 the bore lies inside the land and the via has the net of the land. What the wider ring does: it widens the copper beside the land. Distances to other copper are checked with the ring, the ring lies under the mask outside the opening.
+
+  | Land, narrow side | Via | Lands |
+  |---|---|---|
+  | 0.20 mm | 0.40/0.20 | ED10.5 |
+  | 0.20 mm | 0.35/0.15 | HDMI1.4 |
+  | 0.20 mm | 0.30/0.15 | HDMI1.7, .13, .19; U2.2 (two vias), .8, .16, .17, .20; ED7.4; ED9.1; ED10.1; ED15.1, .2, .4, .5 |
+  | 0.25 mm | 0.30/0.15 | U6.8, .9 |
+  | 0.30 mm | 0.35/0.15 | CD13.1, .2 |
+  | 0.30 mm | 0.40/0.20 | CS16.2 |
+  | 0.30 mm | 0.45/0.25 | CC8.1, CW26.2 |
+  | 0.35 mm | 0.45/0.25 | CP11.2, CS14.1, R39.1, RW10.2, R49.1, RH14.1, RP4.1 |
+  | 0.40 mm | 0.45/0.25 | CP13.2, ED2.2, Y3.7 |
+
+  **h13** The same list on the final board: ____________
 - **h13** Every via that touches a land, from `board.via_lands` and `process_checks.py`: ____________
 
 ## Mask openings at ball lands

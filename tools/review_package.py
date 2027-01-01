@@ -39,6 +39,7 @@ import one_thread
 from rea_hardware import fab, kicad
 from rea_hardware import sexpr as sx
 from rea_hardware.gates import run_gates
+from rescope import legend_widths
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = "tau-zero-rpi-clone"
@@ -431,6 +432,8 @@ def export(out, when):
 
     # Before the table goes in: the gate takes every file that KiCad did not plot for a stray
     rep.run("Gerbers and drill: a second plot of the board is the same (gate fab.package)", gate, "6 copper layers, 7 others, 2 drill files")
+    rep.run("Legend: shapes wide enough, pin 1 marks left on the new plots (legend_widths.py)", lambda: [f"{f.where}: {f.message}" for f in legend_widths.check(
+        legend_widths.shapes(pcb), legend_widths.read_plots(files / f"{SLUG}-gerbers.zip"), legend_widths.registered()).findings], "both faces")
     rep.run("Solder mask webs of the new plots (gate fab.mask_web)", lambda: mask_errors(work), "both faces")
     set_dates(files, when)
     run = subprocess.run([sys.executable, str(ROOT / "tools/rescope/impedance_table.py"), str(pcb), str(gerbers / TABLE)], capture_output=True, text=True, cwd=ROOT)
