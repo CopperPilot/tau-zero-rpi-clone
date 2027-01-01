@@ -63,15 +63,25 @@ def test_a_pin_1_mark_cut_away_on_the_plot_is_found(marks):
 
 def test_a_mark_taken_out_of_the_board_file_is_found(marks):
     less = [m for m in marks if m[0] != "U2"]
-    assert errors(legend_widths.check(less), "gone from the board file") == {"U2"}
-    assert not errors(legend_widths.check(less, registered={"U2"}), "gone from the board file")        # held by the gate fab.package
+    assert errors(legend_widths.check(less), "no pin 1 mark") == {"U2"}
+    assert not errors(legend_widths.check(less, registered={"U2"}), "no pin 1 mark")        # held by the gate fab.package
     assert legend_widths.check([]).status == "FAIL"
 
 
 def test_the_shapes_of_the_board_are_read():
     found = legend_widths.shapes(PCB)
     assert {"line", "circle", "poly"} <= {row[1] for row in found} and {row[2] for row in found} == {"F", "B"}
-    assert legend_widths.MARKED <= {row[0] for row in found} | legend_widths.registered()
+
+
+def test_every_part_with_a_direction_has_to_have_a_mark(marks):
+    """Ordered for h15g on 1 Jan: U9, Y3, ANT1, HDMI1, TYPEC1, TYPEC2. Those with a dot on h15f may not lose its record either. J1 is held by j1_marks.py."""
+    wanted = {"U9", "Y3", "ANT1", "HDMI1", "TYPEC1", "TYPEC2"} | {"ED7", "ED9", "ED10", "ED11", "ED12", "ED15", "ED17", "D1", "D2", "D17", "CP26", "U3", "U4", "U5", "U7"}
+    for ref in sorted(wanted):
+        assert errors(legend_widths.check([m for m in marks if m[0] != ref]), "no pin 1 mark") == {ref}
+
+
+def test_every_part_with_a_direction_has_its_mark_on_the_board():
+    assert not errors(legend_widths.check(legend_widths.shapes(PCB), registered=legend_widths.registered()), "no pin 1 mark")
 
 
 def test_every_legend_shape_of_the_board_can_be_printed():
