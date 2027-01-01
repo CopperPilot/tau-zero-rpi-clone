@@ -55,6 +55,21 @@ def test_a_dot_nobody_owns_and_a_pin_that_is_not_there_are_found():
     assert mark_owner.check([], PADS).status == "FAIL"
 
 
+def test_a_record_that_names_another_pin_than_1_is_found():
+    """A dot recorded as U2.10 lies nearest to pin 10 and is still no pin 1 mark."""
+    res = mark_owner.check([mark(0, 3.2, "U2.10")], PADS)
+    assert res.status == "FAIL" and "not pin 1" in res.findings[0].message
+    for name in ("U4.A1", "TYPEC1.A1B12"):
+        assert mark_owner.check([mark(-.5, name=name)], [pad(*name.split("."), 0)]).status == "PASS"
+
+
+def test_a_small_lead_is_listed_and_is_no_error():
+    near = mark_owner.check([mark(.45)], PADS)          # .25 mm to pin 1, .35 to pin 2
+    assert near.status == "WARN" and near.ok and near.findings[0].where == "U2.1"
+    assert all(s in near.findings[0].message for s in ("look at it", "0.250", "U2.2", "0.350"))
+    assert mark_owner.check([mark(.44)], PADS).status == "PASS" and mark_owner.check([mark(.497)], PADS).status == "FAIL"
+
+
 def test_a_reason_is_shown_and_cures_nothing():
     bad = mark_owner.Mark("U2.1", "F", (-1.2, 0.), "no room between U2 and C5")
     res = mark_owner.check([bad], PADS)

@@ -26,10 +26,11 @@ else:
     import legend_widths
     import process_checks
 
-FIRST = ("1", "A1")
+FIRST = ("1", "A1", "A1B12")     # A1B12: the land that the USB-C contacts A1 and B12 share
 # Shapes that look like a pin 1 mark and are none. Shown in the output
 NO_PIN_1_MARK = {("TF1", "poly"): "arrow at the card mouth, 30 Dec 2026. Its pin 1 mark is the dot beside contact 1"}
 EQUAL = .01     # mm. Two pins this close to even are no answer to whose mark it is
+LOOK = .1       # mm. Our own choice, no published limit: with a smaller lead the eye has to judge, and the legend print shifts too
 
 
 class Mark(NamedTuple):
@@ -68,6 +69,9 @@ def check(marks, pads):
         if name is None:
             res.error("[requirement] a dot on the board without a row in the legend record: nobody can say whose pin 1 it marks", spot)
             continue
+        if name.rsplit(".", 1)[-1] not in FIRST:
+            res.error(f"[requirement] the record names {name} for the mark at {spot}, which is not pin 1", name)
+            continue
         near = {}
         for pin, shape, r in lands[side]:
             near[pin] = min(near.get(pin, math.inf), max(shape.distance(Point(x, y)) - r, 0.))
@@ -78,6 +82,8 @@ def check(marks, pads):
         res.metrics["marks"].setdefault(name, []).append([spot, round(own, 3), other, round(mm, 3)])
         if mm < own + EQUAL:
             res.error(f"[requirement] mark at {spot}: {own:.3f} mm to its own pin, {other} is at {mm:.3f} mm" + (f". Reason given: {reason}" if reason else ""), name)
+        elif mm - own < LOOK - 1e-6:
+            res.warn(f"[recommendation] look at it: mark at {spot}, {own:.3f} mm to its own pin, {other} at {mm:.3f} mm, lead under {LOOK} mm (our own choice)", name)
     return res
 
 
@@ -88,4 +94,4 @@ if __name__ == "__main__":
     args = cli.parse_args()
     result = check(*read(args.pcb, args.record))
     print(json.dumps(asdict(result), indent=1, default=str))
-    raise SystemExit(result.status != "PASS")
+    raise SystemExit(not result.ok)
