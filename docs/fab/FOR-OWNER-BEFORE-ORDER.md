@@ -9,12 +9,11 @@ Findings that do not reopen the layout (owner decision of 1 Jan 2027, point H). 
 | No. | What | What can happen | What shows it |
 |---|---|---|---|
 | 1 | **Weak signals at the two USB-C sockets.** With the weakest signal the USB standard allows at the socket, the processor gets 138 to 139 mV (trial). The standard recommends 150 mV there. Allwinner does not say how little it can read | Errors, or no high speed, with a weak device or a long cable | The USB test on the first board, for the devices tested ([BRINGUP.md 11.22](../../firmware/BRINGUP.md#1122-usb-at-high-speed)) |
-| 2 | **USB2 on the flat cable connector J1 is almost at its limit:** 798 of 800 ps (trial), USB3 742 | A cable or a board from the unlucky end of production is over it. Same signs as in 1, on J1 | The same test |
+| 2 | **USB2 on the flat cable connector J1 is almost at its limit:** 798 of 800 ps (trial); USB3 has 742 | A cable or a board from the unlucky end of production is over it. Same signs as in 1, on J1 | The same test |
 | 3 | **The new protection diodes at the USB-C data lines can stay switched on after a static discharge** (ED11, ED12, ED28, ED29), until the line next goes low. This rests on figures of similar parts, the maker gives none for this one | One broken data packet, which USB repeats by itself. Calculated | Nothing in our tests. Seen only in use |
 | 4 | **The same diodes with a broken cable** that puts 5 V on a data line: they are made for 5.0 V, the line can reach 5.25 V. They start to conduct at 6 V at the least; the maker gives no figure in between | With the broken cable alone probably nothing. If a static discharge comes at the same time, the diode can stay on and break: two faults at once | Nothing in our tests |
 | 5 | **Solder for these four diodes.** Our lands are larger than the maker's, and the printed solder is a little under the maker's target (area ratio 0.60, target over 0.62). We do not know how thick JLCPCB's stencil is; we assume 0.10 mm | A diode is not soldered or stands crooked. That USB port then has no protection, or does not work | A look at the four parts on the delivered boards, and the USB test |
-| 6 | **Narrower room at the power chip U2, the HDMI socket and the 40-pin header.** JLCPCB's limits made us change the lands: U2 and HDMI1 wider, the header smaller. No maker's drawing covers this | A bridge or a weak joint at U2 or HDMI1 | The look and the rail checks before the first start; the picture test |
-| 7 | **The supply VCC_IO of the processor** (3.3 V for its pins) was in none of our questions to you. By calculation it holds a fast load step only if the power chip reacts as fast as we assume | Errors of the SD card or the radio under load, or a restart | The ripple test ([BRINGUP.md 11.23](../../firmware/BRINGUP.md#1123-ripple-of-the-soc-supplies)) |
+| 6 | **Narrower room at the power chip U2, the HDMI socket and the 40-pin header.** JLCPCB's limits made us change the lands: U2, U7, HDMI1 and the five protection arrays (ED7, ED9, ED10, ED15, ED17) wider, the header smaller. No maker's drawing covers this | A bridge or a weak joint at one of them | The look and the rail checks before the first start; the picture test |
 
 ## What came out of points you decided
 
@@ -31,5 +30,6 @@ They come with the final layout. If one is worse than what you accepted, you get
 
 **Not in this list, because they need your answer first:**
 
-- The short dip of the 5 V supply when a device is plugged into a powered adapter on TYPEC2. You accepted 30 us, the calculation now gives 31.2 us.
+- The short dip of the 5 V supply when a device is plugged into a powered adapter on TYPEC2. You accepted at most 2.8 V for 30 us. The calculation now gives up to 2.5 V for up to 0.15 ms, five times as long. What you notice stays the same: the HDMI picture or a device on J1 or the header can drop out.
 - A static discharge into the supply pin of TYPEC2. You accepted 17 to 23 V. The calculation now gives 22 to 23.5 V, and 33 to 35 V for about a billionth of a second with the inductance of the tracks, which we had to assume. The switch takes 6 V, so the risk is the same kind, only larger.
+- The supply for the processor's pins (VCC_IO) and the 3.3 V rail under load steps, the free area and the ground vias at the antenna, the voltage peaks on the SD card and radio lines, and the noise of the power chip at the Wi-Fi supply. Table "With the owner since 1 Jan 2027" in [TABLES.md](electrical/TABLES.md), section 8.

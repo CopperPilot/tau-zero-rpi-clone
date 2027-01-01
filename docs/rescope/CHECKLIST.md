@@ -93,7 +93,7 @@ Run the commands from the repository root with the Python of rea-hardware and `P
 - [ ] R4.09 5 V copper: +5V at every plug voltage (waiver 10), and 0.52 A at J1 and the header.
   - Proof: `tools/rescope/rail_case.py BOARD`, `tools/rescope/j1_case.py BOARD`, in `tools/check_design.py` | Who: any agent | Today: **waiting for the layout**
 - [ ] R4.10 No open blocker, FAIL or UNKNOWN without a decision in any electrical table (brief: "no open blocker").
-  - Proof: [TABLES.md](../fab/electrical/TABLES.md), every row | Who: any agent; accepting a remaining UNKNOWN: owner | Today: **missing** (section 8 of the tables: 16 rows moved to R9 by the owner, the last two on 30 Dec, rows 7 and 14 closed, rows 6, 13 and 18 accepted by the owner on 29 Dec. Left: the layout rows 1, 5 and 12, the temperature table and the narrow power copper (5d, 5e) on the final copper, the final copper in the start-up model, the dip of row 6 (31.2 us, accepted were 30), in section 9 VCC_IO and the memory margins on the release board, and the conditions of 1 Jan 2027: no figure worse than in the letter, USB0 and USB1 inside 800 ps. "RESET of the SoC against +1V35", the keep-out of the AP6212, memory timing, USB, HDMI and AVCC are accepted by the owner, not proven, 30 Dec, second set; the supply steps, hold of SD card and radio, SD D0, D1, SDIO D2, the GND vias of the memory, 720p60 and TYPEC2, 1 Jan. The old numbers were question 5b and 13)
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md), every row | Who: any agent; accepting a remaining UNKNOWN: owner | Today: **missing** (section 8 of the tables: 16 rows moved to R9 by the owner, the last two on 30 Dec, rows 7 and 14 closed, rows 6, 13 and 18 accepted by the owner on 29 Dec. Left: the layout rows 1, 5 and 12, the temperature table and the narrow power copper (5d, 5e) on the final copper, the final copper in the start-up model, the dip of row 6 (up to 0.15 ms, accepted were 30 us), the other rows that are with the owner, in section 9 VCC_IO and the memory margins on the release board, and the conditions of 1 Jan 2027: no figure worse than in the letter, USB0 and USB1 inside 800 ps. "RESET of the SoC against +1V35", the keep-out of the AP6212, memory timing, USB, HDMI and AVCC are accepted by the owner, not proven, 30 Dec, second set; the supply steps, hold of SD card and radio, SD D0, D1, SDIO D2, the GND vias of the memory, 720p60 and TYPEC2, 1 Jan. The old numbers were question 5b and 13)
 - [ ] R4.11 U8 capacitors C45 and C46: copper at least 0.8 mm wide to U8, ground vias at U8 pin 8 and at both capacitors (condition of waivers 19 and 20).
   - Proof: `tools/rescope/u8_capacitors.py`, in `tools/check_design.py` | Who: any agent | Today: **waiting for the layout** (passes on the unrouted boards M `n6q` and D `base_d10`)
 - [ ] R4.12 Every switching converter (found in the netlist) has the maker's least output capacitance at its inductor and input capacitance at its chip: within 3 mm through copper (our own choice), each with a GND via.
@@ -265,7 +265,7 @@ Accepted by the owner on 30 Dec, second set, points A, B and D: **not proven**, 
 - [ ] R9.27 (H) RESET rises while +1V35 is steady at 0.80 to 1.45 V, 20 of 20 plug-ins start. 10 minutes in FEL: input current rises by at most 20 mA.
   - Proof: [BRINGUP.md 11.26](../../firmware/BRINGUP.md#1126-reset-of-the-soc-while-1v35-is-at-its-default), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 25, reading written down | Who: owner | Today: **needs the first board**, accepted by the owner, not proven (30 Dec, second set, point A, Q7)
 - [ ] R9.28 (H) Wi-Fi at 3 m, four positions: at least 20 Mbit/s each way, at least -65 dBm in the best one.
-  - Proof: [BRINGUP.md 11.27](../../firmware/BRINGUP.md#1127-wi-fi-near-the-boards-own-copper), for the unpublished keep-out of the AP6212, reading written down | Who: owner | Today: **needs the first board**, accepted by the owner, not proven (30 Dec, second set, point A, Q6). The Wi-Fi loss with a display at 720p60 is not part of it and stays open
+  - Proof: [BRINGUP.md 11.27](../../firmware/BRINGUP.md#1127-wi-fi-near-the-boards-own-copper), for the unpublished keep-out of the AP6212, reading written down | Who: owner | Today: **needs the first board**, accepted by the owner, not proven (30 Dec, second set, point A, Q6). The Wi-Fi loss with a display at 720p60: accepted by the owner as a stated limit, not proven (1 Jan, point E, Q8)
 - [ ] R9.29 (H) Header DP40 does not touch the radio module and stands at most 0.3 mm off the board, every board.
   - Proof: [BRINGUP.md 11.28](../../firmware/BRINGUP.md#1128-header-beside-the-radio), for draft B24 in [COMMON_ROWS.md](../fab/COMMON_ROWS.md), reading written down | Who: owner | Today: **needs the first board**, accepted by the owner, not proven (30 Dec, second set, point B, Q8)
 - [ ] R9.31 (H) Input of U6 when a live cable is plugged in: falls by at most 10 V/us, peaks at most 28 V, 10 of 10 plug-ins.
@@ -288,6 +288,11 @@ Accepted by the owner on 1 Jan 2027, point A: **not proven**, measured here, and
 - [ ] R9.36 (H) Wi-Fi with 4 bits at 40 MHz: 10 minutes each way at 20 Mbit/s or more, 1 GB with the same checksum, 0 errors in the kernel log.
   - Proof: [BRINGUP.md 11.33](../../firmware/BRINGUP.md#1133-wi-fi-transfer-over-10-minutes), result written down | Who: owner | Today: **needs the first board**, accepted by the owner, not proven (1 Jan, point A, Q3 and Q5): hold time, and B40 and B41 in [COMMON_ROWS.md](../fab/COMMON_ROWS.md)
 
+**With the owner, not accepted:**
+
+- [ ] R9.37 (H) Noise of the supplies at the radio: at 1 and at 54 Mbit/s, Wi-Fi needs at most 3 dB more signal with CPU and memory loaded than idle.
+  - Proof: [BRINGUP.md 11.34](../../firmware/BRINGUP.md#1134-supply-noise-at-the-radio), from [TABLES.md](../fab/electrical/TABLES.md) section 8, "With the owner since 1 Jan 2027", reading written down | Who: owner | Today: **needs the first board**. The owner has been asked whether it may wait for it
+
 ## Red, accepted by the owner
 For the final checker. These findings stay red **only** because of the points A to D of the owner's second set of 30 Dec and the points A to G of 1 Jan 2027 ([BRIEF.md](../BRIEF.md)). Report them as "accepted by the owner, not proven", never as passed. No check and no limit was changed for them.
 Names from the run of `tools/release.py` on h14 (commit 01bd302, board MD5 43e7134c). **To be compared with the run on h15.** `board.critical` stands for `board.prototype` too, except in the row on margins.
@@ -308,7 +313,15 @@ Names from the run of `tools/release.py` on h14 (commit 01bd302, board MD5 43e71
 | `test_header_6l.py` | `lies on In3`, `I2C2_SDA_PI10` and `I2C2_SCL_PI9` | 1 Jan, A, Q4 | R9.35 |
 | `edge_rails.py` | `OPEN, 2.5 mm`, 26 parts, and ANT1: body 0.300 and land 0.400 mm | 1 Jan, D, Q7 | condition in R9.01 |
 | | the line of `rea/margins.json`: `ddr3l-read-setup`, `-read-hold`, `-write-setup`, `-write-hold`, `-ca-setup`, `-ca-hold` | D, Q12. Holds only while the calculated margins of the chosen settings are over 0 on the release board (TABLES.md section 9) | R9.33 |
+| `[checklist] 08.07` Authorize the prototype | open until somebody has approved the archive for the order | none | **owner's approval**, red |
+| `[checklist] 09.01` Inspect first articles | open until somebody has a finished board | none | **only after the order**, red |
+| `[checklist] 09.02` Measure startup and faults | open until somebody has a finished board | none | **only after the order**, red |
+| `[checklist] 09.03` Exercise boot and DRAM | open until somebody has a finished board | none | **only after the order**, red |
+| `[checklist] 09.04` Validate interfaces and power | open until somebody has a finished board | none | **only after the order**, red |
+| `[checklist] 09.05` Correlate thermal and RF | open until somebody has a finished board | none | **only after the order**, red |
+| `[checklist] 09.06` Authorize production separately | open until somebody has a finished board | none | **only after the order**, red |
 
+- **The seven `[checklist]` rows are accepted by nobody.** They stand here because no work before the order can close them.
 - **One more name of that line, `pdn-impedance`, is not covered:** it stands for all supplies of the SoC. Q1 of 1 Jan covers VDD_CPU, VDD_SYS, +1V35 and +1V8, Q5 of 30 Dec AVCC. VCC_IO was in no question to the owner; it is calculated to hold at the assumed speed of the regulators only.
 - **No check is red because of Q4, Q5 alone, Q6, Q11 and Q14.** They are rows of TABLES.md.
 - **Every other finding of these gates is not covered by this table,** among them the spacing, via counts and lengths of the DDR lines, decoupling, and the missing checklist reviews. The acceptance of Q12 is about timing that cannot be proven, not about the DDR geometry.

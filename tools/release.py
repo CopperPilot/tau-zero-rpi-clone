@@ -127,7 +127,7 @@ PROVES = {
 ITEM = re.compile(r"^- \[(.)\] (R\d+\.\d+)\b(.*)$", re.M)
 SHEETS = 7
 PACKAGE_ROWS = 14
-REVIEW = "schematic-review-main.json"
+REVIEWS = "schematic-review-main.json", "review-main.json"
 
 
 @dataclass
@@ -722,9 +722,10 @@ def inside(args):
         script, *rest = line.split()
         rel.tool(f"tools/{script}", rest, silent=script in SILENT)
     calculations(rel)
-    if (ROOT / "rea" / REVIEW).is_file():       # the gate compares its digest with the schematic, so an old review does not pass
-        (ROOT / "build/rea").mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ROOT / "rea" / REVIEW, ROOT / "build/rea" / REVIEW)
+    for name in REVIEWS:
+        if (ROOT / "rea" / name).is_file():       # the gates compare its digest with the design, so an old review does not pass
+            (ROOT / "build/rea").mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / "rea" / name, ROOT / "build/rea" / name)
     rel.tool("tools/rescope/impedance_table.py", [ROOT / PCB, reports / "impedance-table.txt"], item="Impedance table")
     rel.tool("tools/hard_constraints.py", ["--write", reports / "hard-constraints.md"], item="Hard constraints", judge=verdict)
     rel.tool("tools/mechanical_check.py", ["--write", reports / "mechanical.md"], item="3D check", judge=verdict)

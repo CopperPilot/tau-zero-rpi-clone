@@ -498,3 +498,10 @@ def test_the_moved_group_changes_no_verdict(rel):
                                                      "Other open errors of the same gates: 1."))
     assert accepted < text.index("| ramp-io |") < moved < text.index("| io-pll |") < still < text.index("| C54 |")
     assert "**FAIL: 1 of 1 rows fail.**" in text and data["passed"] is False and [m[3] for m in data["moved_to_r9"]] == ["io-pll"] and data["other_open"] == [["C54", "[decoupling] far"]]
+
+
+def test_both_reviews_are_taken_from_the_commit():
+    """review.design and schematic.review read build/rea, which is not in git. The gates compare the digest, so an old file does not pass."""
+    assert r.REVIEWS == ("schematic-review-main.json", "review-main.json")
+    body = (r.ROOT / "tools/release.py").read_text()
+    assert 'for name in REVIEWS:' in body and 'shutil.copy2(ROOT / "rea" / name, ROOT / "build/rea" / name)' in body

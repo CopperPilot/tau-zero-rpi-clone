@@ -14,7 +14,7 @@ MOVED = {"2": "11.2", "3": "11.3", "6a": "11.4", "8": "11.5", "8a": "11.6", "9":
 ACCEPTED = {"6": "2.8 V", "13": "not required", "18": "README"}      # decisions 3, 4 and 5 of 29 Dec
 STEPS = {**MOVED, "U8 spikes": "11.1", "DDR_VREF": "11.14", "3.3 V at the header": "11.15", "SDIO pull-ups": "11.16", "poweroff": "11.17",
          "+3V3 rise": "11.20", "LPO jitter": "11.21", "USB": "11.22", "ripple": "11.23", "HDMI": "11.25", "Wi-Fi": "11.27", "header": "11.28", "SD clock": "11.29", "live cable": "11.30", "AVCC": "11.31",
-         "SD file": "11.32", "Wi-Fi transfer": "11.33"}
+         "SD file": "11.32", "Wi-Fi transfer": "11.33", "supply noise at the radio": "11.34"}
 MARK = "**R9, first board**"
 NUMBER = r"\d+(\.\d+)? ?(V|mV|A|ppm|C|dB|ms|kOhm|errors|plug-ins|dBm|Mbit/s|mm)\b|\d ?%"
 
@@ -150,7 +150,7 @@ def test_the_rows_that_the_owner_accepted_say_so_and_stand_in_the_readme():
         line, = [x for x in known.splitlines() if x.startswith(start)]
         assert figure in line and "U4 takes 6 V" in line and "PASS" not in line
         assert ("the owner accepted 17 to 23 V, the higher figures are with him" if "discharge" in start else "Accepted by the owner, not proven.") in line
-    for text in ("up to 30 µs", "plug the device into the adapter first", "picture drops out", "5.6 W", "2.9 W", "drop out or do not start", "Linux gives no reason"):
+    for text in ("up to 0.15 ms", "The owner accepted 30 µs, the longer time is with him", "plug the device into the adapter first", "picture drops out", "5.6 W", "2.9 W", "drop out or do not start", "Linux gives no reason"):
         assert text in known, text
 
 
@@ -162,7 +162,7 @@ def test_nothing_waits_for_the_owner_and_the_step_for_c54_is_linked():
 
 def test_what_the_owner_did_not_name_stays_open():
     """The owner's answers close only the points named (docs/BRIEF.md, end)."""
-    for item, words in {"R4.04": "second reading", "R4.05": "final copper", "R4.10": "the dip of row 6 (31.2 us, accepted were 30)"}.items():
+    for item, words in {"R4.04": "second reading", "R4.05": "final copper", "R4.10": "the dip of row 6 (up to 0.15 ms, accepted were 30 us)"}.items():
         line = re.search(rf"^- \[ \] {re.escape(item)} .*\n  - Proof: .*$", CHECKLIST, re.M)[0]
         assert words in line and re.search(r"\*\*(waiting for the layout|missing[^*]*)\*\*", line), item
 
@@ -341,7 +341,7 @@ def test_the_second_set_closes_only_its_points():
         assert name in text[text.index("**Not in this set, answered on 1 Jan 2027:**"):], name
     # Not in any question to the owner, so still open
     still = TABLES[TABLES.index("**Still open before the order**"):TABLES.index("### ", TABLES.index("**Still open before the order**"))]
-    for name in ("31.2 us, accepted were 30 us", "owner_bounds.py", "the condition for USB0 and USB1", "accepted were 17 to 23 V"):
+    for name in ("up to 2.5 V for up to 0.15 ms, accepted were 2.8 V and 30 us", "owner_bounds.py", "the condition for USB0 and USB1", "accepted were 17 to 23 V"):
         assert name in still, name
     lines = TABLES[TABLES.index("## 9. Signal"):].splitlines()
     supply, = [x for x in lines if x.startswith("| **Supply at the SoC and memory**")]
@@ -396,6 +396,27 @@ def test_the_order_steps_carry_the_decisions_of_january():
                  "Rails on delivery: JLCPCB removes them", "carries a risk of board damage, especially for mouse-bite panels", "limited to a refund of the PCBA cost"):
         assert text in order, text
     assert "**Use 1080p60, or a Wi-Fi channel outside 7 to 10.**" in README
+
+
+ASKED = {"Row 6": "11.22", "TYPEC2 strike": None, "VCC_IO and +3V3": "11.23", "Antenna": "11.9", "Peaks, SD card": "11.29", "Peaks, radio bus": "11.16", "Supply noise at the radio": "11.34"}
+
+
+def test_what_lies_with_the_owner_has_a_row_and_is_not_accepted():
+    """One table, so that his answer changes one place. Nothing in it may read as accepted or passed."""
+    text = TABLES[TABLES.index("### With the owner since 1 Jan 2027"):TABLES.index("Facts behind the three accepted rows of 29 Dec")]
+    rows = {line.split("|")[1].strip(): [c.strip() for c in line.strip("| ").split(" | ")] for line in text.splitlines() if line.startswith("| ") and not line.startswith("| What")}
+    assert set(rows) == set(ASKED)
+    for name, step in ASKED.items():
+        assert rows[name][-1] == "**asked, not answered**" and "PASS" not in " ".join(rows[name]), name
+        assert step is None or f"BRINGUP.md {step}](../../../firmware/BRINGUP.md#{anchor(step)})" in " ".join(rows[name]), name
+
+
+def test_the_rows_that_only_the_order_or_the_owner_can_close_are_named_red():
+    text = CHECKLIST[CHECKLIST.index("## Red, accepted by the owner"):CHECKLIST.index("## Files of old boards")]
+    titles = {i["id"]: i["title"] for i in json.loads((ROOT / "rea/checklist.json").read_text())}
+    for number in ("08.07", "09.01", "09.02", "09.03", "09.04", "09.05", "09.06"):
+        row, = re.findall(rf"^\| `\[checklist\] {re.escape(number)}` .*$", text, re.M)
+        assert titles[number] in row and ("**owner's approval**, red" if number == "08.07" else "**only after the order**, red") in row
 
 
 @pytest.mark.parametrize("number, step, bus", [("R9.35", "11.32", "mmc0"), ("R9.36", "11.33", "mmc1")])
