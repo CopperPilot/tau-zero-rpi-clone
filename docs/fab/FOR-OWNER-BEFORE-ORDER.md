@@ -2,14 +2,14 @@
 
 Findings that do not reopen the layout (owner decision of 1 Jan 2027, point H). Read this list before you order. It holds only what you have not decided yet, and what we found out after your decision. Everything you accepted stands in [BRIEF.md](../BRIEF.md) and in [TABLES.md](electrical/TABLES.md#8-open-blockers-r410), section 8.
 
-**State: draft, for layout h15g, which is not finished.** Figures marked "trial" come from its trial file `h15g_d5` (md5 23d8699f) and are calculated again on the final file. Nothing here is measured.
+**State: draft, for layout h15g, which is not finished.** Figures marked "trial" come from `h15g_d8` (md5 38b6cb6c), the file meant for the freeze, and are calculated again in the release run. Nothing here is measured.
 
 ## Findings with a risk
 
 | No. | What | What can happen | What shows it |
 |---|---|---|---|
 | 1 | **Weak signals at the two USB-C sockets.** With the weakest signal the USB standard allows at the socket, the processor gets 138 to 139 mV (trial). The standard recommends 150 mV there. Allwinner does not say how little it can read | Errors, or no high speed, with a weak device or a long cable | The USB test on the first board, for the devices tested ([BRINGUP.md 11.22](../../firmware/BRINGUP.md#1122-usb-at-high-speed)) |
-| 2 | **USB2 on the flat cable connector J1 is almost at its limit:** 798 of 800 ps (trial); USB3 has 742 | A cable or a board from the unlucky end of production is over it. Same signs as in 1, on J1 | The same test |
+| 2 | **USB2 on the flat cable connector J1 can be over its limit when the board is made.** As drawn it is at 747 of 800 ps (trial). JLCPCB may make the tracks 10 % off: then it reaches 806 to 920 ps. USB3 stays inside, 718 as drawn and 764 at most in the same cases | A board from the unlucky end of production is over the limit of the USB standard. Same signs as in 1, on J1 | The same test, but only for the boards tested |
 | 3 | **The new protection diodes at the USB-C data lines can stay switched on after a static discharge** (ED11, ED12, ED28, ED29), until the line next goes low. This rests on figures of similar parts, the maker gives none for this one | One broken data packet, which USB repeats by itself. Calculated | Nothing in our tests. Seen only in use |
 | 4 | **The same diodes with a broken cable** that puts 5 V on a data line: they are made for 5.0 V, the line can reach 5.25 V. They start to conduct at 6 V at the least; the maker gives no figure in between | With the broken cable alone probably nothing. If a static discharge comes at the same time, the diode can stay on and break: two faults at once | Nothing in our tests |
 | 5 | **Solder for these four diodes.** Our lands are larger than the maker's. The printed solder just meets the maker's target if JLCPCB's stencil is 0.10 mm thick (area ratio 0.635, target over 0.62). We do not know how thick it is | A diode is not soldered or stands crooked. That USB port then has no protection, or does not work | A look at the four parts on the delivered boards, and the USB test |
