@@ -190,7 +190,7 @@ def test_both_guides_keep_a_charger_away_from_typec2():
     """Over U4's 6 V by estimate, and only the user can prevent it. The warning closes nothing: the row of TABLES stays open."""
     for text in (README, BRINGUP):
         line, = [x for x in text.splitlines() if x.startswith("**") and "Never" in x and "into TYPEC2.**" in x or x.startswith("**Never connect") and "to TYPEC2.**" in x]
-        assert all(word in line for word in ("charger", "cable that already has power", "PC", "ower goes only into TYPEC1", "no power for devices", "6 V at most"))
+        assert all(word in line for word in ("charger", "cable that already has power", "PC", "ower goes only into TYPEC1", "no power for devices", "6 V at most", "fails shorted", "HDMI, J1 and the"))
 
 
 def test_pwron_is_never_strapped_to_ground():
