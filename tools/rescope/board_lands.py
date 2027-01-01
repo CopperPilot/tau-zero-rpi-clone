@@ -143,7 +143,8 @@ def main():
     pcb = Path(sys.argv[1]) if len(sys.argv) > 1 else BOARD
     bad, drawn, plain = findings(sx.load(pcb), json.loads((ROOT / "rea/critical.json").read_text())["land_patterns"])
     print(*(f"FAIL {b}" for b in bad), sep="\n")
-    print(f"{len(drawn)} parts against a maker's drawing, {len(plain)} against the library footprint. {len(bad)} differ from the record")
+    print(f"{len(drawn)} parts against a maker's drawing, {len(plain)} against our own library footprint. {len(bad)} differ from the record")
+    print(f"For those {len(plain)} parts this shows only that the board equals our library. It doesn't show that the land is right: the maker's land is compared in tools/land_makers.py and docs/fab/parts-audit.md")
     return bool(bad) or not drawn or not plain
 
 
