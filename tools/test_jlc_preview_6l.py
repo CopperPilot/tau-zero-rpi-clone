@@ -75,7 +75,7 @@ def test_the_bottom_is_seen_mirrored(monkeypatch, face, place):
 
 
 def test_open_until_the_record_fits(tmp_path):
-    parts = [SimpleNamespace(ref="U1", face="Bottom"), SimpleNamespace(ref="U2", face="Top")]
+    parts = [SimpleNamespace(ref="U1", face="Bottom", code="C5365289"), SimpleNamespace(ref="U2", face="Top", code="C5365290")]
     cpl, bom, record, shot = tmp_path / "c.csv", tmp_path / "b.csv", tmp_path / "r.json", tmp_path / "shot.png"
     cpl.write_text("a")
     bom.write_text("b")
@@ -208,16 +208,92 @@ def test_every_code_of_the_bom_is_proven_or_refused():
     """One list each, and no code of the board beside them. The lists name no code that is not on the board."""
     names = jp.pin_names(PCB.with_suffix(".kicad_sch"))
     used = {code for _, _, code in names.values()} - {""}
-    seen, equal, refused = set(jlc_angles.SEEN), set(jlc_angles.SYMMETRIC), set(jlc_angles.NOT_SEEN)
-    assert seen | equal | refused == used
-    assert not seen & equal and not seen & refused
-    for code in used:
+    seen, equal, refused, owner = set(jlc_angles.SEEN), set(jlc_angles.SYMMETRIC), set(jlc_angles.NOT_SEEN), set(jlc_angles.OWNER)
+    assert seen | equal | refused | owner == used
+    assert not seen & equal and not seen & refused and not owner & (seen | equal | refused)
+    for code in used - owner:
         if code in refused:  # also when its two ends are equal: JLCPCB's drawing may still lie a quarter turn off
             with pytest.raises(ValueError, match="not proven"):
                 jlc_angles.cpl_angle(0, "Top", code)
         else:
             jlc_angles.cpl_angle(0, "Bottom", code)
-    assert refused == {"C461221", "C436349", "C49260564"}
+    assert refused == {"C461221", "C436349"}
+
+
+TF1 = "C49260564"
+
+
+def refusals(tmp_path, ref, face, code, kicad):
+    """What the rule, the check of the preview and the export say to one part. None where there is an angle."""
+    import review_package
+
+    def said(call):
+        try:
+            return call()
+        except ValueError as exc:
+            return str(exc)
+    angle = jlc_angles.turned(kicad, face, code)
+    cpl = tmp_path / "cpl.csv"
+    cpl.write_text(f"Designator,Mid X,Mid Y,Layer,Rotation\n{ref},1mm,1mm,{face},{kicad}\n")
+    row = {"Designator": ref, "Mid X": "1mm", "Mid Y": "1mm", "Layer": face, "Rotation": str(angle)}
+    out = [said(lambda: jlc_angles.cpl_angle(kicad, face, code, ref) and None), next(jp.wrong_angles([SimpleNamespace(ref=ref, face=face, code=code, kicad=kicad, angle=angle)]), None),
+           next(review_package.cpl_errors([row], {ref: ("", "", code)}, {ref: (1, 1, kicad, face)}, {}), None), said(lambda: review_package.jlc_rule(cpl, [{"Designator": ref, "LCSC Part #": code}]))]
+    assert cpl.exists() is (out[3] is None)
+    return out
+
+
+def test_the_owner_accepted_one_part_at_one_angle(tmp_path):
+    """Question 6 of the third letter, his point C of 1 Jan: TF1 with C49260564. Nobody has seen its angle."""
+    import review_package
+
+    assert set(jlc_angles.OWNER) == {TF1}
+    assert refusals(tmp_path, "TF1", "Top", TF1, 90) == [None] * 4
+    assert review_package.table(tmp_path / "cpl.csv")[0]["Rotation"] == "90.0"
+    for ref, face, code, kicad in (("TF2", "Top", TF1, 90), ("", "Top", TF1, 90), ("TF1", "Top", "C43716014", 90), ("TF1", "Top", TF1, 0), ("TF1", "Top", TF1, 180), ("TF1", "Top", TF1, 270),
+                                   ("TF1", "Top", TF1, 91), ("TF1", "Bottom", TF1, 90), ("ED11", "Bottom", "C461221", 90), ("ED30", "Bottom", "C436349", 90)):
+        assert all("not proven" in (said or "") for said in refusals(tmp_path, ref, face, code, kicad)), (ref, face, code, kicad)
+    with pytest.raises(ValueError, match="not proven"):  # nobody said which part it is
+        jlc_angles.cpl_angle(90, "Top", TF1)
+
+
+def test_without_his_words_in_the_brief_tf1_is_refused(tmp_path, monkeypatch):
+    text = jlc_angles.BRIEF.read_text()
+    words = jlc_angles.OWNER[TF1].words
+    head = "## Owner decisions, 1 Jan\n"
+    assert text.count(words) == 1 and text.count(head) == 1 and TF1 in words and "accepted" in words
+    brief = tmp_path / "BRIEF.md"
+    monkeypatch.setattr(jlc_angles, "BRIEF", brief)
+    for other in (text.replace(words, ""), text.replace(words, words.replace("accepted", "not accepted")), text.replace(words, "").replace(head, words + "\n\n" + head), text.replace(head, "## Ideas\n"), None):
+        brief.unlink(missing_ok=True)
+        if other is not None:
+            brief.write_text(other)
+        assert all("not proven" in (said or "") for said in refusals(tmp_path, "TF1", "Top", TF1, 90))
+    brief.write_text(text)
+    assert refusals(tmp_path, "TF1", "Top", TF1, 90) == [None] * 4
+
+
+def test_accepted_by_the_owner_is_not_seen(tmp_path):
+    """The row of the preview stays red for TF1, also if somebody enters it as seen. Then its code belongs in SEEN."""
+    cpl, bom, record, shot = (tmp_path / n for n in ("c.csv", "b.csv", "r.json", "s.png"))
+    for path in (cpl, bom, shot):
+        path.write_text(path.name)
+    sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()  # noqa: E731
+    record.write_text(json.dumps(dict(cpl_sha256=sha(cpl), bom_sha256=sha(bom), pictures={"s.png": sha(shot)}, correct=["TF1", "U1"])))
+    parts = [SimpleNamespace(ref="U1", code="C5365289"), SimpleNamespace(ref="TF1", code=TF1)]
+    assert jp.open_points(parts, cpl, bom, record, tmp_path) == ["OPEN: TF1 (C49260564): accepted by the owner, not seen"]
+    assert jp.open_points(parts[:1], cpl, bom, record, tmp_path) == []
+    record.unlink()
+    assert "OPEN: TF1 (C49260564): accepted by the owner, not seen" in jp.open_points(parts, cpl, bom, record, tmp_path)
+
+
+def test_parts_without_a_drawing_are_in_the_look_after_the_order():
+    """JLCPCB has no footprint for these codes, so no preview shows whether they lie a quarter turn off. Every part with one of them is named."""
+    names = jp.pin_names(PCB.with_suffix(".kicad_sch"))
+    refs = {ref for ref, (_, _, code) in names.items() if code in ("C5122469", "C24383011", "C851667", TF1)}
+    assert refs == {"LP1", "LP2", "LP3", "L2", "RE2", "TF1"}
+    read = lambda path, start, end: (t := (jp.ROOT / path).read_text())[(i := t.index(start)):t.index(end, i)]  # noqa: E731
+    for text in (read("README.md", "5. Choose **Confirm Parts Placement", "\n6. "), read("docs/rescope/CHECKLIST.md", "- [ ] R9.01", "\n")):
+        assert all(ref in text for ref in refs) and "end caps" in text
 
 
 def test_what_was_seen_is_what_the_record_of_the_preview_says():

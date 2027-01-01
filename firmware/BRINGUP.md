@@ -146,6 +146,8 @@ With a wire, touch **TP13** (back, KiCad 125.92, 108.97) to the GND pad **TP10**
 **Never tie PWRON to GND for good, here or at J1.18.** Held low for over 6 s, the PMIC switches off and does not start again by itself (REG1BH default 06H, REG1EH default 80H, X p16, p23-24).
 A board that needs this touch does not pass 11.18. It can still be used: the owner accepts one touch at each plug-in.
 
+**+5V (TP2) at 0 V with a good voltage at TYPEC1_VBUS, on a board that ran before:** U6 has probably cut off after a voltage spike over 5.52 to 5.89 V. It comes back only when the supply falls under 5.02 to 5.37 V, by its thresholds. Measure R48 (EF_OVLO, 1.076 to 1.223 V is the range in which it stays as it is), write down the supply voltage, pull the plug, wait 10 s, plug in again. If TP2 is still at 0 V, it is another fault: stop. Calculated, TABLES.md section 3.
+
 Idle current with SPL not running should be a few tens of mA. A hot AXP313A, U6 or U3 is a stop.
 
 **Scope VDD_CPU and VDD_SYS**, because X-Powers publishes no largest output capacitance and VDD_CPU has 52 uF and VDD_SYS 78 uF nominal (C53 and C54 included). AC coupling off, 20 MHz bandwidth, ground spring, at the largest capacitor of each rail next to the SoC (C54 for VDD_SYS; C53 or CP7 for VDD_CPU, see the placement):
@@ -810,14 +812,14 @@ TABLES section 8, "With the owner since 1 Jan 2027". The power chip U2 and the o
 
 ### 11.35 Overshoot of +5V1 when a device is plugged in
 
-TABLES section 2c, and the dip before it: section 8 row 6. Calculated, not provable. Do this step before a display or an accessory is used on the board.
+TABLES section 2c, and the dip before it: section 8 row 6. Calculated, not provable. **By the calculation this step is expected to stop:** even typical capacitors give 5.67 V or more when plugged in directly. Do it last, on a board that no other test needs. Until then, on every board: the device into the adapter first, then the adapter into TYPEC2.
 - **Instrument:** oscilloscope, at least 100 MHz, two 10x probes with ground springs: C46.1 (output of U8) and the input of U4 at CU4. Compare each probe with the multimeter at rest and write down the difference. 50 us per division, full bandwidth.
 - **Method:** board on TYPEC1, a USB adapter on TYPEC2 that already has power, nothing on HDMI, J1 and DP40. Set the oscilloscope to trigger once, rising through 5.3 V. Plug a load of 10 uF parallel to 44 Ohm into the adapter, 20 times. Then a USB stick, 20 times. Then both again with the trigger falling through 4.7 V.
-- **Record:** the highest +5V1 and the time over 5.3 V, the lowest +5V1 and the time under 4.7 V. Calculated: a dip of up to 2.5 V, over 330 mV for up to 0.15 ms, then about 5.9 V.
+- **Record:** the highest +5V1 and the time over 5.3 V, the lowest +5V1 and the time under 4.7 V. Calculated: a dip of up to 2.5 V, over 330 mV for up to 0.15 ms, then 5.9 to 6.1 V in the worst case.
 - **Pass, overshoot:** at most **5.3 V** in every plug-in.
 - **Finding, 5.3 to 5.5 V:** the 5 V of HDMI is over its range for that time. Go on, without a display. The owner decides.
 - **Stop:** over **5.5 V** once. Pull the plug. Nothing more on HDMI, J1 or DP40. No order of more boards before the owner has decided. If a trace passed 6.0 V, count U4, U5, U8 and U9 as stressed, and do not use this board as proof in other steps. **Way out:** put the device into the adapter first, then the adapter into the board.
-- **Source:** 6.0 V absolute and 5.5 V recommended: TI, TPS22950. 5.3 V: HDMI. We stop at 5.5 V because damage may begin at 6.0 V; the 0.5 V cover the error of the probe, the spread between boards and cases not tried. 20 times and the load are our choice.
+- **Source:** 6.0 V absolute: TI, TPS22950 and TPS63802. 5.5 V recommended: TPS22950. 5.3 V: HDMI. We stop at 5.5 V because damage may begin at 6.0 V; the 0.5 V cover the error of the probe, the spread between boards and cases not tried. 20 times and the load are our choice.
 
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 

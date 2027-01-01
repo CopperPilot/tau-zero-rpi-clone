@@ -170,12 +170,13 @@ def test_what_the_owner_did_not_name_stays_open():
 def test_r4_06_stays_open_while_a_row_of_section_3_is_not_settled():
     section = TABLES[TABLES.index("\n## 3."):TABLES.index("\n## 4.")]
     rows = [line.strip("| ").split(" | ") for line in section.splitlines() if line.startswith("| ")][1:]
-    assert len(rows) == 27
+    assert len(rows) == 28
     assert "over the limit: a fault, and forbidden" in next(r[-1] for r in rows if r[0].startswith("U6 IN, slew at unplug")) and "Do not short VBUS to GND at TYPEC1" in BRINGUP
     assert "**Do not short the USB-C plug or cable at TYPEC1 while it has power.**" in README and "Plug the cable into the board first, then switch the supply on" in README
     assert re.search(r"^- \[ \] R4\.06 ", CHECKLIST, re.M), "accepted without a proof is not a tick"
     assert "accepted by the owner, not proven (30 Dec, second set, point A, Q11)" in re.search(r"^- \[ \] R4\.06 .*\n.*$", CHECKLIST, re.M)[0]
     left = {row[0].strip("*"): row[-1] for row in rows if not row[-1].startswith("PASS")}
+    assert left.pop("Coming back after that cut-off").startswith("**With the owner**")
     assert set(left) == {"U6 IN, slew when a live cable is plugged in", "U6 IN, slew at unplug and in a short", "Over-current report to the software", "Resistance VBUS to GND, TYPEC2 off", "5 V fed into J1 or the header", "ESD strike on USB1_VBUS, seen by U4", "Live cable pushed into TYPEC2, seen by U4", "USB0/1 data ESD"}
     # Single clamps since h15g: no pin 5, so rows 25 and 26 settle nothing any more, and they stay readable
     assert not re.search(r"^\| 2[56] ACCEPTED", waivers := (ROOT / "docs/WAIVERS.md").read_text(), re.M) and len(re.findall(r"^\| 2[56] NO LONGER APPLIES", waivers, re.M)) == 2
@@ -398,7 +399,8 @@ def test_the_order_steps_carry_the_decisions_of_january():
     assert "**Use 1080p60, or a Wi-Fi channel outside 7 to 10.**" in README
 
 
-ASKED = {"Row 6": "11.35", "TYPEC2 strike": None, "VCC_IO and +3V3": "11.23", "Antenna": "11.9", "Peaks, SD card": "11.29", "Peaks, radio bus": "11.16", "Noise of U2 at the Wi-Fi antenna line": "11.34"}
+ASKED = {"Row 6": "11.35", "TYPEC2 strike": None, "VCC_IO and +3V3": "11.23", "Antenna": "11.9", "Peaks, SD card": "11.29", "Peaks, radio bus": "11.16", "Noise of U2 at the Wi-Fi antenna line": "11.34",
+         "No protection parts at the 40-pin header and J1": None, "U6 stays off after a voltage spike": None}
 
 
 def test_what_lies_with_the_owner_has_a_row_and_is_not_accepted():
@@ -409,6 +411,31 @@ def test_what_lies_with_the_owner_has_a_row_and_is_not_accepted():
     for name, step in ASKED.items():
         assert rows[name][-1] == "**asked, not answered**" and "PASS" not in " ".join(rows[name]), name
         assert step is None or f"BRINGUP.md {step}](../../../firmware/BRINGUP.md#{anchor(step)})" in " ".join(rows[name]), name
+
+
+def test_the_overshoot_reads_as_over_the_limit_wherever_it_stands():
+    """Worst case 5.9 to 6.1 V against 6.0 V. An earlier text said 0.1 V under the limit."""
+    owner = (ROOT / "docs/fab/FOR-OWNER-BEFORE-ORDER.md").read_text()
+    for text in (TABLES, BRINGUP, CHECKLIST, README, owner):
+        assert "5.9 to 6.1 V" in text and "0.1 V under the limit" not in text and "about 5.9 V" not in text
+    assert "**about 5.9 to 6.1 V is expected in the worst case: 6.0 V can be passed.**" in TABLES and "We cannot show that it stays under 6.0 V" in owner and "can break" in owner
+    assert "The other way round can damage the board" in README
+    step = step_text("11.35")
+    assert "**By the calculation this step is expected to stop:**" in step and "at most **5.3 V**" in step and "over **5.5 V** once" in step
+
+
+def test_what_the_review_of_the_schematic_found_is_said_to_the_user_and_the_owner():
+    """review.design on h15g_d5, 1 Jan 2027. The figures of U6 follow from its thresholds and R47, R48 with 1 %."""
+    ratio = lambda a, b: 1 + 374 * a / (100 * b)  # noqa: E731
+    low, high = f"{1.076 * ratio(.99, 1.01):.2f}", f"{1.116 * ratio(1.01, .99):.2f}"
+    off = f"{1.183 * ratio(.99, 1.01):.2f} to {1.223 * ratio(1.01, .99):.2f} V"
+    assert (low, high, off) == ("5.02", "5.37", "5.52 to 5.89 V")
+    owner = (ROOT / "docs/fab/FOR-OWNER-BEFORE-ORDER.md").read_text()
+    assert off in TABLES and off in BRINGUP and f"{low} to {high} V" in BRINGUP and f"under {low} V" in owner
+    assert "can stay off, although the supply is good again" in README and "have no protection against static discharge" in README
+    assert "No protection parts at the 40-pin header and at contacts 15 to 17 of J1" in owner
+    red = CHECKLIST[CHECKLIST.index("### `review.design`, red"):CHECKLIST.index("- **The seven `[checklist]` rows")]
+    assert "**Wrong.** AP6212 sheet, PDF p17" in red and red.count("**with the owner**") == 2 and "accepted" not in red
 
 
 def test_the_rows_that_only_the_order_or_the_owner_can_close_are_named_red():

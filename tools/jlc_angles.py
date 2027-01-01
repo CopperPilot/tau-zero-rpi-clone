@@ -7,7 +7,11 @@ the rule fits, and no other angle does. Table: docs/fab/jlc-orientation.md.
 
 K is the angle of the pipeline's export: KiCad's, or the one that lays the supplier's pads of rea/tau-zero-rpi-clone.jlc-pads.json on ours.
 """
+from dataclasses import dataclass
+from pathlib import Path
+import re
 
+BRIEF = Path(__file__).resolve().parents[1] / "docs/BRIEF.md"
 # LCSC code: the angle by which JLCPCB's drawing of the part lies turned against our footprint, seen from the part's own face.
 # Seen on the bottom only. By geometry the top would be K - 90, but no picture shows it, so the top is refused
 BOTTOM_TURN = {"C2870458": 90}
@@ -19,7 +23,7 @@ BOTTOM_TURN = {"C2870458": 90}
 HALF_TURN = {"C50311081", "C600583"}
 
 
-# Every code on the BOM stands in one of the two lists below, with how its angle was proven. Any other code is refused, a new one too.
+# Every code on the BOM stands in SEEN or SYMMETRIC, with how its angle was proven, or in OWNER. Any other code is refused, a new one too.
 # LCSC code: (how, date, what). Seen in JLCPCB's assembly preview. "mark": its pin 1 or polarity mark on our pin 1. "one way": no single mark, but
 # the body lies on its lands and fits one way only. "equal ends": the body lies on its lands, and half a turn changes nothing by the maker's sheet.
 # 1 Jan 2027 is h15f: docs/fab/preview-h15f-trial.md names each part. tools/test_jlc_preview_6l.py compares this list with it
@@ -54,8 +58,25 @@ SYMMETRIC = {code: source for codes, source in (
     ("C231329", "push button, one contact between two equal terminals: Omron B3U sheet A162-CN1-04, drawing of B3U-1000P")) for code in codes.split()}
 # Codes of the board that are refused until somebody has seen them in JLCPCB's preview, and why. Then they move to SEEN, with a turn above if they need one.
 # This list is stronger than SYMMETRIC: equal ends say nothing about a quarter turn
-NOT_SEEN = {"C461221": "ED11, ED12, ED28, ED29: new on h15g", "C436349": "ED30: new on h15g",
-            "C49260564": "TF1: JLCPCB draws no body for it, 90 degrees are inferred from C114218"}
+NOT_SEEN = {"C461221": "ED11, ED12, ED28, ED29: new on h15g", "C436349": "ED30: new on h15g"}
+
+
+@dataclass(frozen=True)
+class Accepted:
+    """An angle that nobody has seen, accepted by the owner for one part. It holds while his words stand in docs/BRIEF.md under that heading."""
+    ref: str
+    face: str
+    angle: float   # in the CPL
+    date: str
+    section: str
+    words: str
+
+
+# Accepted by the owner, not proven. Letter 3, question 6 (docs/fab/OWNER-LETTER-3.md), told him that the rotation is inferred: JLCPCB draws no body for
+# this code. Neither the letter nor his answer names the angle: 90 is ours, from docs/fab/jlc-orientation.md. The preview row stays red, R9.01 is his check
+OWNER = {"C49260564": Accepted("TF1", "Top", 90, "1 Jan 2027", "Owner decisions, 1 Jan",
+                               "Question 6, microSD socket C49260564: accepted. I will order with \"Confirm Parts Placement: Yes\" and \"Do not confirm automatically\", "
+                               "and check the socket in JLCPCB's picture before production.")}
 
 
 def turned(k, face, code):
@@ -71,10 +92,25 @@ def turned(k, face, code):
     return k % 360
 
 
-def cpl_angle(k, face, code):
-    """The angle for the CPL. ValueError for every code whose angle is not proven."""
+def decided(accepted):
+    """Do the owner's words stand in the brief, under their heading?"""
+    if not BRIEF.is_file():
+        return False
+    parts = re.split(r"^## (.*)$", BRIEF.read_text(), flags=re.M)
+    return any(head.strip() == accepted.section and accepted.words in body for head, body in zip(parts[1::2], parts[2::2]))
+
+
+def cpl_angle(k, face, code, ref=None):
+    """The angle for the CPL. ValueError for every code whose angle is neither proven nor accepted by the owner for this very part."""
     if not code:
         raise ValueError("no LCSC code, so the angle for JLCPCB is unknown")
+    if code in OWNER:
+        own = OWNER[code]
+        if (ref, face, turned(k, face, code)) != (own.ref, own.face, own.angle):
+            raise ValueError(f"{code}: its angle is not proven. The owner accepted it for {own.ref} on the {own.face.lower()} at {own.angle} degrees only, not for {ref} on the {face.lower()} at {turned(k, face, code):g}")
+        if not decided(own):
+            raise ValueError(f"{code}: its angle is not proven, and docs/BRIEF.md does not hold the owner's words of {own.date} that accept it")
+        return own.angle
     if code in NOT_SEEN or code not in SEEN and code not in SYMMETRIC:
         raise ValueError(f"{code} ({NOT_SEEN.get(code, 'in no list')}): its angle is not proven. Look at it in JLCPCB's preview and enter it in SEEN of jlc_angles.py, "
                          "or read in the maker's sheet that its two ends are equal and enter it in SYMMETRIC")

@@ -179,7 +179,7 @@ Run the commands from the repository root with the Python of rea-hardware and `P
 - [ ] R8.08 JLCDFM on the release board: nothing outside JLC's published 6-layer capability, every remaining finding explained
   - Proof: JLCDFM report with one explanation per finding | Who: agent with the approved JLC login | Today: **waiting for the layout** ("tht to smd" at DP40 is explained in [COMMON_ROWS.md](../fab/COMMON_ROWS.md), the finding stays)
 - [ ] R8.09 Rotation and polarity checked in JLC's assembly preview, screenshots saved
-  - Proof: screenshots of the assembly preview in `docs/fab/` | Who: agent with the approved JLC login | Today: **waiting for the layout** (watch HDMI1, J1, D17, CP26, D1 and D2. TF1 as C49260564 has no body in the preview: its row stays open, [inferred only](../fab/jlc-orientation.md#tf1-with-c49260564-inferred-not-shown-by-jlcpcb), until the picture of R9.01)
+  - Proof: screenshots of the assembly preview in `docs/fab/` | Who: agent with the approved JLC login | Today: **waiting for the layout** (watch HDMI1, J1, D17, CP26, D1 and D2. TF1 as C49260564 has no body in the preview: its row stays red, "accepted by the owner, not seen", [inferred only](../fab/jlc-orientation.md#tf1-with-c49260564-inferred-not-shown-by-jlcpcb), until the picture of R9.01)
 - [ ] R8.10 5-board PCB + assembly quote saved in the repo (no cart, no order)
   - Proof: saved quote page in `docs/fab/` | Who: agent with the approved JLC login | Today: **waiting for the layout** (a trial for bare boards only is in [jlc-check](../fab/jlc-check-2026-12-28/README.md))
 - [ ] R8.11 fab/ and README describe this board; gerbers, drill, BOM, CPL regenerate identically
@@ -198,7 +198,7 @@ Run the commands from the repository root with the Python of rea-hardware and `P
   - Proof: `tools/rescope/board_mm.py --quote PREVIEW.json --quote QUOTE.json`, exit 0. `release.py` runs it with `--files`, before JLCPCB has the files | Who: agent with the approved JLC login | Today: **waiting for the layout** (owner's condition of 30 Dec. Still at 1.6 mm: `hardware/tau-zero-rpi-clone.kicad_pcb`, `fab/` with its Gerbers and QUOTE.md, the quote page of 28 Dec. All are of older boards and are replaced with the release)
 
 ## R9 Order and bring-up (carry 09.x)
-- [ ] R9.01 (H) Prototype authorization and order. **Condition (owner, 30 Dec, second set, point B):** JLCPCB has confirmed that it holds the 40-pin header away from the radio module while soldering. If JLCPCB says no, the owner decides. **Conditions (owner, 1 Jan, points C, D and F):** JLCPCB accepts in writing the 26 parts nearer than 2.5 mm to the edge; the owner has looked at the microSD socket in JLCPCB's picture; USB0 and USB1 are inside 800 ps on the final board; the owner has read [FOR-OWNER-BEFORE-ORDER.md](../fab/FOR-OWNER-BEFORE-ORDER.md)
+- [ ] R9.01 (H) Prototype authorization and order. **Condition (owner, 30 Dec, second set, point B):** JLCPCB has confirmed that it holds the 40-pin header away from the radio module while soldering. If JLCPCB says no, the owner decides. **Conditions (owner, 1 Jan, points C, D and F):** JLCPCB accepts in writing the 26 parts nearer than 2.5 mm to the edge; the owner has looked at the microSD socket TF1 in JLCPCB's picture, and at LP1, LP2, LP3, L2 and RE2: their two end caps lie on their two pads; USB0 and USB1 are inside 800 ps on the final board; the owner has read [FOR-OWNER-BEFORE-ORDER.md](../fab/FOR-OWNER-BEFORE-ORDER.md)
   - Proof: written decision, and JLCPCB's answer saved in the repository | Who: the owner, who asks JLCPCB directly | Today: **waiting for the layout** (after R1 to R8. The owner sends JLCPCB texts A and B himself and passes on the answers. Part of the order: "Confirm Parts Placement: Yes" and "Do not confirm automatically", the layer files L1 to L6 chosen by hand, and the owner checks JLCPCB's placement picture, above all TF1, before it confirms by itself after 72 hours: [README](../../README.md#for-the-order-four-routed-edges-10-mm-jlc06101h-1080b-enig), steps 3 and 5)
 
     Text A, parts near the edge, and text B, as the owner has them, stand in [OWNER-LETTER-3.md](../fab/OWNER-LETTER-3.md). If a figure in them changes on the final board, the owner is told (`tools/rescope/owner_bounds.py`).
@@ -293,7 +293,7 @@ Accepted by the owner on 1 Jan 2027, point A: **not proven**, measured here, and
 - [ ] R9.37 (H) Noise of U2 at the Wi-Fi antenna line: at 1 and at 54 Mbit/s, Wi-Fi needs at most 3 dB more signal with CPU and memory loaded than idle.
   - Proof: [BRINGUP.md 11.34](../../firmware/BRINGUP.md#1134-noise-of-u2-at-the-wi-fi-antenna-line), from [TABLES.md](../fab/electrical/TABLES.md) section 8, "With the owner since 1 Jan 2027", reading written down | Who: owner | Today: **needs the first board**. The owner has been asked whether it may wait for it
 - [ ] R9.38 (H) +5V1 after a device was plugged into a powered adapter on TYPEC2: at most 5.3 V, 20 plug-ins with a load and 20 with a stick. Over 5.5 V once stops the test.
-  - Proof: [BRINGUP.md 11.35](../../firmware/BRINGUP.md#1135-overshoot-of-5v1-when-a-device-is-plugged-in), from [TABLES.md](../fab/electrical/TABLES.md) section 2c, reading written down | Who: owner | Today: **needs the first board**. Calculated about 5.9 V, not provable. With the dip of row 6 before the owner
+  - Proof: [BRINGUP.md 11.35](../../firmware/BRINGUP.md#1135-overshoot-of-5v1-when-a-device-is-plugged-in), from [TABLES.md](../fab/electrical/TABLES.md) section 2c, reading written down | Who: owner | Today: **needs the first board**. Calculated 5.9 to 6.1 V in the worst case, the limit is 6.0 V: not provable, and expected to stop. With the dip of row 6 before the owner
 
 ## Red, accepted by the owner
 For the final checker. These findings stay red **only** because of the points A to D of the owner's second set of 30 Dec and the points A to G of 1 Jan 2027 ([BRIEF.md](../BRIEF.md)). Report them as "accepted by the owner, not proven", never as passed. No check and no limit was changed for them.
@@ -322,6 +322,17 @@ Names from the run of `tools/release.py` on h14 (commit 01bd302, board MD5 43e71
 | `[checklist] 09.04` Validate interfaces and power | open until somebody has a finished board | none | **only after the order**, red |
 | `[checklist] 09.05` Correlate thermal and RF | open until somebody has a finished board | none | **only after the order**, red |
 | `[checklist] 09.06` Authorize production separately | open until somebody has a finished board | none | **only after the order**, red |
+
+### `review.design`, red
+The check stays red. Its findings come from a language model that reads the schematic: two runs on `h15g_d5` on 1 Jan 2027 gave no P0, and 4 and 3 P1. Every P1 makes the check red, also a wrong one, and no check was changed for it. The release run has its own list, which is judged again.
+
+| P1, as the check prints it | Run | Judgement | State |
+|---|---|---|---|
+| `32.768 kHz sleep clock (Y3) suffers supply droop via RW22 and excessive attenuation via RW9/RW10` | 1 | **Wrong.** AP6212 sheet, PDF p17, "External LPO signal characteristics": 400 to 3300 mV peak to peak. Ours is 2.04 to 2.13 V, and the finding's own worst figure, 1.66 V, is inside too. Its cure, the full 3.3 V, would reach 3.40 V and break the limit | nothing to do |
+| `DP40 GPIO header is completely unprotected and J1 exposes unswitched +3V3 and unclamped GPIOs`; `DP40 40-pin GPIO header lacks ESD protection and exposes unswitched +3V3 shared with boot/radio rails` | 1; 2 | The facts are right. No limit is broken | **with the owner**, TABLES.md section 8 |
+| `U6 (TPS259470A) OVLO threshold sits close to 5.5 V USB-C max with recovery below 5.2 V PSU` | 1 | Partly right: U6 can stay off after a spike. Its cure is wrong, the cut-off would lie over the 6.0 V of U3 and U8 | **with the owner**, TABLES.md section 8 |
+| `U6 2.63 A input cap and U8 5 V buck-boost cannot support all downstream port limits simultaneously`; `Tight +5V/+5V1 current budget: U4+U5+U9 limits sum to 1.75 A typ vs. U8 (2 A) and U6 (2.63 A)` | 1; 2 | The facts are right | decided by the owner on 29 Dec, no. 4: the present power budget stays. README, "Accessory budget" |
+| `USB1_VBUS on TYPEC2 has only 100 nF bulk capacitance (1,200x below USB 2.0 120 uF minimum)` | 2 | The facts are right | decided by the owner on 29 Dec, no. 3, at the size calculated then. The larger figures of row 6 are with him |
 
 - **The seven `[checklist]` rows are accepted by nobody.** They stand here because no work before the order can close them.
 - **One more name of that line, `pdn-impedance`, is not covered:** it stands for all supplies of the SoC. Q1 of 1 Jan covers VDD_CPU, VDD_SYS, +1V35 and +1V8, Q5 of 30 Dec AVCC. VCC_IO was in no question to the owner; it is calculated to hold at the assumed speed of the regulators only.

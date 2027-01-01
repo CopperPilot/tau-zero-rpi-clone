@@ -133,7 +133,7 @@ def wrong_angles(parts):
     """Parts whose angle in the CPL does not follow the rule."""
     for p in parts:
         try:
-            want = jlc_angles.cpl_angle(p.kicad + supplier_turn(p.code, p.face), p.face, p.code)
+            want = jlc_angles.cpl_angle(p.kicad + supplier_turn(p.code, p.face), p.face, p.code, p.ref)
         except ValueError as exc:
             yield f"{p.ref}: {exc}"
             continue
@@ -170,12 +170,13 @@ def picture(parts, face, size):
 def open_points(parts, cpl_path, bom_path, record=None, root=ROOT):
     """What keeps the angles of this CPL from being proven. Without a record every part is open."""
     record = record or RECORD
+    unseen = [f"OPEN: {p.ref} ({p.code}): accepted by the owner, not seen" for p in parts if p.code in jlc_angles.OWNER]
     if not record.is_file():
-        return [f"OPEN: no record of JLCPCB's preview of this CPL. {len(parts)} parts to look at, first: {', '.join(p.ref for p in parts[:12])}"]
+        return [*unseen, f"OPEN: no record of JLCPCB's preview of this CPL. {len(parts)} parts to look at, first: {', '.join(p.ref for p in parts[:12])}"]
     seen = json.loads(record.read_text())
-    lost = [f"OPEN: the preview record is of another {name.upper()}" for name, path in (("cpl", cpl_path), ("bom", bom_path))
+    lost = unseen + [f"OPEN: the preview record is of another {name.upper()}" for name, path in (("cpl", cpl_path), ("bom", bom_path))
              if seen.get(f"{name}_sha256") != hashlib.sha256(Path(path).read_bytes()).hexdigest()]
-    if missing := sorted({p.ref for p in parts} - set(seen.get("correct") or [])):
+    if missing := sorted({p.ref for p in parts if p.code not in jlc_angles.OWNER} - set(seen.get("correct") or [])):
         lost.append(f"OPEN: not confirmed in the preview: {', '.join(missing)}")
     pictures = seen.get("pictures") or {}
     if not pictures:

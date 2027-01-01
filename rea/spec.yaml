@@ -181,7 +181,7 @@ fab:
 electrical:
   ddr_rules: micron-tn4113-ddr3
   mcu: Allwinner H616 (TFBGA-284 14x12 mm 0.65 mm pitch, LCSC C5365289; H618 pin-compatible)
-  power: 'USB-C 5V power input on TYPEC1 (USB0 OTG/FEL, dual 5.1k Rd pull-downs) -> TPS259470 eFuse (U6, 2.51 A nominal limit,
+  power: 'USB-C 5V power input on TYPEC1 (USB0 OTG/FEL, dual 5.1k Rd pull-downs) -> TPS259470 eFuse (U6, 2.63 A nominal limit,
     RE2 1.27k) -> +5V. AXP313A PMIC (U2): DCDC1 0.9V VDD-GPU/SYS, DCDC2 0.9-1.1V VDD-CPU, DCDC3 1.35V DDR3L rail +1V35_VCC_DRAM
     (a power net, never a DDR signal role), ALDO1 1.8V PLL/DCXO/HDMI, DLDO1 3.3V VCC-IO/USB/EPHY. SY8089AAC buck (U3): 3.32V
     +3V3 for Wi-Fi, MicroSD, flash and the headers. TLV76718 (U10): 1.8V +/-1 % +1V8_AVCC from +5V for AVCC, AC_AVCC and VCC_TV.
