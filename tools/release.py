@@ -48,7 +48,7 @@ PCB, SCH = f"hardware/{SLUG}.kicad_pcb", f"hardware/{SLUG}.kicad_sch"
 PIN = ("v423", "176d14a3b89ede95ff1eabc32da1aa94cc05647c")  # v422 and one change: a USB port may have one clamp on each line. Without v421. The branch head, not the merge on main
 # Named by the checklist. check_design.AUDITS adds what it has beyond these. Each exits 0 only when it passes.
 AUDITS = ["power_screen.py", "check_pinmaps.py", "check_hdmi_lands.py hardware", "rescope/make_critical.py --check", "rescope/limits.py",
-          "rescope/load_floors.py", "rescope/j1_case.py", "rescope/j1_marks.py", "rescope/rail_case.py", "rescope/process_checks.py", "rescope/board_lands.py", "rescope/fill_webs.py", "rescope/legend_widths.py", "rescope/ddr_limits.py",
+          "rescope/load_floors.py", "rescope/j1_case.py", "rescope/j1_marks.py", "rescope/rail_case.py", "rescope/process_checks.py", "rescope/board_lands.py", "rescope/fill_webs.py", "rescope/legend_widths.py", "rescope/mark_owner.py", "rescope/ddr_limits.py",
           "rescope/data_vias.py", "rescope/ball_vias.py",
           "rescope/same_net.py", "rescope/antenna.py", "rescope/fb_clearance.py", "rescope/sense.py", "rescope/supply_crossing.py", "rescope/u8_capacitors.py", "rescope/derating.py", "rescope/bulk_place.py", "rescope/converter_caps.py", "rescope/dram_caps.py", "rescope/decap_loads.py", "rescope/vref_space.py", "rescope/command_space.py", "rescope/assembly.py",
           "rescope/usb.py", "rescope/control_paths.py", "rescope/sd_plane.py", "rescope/local_power.py", "rescope/spacer.py", "rescope/tht_smd.py --exact", "rescope/edge_rails.py", "rescope/test_pads.py", "rescope/waiver_rows.py"]
