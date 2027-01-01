@@ -515,7 +515,7 @@ What the 0.5 Ohm did, by simulation ([STARTUP.md](STARTUP.md), `startup_sim.py`;
 - **Lands:** the four stand on the land of ED20 to ED27, 0.25 x 0.30 mm at 0.40. Toshiba gives 0.21 x 0.32 mm at 0.40 for reference (p7). ED30 has TI's land DPY0002A, 0.30 x 0.50 mm at 0.70 (p35).
 - **Direction:** the four may lie either way round (Toshiba p7). ED30 may not: pin 1 is the line (TI table 4-1).
 - **Rows 25 and 26 of WAIVERS.md no longer apply.** They were about pin 5 of ED12 and of ED11. Single diodes have no such pin. ED30 is made for 5.5 V, USB1_VBUS reaches 5.204 V.
-- **The strike on USB1_VBUS stays over the maximum of U4.** Estimated peak 17 to 19 V, U4 takes 6 V. Before it was 21 to 24 V. The figures 12.9 V and 14.0 to 15.1 V hold only if CP27 keeps its full 100 nF at 5 V, and it does not. See TABLES.md section 3.
+- **The strike on USB1_VBUS stays over the maximum of U4.** Estimated peak 17 to 23 V, U4 takes 6 V. Before it was 21 to 30 V. The figures 12.9 V and 14.0 to 15.1 V hold only if CP27 keeps its full 100 nF at 5 V, and it does not. See TABLES.md section 3.
 - **Not the lowest clamping:** the Nexperia PESD5V0R1BSF (C461221) has 0.15 pF and 8.3 V at 30 ns after 8 kV, against 21 V of the DF2B6M4SL (p3). It falls back to 2.7 V or less when it conducts, so a full-speed driver can hold it on until the line goes low. The DF2B6M4SL cannot be held on, and it stands 5.5 V. It fits the same land.
 - **CPL:** both codes are new, and nobody has seen JLCPCB's drawing of them. `jlc_angles.NOT_SEEN` refuses them, so no CPL is written until the preview was looked at.
 - **In the layouts:** five new lands, the two six-pin lands go, and so do the pin 1 dots of ED11 and ED12. ED30 gets one.
