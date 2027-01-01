@@ -20,9 +20,10 @@
 | No mark and no polarity, in place (3) | C51, CS13, LW1 |
 | The dot is at the other end, not turned (2) | ED16, ED8: C2905641, whose data sheet calls it "1-Line Bi-directional TVS Diode", so the end does not matter ([jlc-orientation.md](jlc-orientation.md)) |
 | **OPEN (2)** | **TF1**: JLCPCB draws no body for C49260564. **ANT1**: not placed, C50311081 had no stock at 08:55 |
+| Outside the 50: JLCPCB draws a checker square instead of a body (5) | LP1, LP2, LP3 on the top, L2 and RE2 on the bottom. Seen by the reviewer in the two full views; RE2 identified by its place in the CPL. They have no direction, so no turn is open, but their fit on the lands was **not seen** |
 
 So `rea/tau-zero-rpi-clone.jlc-preview.json` is not written from this, and the package row "Pin 1 seen in JLCPCB's preview" stays red.
-One line for each part: `/media/NG/tau-fab/jlc-work/h15f-preview/result.txt` (SHA-256 `8ff4f142a95b3ddc8343a3d3059fb45b7935460abe1474a2659d2f7f7684db09`), 50 pictures in `parts/` beside it. They are not in the repository.
+One line for each part: `/media/NG/tau-fab/jlc-work/h15f-preview/result.txt` (SHA-256 `8ff4f142a95b3ddc8343a3d3059fb45b7935460abe1474a2659d2f7f7684db09`), 50 pictures in `parts/` beside it. They are not in the repository. The mark of J1 is cut off in `parts/44-J1.png`; it stands in the full view `/media/NG/tau-fab/jlc-work/shots/h15f-top.png`, a triangle at pin 1. The reviewer looked at all 50 pictures and both full views and finds the same 31 marks.
 
 ## What counts for h15g
 
@@ -31,7 +32,7 @@ Decided by the coordinator on 1 Jan 2027:
 1. **CPL:** every row has to be identical. **BOM:** every line has to be identical, except that of ANT1 if its part number changes.
 2. If ANT1 changes, ANT1 and its matching parts are looked at again in h15g's preview. The rest carries over.
 3. Any other difference in BOM or CPL: that part is looked at again too.
-4. Upload, quote and DFM are done with h15g's files in any case. At least CP26, ED11, ED12, UW1, D17, U2, U61 and the parts whose lands h15g widens are then compared once more.
+4. Upload, quote and DFM are done with h15g's files in any case. At least CP26, ED11, ED12, UW1, D17, U2, U61 and the parts whose lands h15g widens are then compared once more, and LP1, LP2, LP3, L2 and RE2 are looked at again.
 5. TF1 and ANT1 stay open until a picture shows them. Nothing carries over for them.
 
 | | h15f | h15g |
