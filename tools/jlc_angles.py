@@ -11,24 +11,57 @@ K is the angle of the pipeline's export: KiCad's, or the one that lays the suppl
 # LCSC code: the angle by which JLCPCB's drawing of the part lies turned against our footprint, seen from the part's own face.
 # Seen on the bottom only. By geometry the top would be K - 90, but no picture shows it, so the top is refused
 BOTTOM_TURN = {"C2870458": 90}
-# New codes of h15g, refused until somebody has seen them in JLCPCB's preview. Then the code leaves this table, and the angle gets an entry above if it needs one
-NOT_SEEN = {"C461221": "ED11, ED12, ED28, ED29", "C436349": "ED30"}
 # Half a turn is the same from both faces, so these have an angle on the top too.
 # C50311081 (ANT1): JLCPCB's library footprint has feed 1 and 4 where ours has GND 3 and 2. Read 30 Dec 2026 and seen the
 # same day in the preview of layout D on the top: at K 270 the CPL angle 90 puts pin 1 on our pad 1. The bottom is by geometry
 # C600583 (CP26, polymer tantalum): JLCPCB's library footprint has pad 1 and the stripe on the right, ours has pad 1 (+) on the left, as
-# C696794 before it had. The old angle would reverse the part on +5V. By geometry, 30 Dec 2026: look at the stripe in the preview
+# C696794 before it had. The old angle would reverse the part on +5V. By geometry, 30 Dec 2026, and the stripe seen in the preview
 HALF_TURN = {"C50311081", "C600583"}
 
 
-def cpl_angle(k, face, code):
-    """The angle for the CPL. ValueError where the preview gives no evidence."""
-    if not code:
-        raise ValueError("no LCSC code, so the angle for JLCPCB is unknown")
+# Every code on the BOM stands in one of the two lists below, with how its angle was proven. Any other code is refused, a new one too.
+# LCSC code: (how, date, what). Seen in JLCPCB's assembly preview. "mark": its pin 1 or polarity mark on our pin 1. "one way": no single mark, but
+# the body lies on its lands and fits one way only. "equal ends": the body lies on its lands, and half a turn changes nothing by the maker's sheet.
+# 1 Jan 2027 is h15f: docs/fab/preview-h15f-trial.md names each part. tools/test_jlc_preview_6l.py compares this list with it
+SEEN = {code: (how, date, what) for how, date, what, codes in (
+    ("mark", "1 Jan 2027", "h15f", "C600583 C2798300 C22624 C5365290 C190862 C2845237 C1987384 C2870458 C3230039 C5187495 C2836598 C907837 C5210655 C136078 C15127 "
+     "C113315 C5365289 C2940213 C5362158 C3662799 C130719 C130723"),
+    ("mark", "30 Dec 2026", "ANT1 on layout D, on the top: docs/fab/jlc-orientation.md. Not placed on h15f, no stock", "C50311081"),
+    ("one way", "1 Jan 2027", "h15f, opening outward, contacts on their lands", "C2682170 C165948"),
+    ("equal ends", "1 Jan 2027", "h15f. Bidirectional clamp, drawn so between pins 1 and 2: TechPublic TPESD0P2RF-02LS p1", "C970028"),
+    ("equal ends", "1 Jan 2027", "h15f. '1-Line Bi-directional TVS Diode': TECH PUBLIC AZ5825-01F p1", "C2905641"),
+    ("equal ends", "1 Jan 2027", "h15f. Plain 2x20 pin header, no pin is numbered: BOOMELE C50980 sheet", "C50980")) for code in codes.split()}
+MLCC = "multilayer ceramic, two equal terminations: "
+# LCSC codes of two-pad parts that may be turned by 180 degrees, with the maker's sheet that shows it. Links: docs/fab/parts-audit.md. Read on
+# 28 Dec 2026. A code that is not here counts as polarised, so a new or changed part is listed until somebody has read its sheet.
+SYMMETRIC = {code: source for codes, source in (
+    ("C106224 C106225 C138135 C138163 C138165 C142018 C155737 C155745 C273283 C274341 C274346 C295780 C295785 C295718 C295786 C295794 C295802 "
+     "C327390 C327392 C57784 C77623 C851667", "thick film resistor: YAGEO RC_L series V.12, marking and construction"),
+    ("C852211 C852795 C852949", "thin film resistor: YAGEO RT series V.16, marking and construction"),
+    ("C100162", "thick film resistor: LIZ, Approval Specification for Thick Film Chip Resistors Type CR"),
+    ("C15525", MLCC + "Samsung CL05A106MQ5NUNC reference sheet p1"), ("C315248", MLCC + "Samsung CL05A106MP5NUNC reference sheet p1"),
+    ("C96446", MLCC + "Samsung CL10A106MA8NRNC reference sheet p1"), ("C59461 C86295 C170153 C307331 C368809", MLCC + "Samsung MLCC catalogue Nov 2015, CL series"),
+    ("C6204143", MLCC + "Murata GRM035R61C225ME01 sheet"), ("C5140319", MLCC + "Murata product page of GRM035C80J225ME01"), ("C335103", MLCC + "Murata GRM035R60J475ME15 sheet"), ("C140782", MLCC + "Murata GRM188R60J476ME15-01A sheet p2"), ("C2981729", MLCC + "Murata product page of GRT033C81A105ME13"), ("C161457", MLCC + "Murata product page of GRM033C80J224ME90"), ("C2169138", MLCC + "Taiyo Yuden product page of MSASL063BC6474KFNB33"),
+    ("C85901 C85923", MLCC + "Murata chip MLCC catalogue 2018, GRM series"), ("C62164 C285110", MLCC + "FH General Series MLCC specification"),
+    ("C272854", MLCC + "YAGEO X7R series V.26, fig. 1"), ("C190183", MLCC + "YAGEO X5R series V.30, fig. 1"), ("C541189 C541209", MLCC + "YAGEO NP0 series V.21, fig. 1"),
+    ("C24383011", "inductor without a start mark: Abracon AOTA-B252010S sheet, 'No Marking'"),
+    ("C668312", "inductor without a start mark: Murata J(E)TE243A-0006B-01 p1, 'No Marking'"),
+    ("C5122469", "inductor without a start mark: Cybermax CMLO252010T sheet p1, drawing and picture"),
+    ("C2849424", "inductor without a start mark: DMBJ PNLS specification A2 p3, fig. 1 (larger sizes in fig. 2 have one)"),
+    ("C1329438", "coil without a start mark, both ends drawn alike, blue sides: Murata JELF243C-0021H-01 p5"),
+    ("C2443373", "bidirectional clamp with two cathodes: Nexperia PESD24VF1BL, 14 Feb 2014, p2"),
+    ("C461221", "bidirectional clamp with two cathodes: Nexperia PESD5V0R1BSF, 7 May 2015, p2"),
+    ("C231329", "push button, one contact between two equal terminals: Omron B3U sheet A162-CN1-04, drawing of B3U-1000P")) for code in codes.split()}
+# Codes of the board that are refused until somebody has seen them in JLCPCB's preview, and why. Then they move to SEEN, with a turn above if they need one.
+# This list is stronger than SYMMETRIC: equal ends say nothing about a quarter turn
+NOT_SEEN = {"C461221": "ED11, ED12, ED28, ED29: new on h15g", "C436349": "ED30: new on h15g",
+            "C49260564": "TF1: JLCPCB draws no body for it, 90 degrees are inferred from C114218"}
+
+
+def turned(k, face, code):
+    """The rule alone. It does not ask whether anybody has proven it for this code: cpl_angle does."""
     if code in HALF_TURN:
         k += 180
-    if code in NOT_SEEN:
-        raise ValueError(f"{code} ({NOT_SEEN[code]}): its angle was not seen in JLCPCB's preview. Look, then take the code out of NOT_SEEN in jlc_angles.py")
     if face == "Bottom":
         return (180 - k - BOTTOM_TURN.get(code, 0)) % 360
     if face != "Top":
@@ -36,6 +69,16 @@ def cpl_angle(k, face, code):
     if code in BOTTOM_TURN:
         raise ValueError(f"{code} is on the top, but its angle is known for the bottom only. Look at the preview, then add the top angle to jlc_angles.py")
     return k % 360
+
+
+def cpl_angle(k, face, code):
+    """The angle for the CPL. ValueError for every code whose angle is not proven."""
+    if not code:
+        raise ValueError("no LCSC code, so the angle for JLCPCB is unknown")
+    if code in NOT_SEEN or code not in SEEN and code not in SYMMETRIC:
+        raise ValueError(f"{code} ({NOT_SEEN.get(code, 'in no list')}): its angle is not proven. Look at it in JLCPCB's preview and enter it in SEEN of jlc_angles.py, "
+                         "or read in the maker's sheet that its two ends are equal and enter it in SYMMETRIC")
+    return turned(k, face, code)
 
 
 def drawing_angle(angle, face):

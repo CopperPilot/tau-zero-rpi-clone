@@ -18,11 +18,11 @@ import review_package  # noqa: E402
 from rescope import cap_vias, control_paths, edge_rails, waiver_rows  # noqa: E402
 
 SEEN = {"C2870458": "seen in JLCPCB's preview of 29 Dec 2026", "C50311081": "seen in JLCPCB's preview of 30 Dec 2026, on the top",
-        "C600583": "by geometry only: look at the stripe in the preview"}
+        "C600583": "stripe and + seen in JLCPCB's preview of 1 Jan 2027, on the top"}
 STEPS = [
     ("CPL", "every angle on the bottom", "written again after the export as 180 minus KiCad's angle", "tools/jlc_angles.py. JLCPCB publishes no rule; read from its preview of 29 Dec 2026"),
     ("CPL", "faces of the supplier pad maps", "bottom_refs is written from the board into a copy of the record before the export", "tools/review_package.py, supplier_angles()"),
-    ("CPL", "TF1, C49260564", "KiCad's angle, no correction. Inferred from C114218: JLCPCB shows no body for this code", "docs/fab/jlc-orientation.md. The placement picture after the order is the first proof"),
+    ("CPL", "TF1, C49260564", "refused by the export: not proven. 90 degrees are inferred from C114218, JLCPCB shows no body for this code", "docs/fab/jlc-orientation.md. The placement picture after the order is the first proof"),
     ("Files", "date in Gerber, drill, STEP and PDF", "set to the date of the commit", "tools/review_package.py, set_dates(): two exports have to be equal"),
     ("Files", "STEP file", "its list of styles is sorted", "tools/review_package.py, sort_step_styles(), same reason"),
     ("Files", "drill maps", "deleted", "tools/review_package.py: JLCPCB would read them as another layer"),

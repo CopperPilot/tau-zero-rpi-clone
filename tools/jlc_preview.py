@@ -30,27 +30,7 @@ RECORD = ROOT / "rea/tau-zero-rpi-clone.jlc-preview.json"
 # LCSC code: the supplier's own footprint lies turned against ours by this angle, seen from its own face. The sign is the other one on the
 # bottom, as KiCad counts from the top. For every other record of supplier pads both are the same, whatever way the part is placed
 SUPPLIER_TURN = {"C970028": 270}
-MLCC = "multilayer ceramic, two equal terminations: "
-# LCSC codes of two-pad parts that may be turned by 180 degrees, with the maker's sheet that shows it. Links: docs/fab/parts-audit.md. Read on
-# 28 Dec 2026. A code that is not here counts as polarised, so a new or changed part is listed until somebody has read its sheet.
-SYMMETRIC = {code: source for codes, source in (
-    ("C106224 C106225 C138135 C138163 C138165 C142018 C155737 C155745 C273283 C274341 C274346 C295780 C295785 C295718 C295786 C295794 C295802 "
-     "C327390 C327392 C57784 C77623 C851667", "thick film resistor: YAGEO RC_L series V.12, marking and construction"),
-    ("C852211 C852795 C852949", "thin film resistor: YAGEO RT series V.16, marking and construction"),
-    ("C100162", "thick film resistor: LIZ, Approval Specification for Thick Film Chip Resistors Type CR"),
-    ("C15525", MLCC + "Samsung CL05A106MQ5NUNC reference sheet p1"), ("C315248", MLCC + "Samsung CL05A106MP5NUNC reference sheet p1"),
-    ("C96446", MLCC + "Samsung CL10A106MA8NRNC reference sheet p1"), ("C59461 C86295 C170153 C307331 C368809", MLCC + "Samsung MLCC catalogue Nov 2015, CL series"),
-    ("C6204143", MLCC + "Murata GRM035R61C225ME01 sheet"), ("C5140319", MLCC + "Murata product page of GRM035C80J225ME01"), ("C335103", MLCC + "Murata GRM035R60J475ME15 sheet"), ("C140782", MLCC + "Murata GRM188R60J476ME15-01A sheet p2"), ("C2981729", MLCC + "Murata product page of GRT033C81A105ME13"), ("C161457", MLCC + "Murata product page of GRM033C80J224ME90"), ("C2169138", MLCC + "Taiyo Yuden product page of MSASL063BC6474KFNB33"),
-    ("C85901 C85923", MLCC + "Murata chip MLCC catalogue 2018, GRM series"), ("C62164 C285110", MLCC + "FH General Series MLCC specification"),
-    ("C272854", MLCC + "YAGEO X7R series V.26, fig. 1"), ("C190183", MLCC + "YAGEO X5R series V.30, fig. 1"), ("C541189 C541209", MLCC + "YAGEO NP0 series V.21, fig. 1"),
-    ("C24383011", "inductor without a start mark: Abracon AOTA-B252010S sheet, 'No Marking'"),
-    ("C668312", "inductor without a start mark: Murata J(E)TE243A-0006B-01 p1, 'No Marking'"),
-    ("C5122469", "inductor without a start mark: Cybermax CMLO252010T sheet p1, drawing and picture"),
-    ("C2849424", "inductor without a start mark: DMBJ PNLS specification A2 p3, fig. 1 (larger sizes in fig. 2 have one)"),
-    ("C1329438", "coil without a start mark, both ends drawn alike, blue sides: Murata JELF243C-0021H-01 p5"),
-    ("C2443373", "bidirectional clamp with two cathodes: Nexperia PESD24VF1BL, 14 Feb 2014, p2"),
-    ("C461221", "bidirectional clamp with two cathodes: Nexperia PESD5V0R1BSF, 7 May 2015, p2"),
-    ("C231329", "push button, one contact between two equal terminals: Omron B3U sheet A162-CN1-04, drawing of B3U-1000P")) for code in codes.split()}
+SYMMETRIC = jlc_angles.SYMMETRIC
 # Names of two equal ends in the symbol. With others, as K and A or + and -, a part is listed whatever the table says
 EQUAL = ({"K1", "K2"}, {"1", "2"}, {"~"}, {""})
 

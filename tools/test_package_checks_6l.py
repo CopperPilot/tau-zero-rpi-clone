@@ -15,9 +15,9 @@ from test_hard_constraints_6l import moved
 
 SCH = rp.ROOT / "hardware" / f"{rp.SLUG}.kicad_sch"
 WHEN = datetime(2026, 12, 28, 10, 0, tzinfo=timezone.utc)
-PARTS = {"C1": ("100nF", "C_0201", "C1"), "C2": ("100nF", "C_0201", "C1"), "U1": ("H616", "BGA", "C9")}
-BOM = [{"Comment": "100nF", "Designator": "C1,C2", "Footprint": "C_0201", "LCSC Part #": "C1"},
-       {"Comment": "H616", "Designator": "U1", "Footprint": "BGA", "LCSC Part #": "C9"}]
+PARTS = {"C1": ("100nF", "C_0201", "C85923"), "C2": ("100nF", "C_0201", "C85923"), "U1": ("H616", "BGA", "C5365289")}
+BOM = [{"Comment": "100nF", "Designator": "C1,C2", "Footprint": "C_0201", "LCSC Part #": "C85923"},
+       {"Comment": "H616", "Designator": "U1", "Footprint": "BGA", "LCSC Part #": "C5365289"}]
 PLACES = {"C1": (120.0, -100.0, 90.0, "Top"), "C2": (121.0, -100.0, 0.0, "Bottom"), "U1": (140.0, -105.0, 270.0, "Top"), "TP1": (1.0, -1.0, 0.0, "Top")}
 
 
@@ -264,11 +264,11 @@ def test_the_exported_cpl_gets_the_angles_of_the_preview(tmp_path):
     head = "Designator,Mid X,Mid Y,Layer,Rotation\n"
     path.write_text(head + "U1,1.0000mm,-1.0000mm,Bottom,90.0\nUD1,1.0000mm,-1.0000mm,Bottom,0.0\nU2,1.0000mm,-1.0000mm,Top,0.0\nU99,1.0000mm,-1.0000mm,Bottom,90.0\n")
     raw = rp.table(path)
-    bom = [{"Designator": "U1, UD1,U2", "LCSC Part #": "C1"}, {"Designator": "U99", "LCSC Part #": "C2870458"}]  # by code, not by reference
+    bom = [{"Designator": "U1, UD1,U2", "LCSC Part #": "C5365289"}, {"Designator": "U99", "LCSC Part #": "C2870458"}]  # by code, not by reference
     rp.jlc_rule(path, bom)
     assert path.read_text() == head + "U1,1.0000mm,-1.0000mm,Bottom,90.0\nUD1,1.0000mm,-1.0000mm,Bottom,180.0\nU2,1.0000mm,-1.0000mm,Top,0.0\nU99,1.0000mm,-1.0000mm,Bottom,0.0\n"
     places = {r: (1, -1, a, f) for r, a, f in (("U1", 90, "Bottom"), ("UD1", 0, "Bottom"), ("U2", 0, "Top"), ("U99", 90, "Bottom"))}
-    parts = {r: ("x", "y", "C2870458" if r == "U99" else "C1") for r in places}
+    parts = {r: ("x", "y", "C2870458" if r == "U99" else "C5365289") for r in places}
     assert not list(rp.cpl_errors(rp.table(path), parts, places, {}))
     assert [e.split(":")[0] for e in rp.cpl_errors(raw, parts, places, {})] == ["UD1", "U99"]
     for row, change in ((bom, {"U99": "Top"}), (bom[:1], {})):  # no top angle is known for this code, and no angle without a code

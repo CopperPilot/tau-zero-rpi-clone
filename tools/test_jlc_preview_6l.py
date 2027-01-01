@@ -109,17 +109,17 @@ D Q4 C113315 Bottom 180 0"""
 @pytest.mark.parametrize("line", SEEN.splitlines())
 def test_the_angles_seen_in_the_preview(line):
     _, _, code, face, kicad, cpl = line.split()
-    assert jlc_angles.cpl_angle(float(kicad), face, code) == float(cpl)
+    assert jlc_angles.turned(float(kicad), face, code) == float(cpl)
 
 
 def test_the_rule_of_the_cpl():
     turns = 0, 90, 180, 270
-    assert [jlc_angles.cpl_angle(k, "Top", "C1") for k in turns] == [0, 90, 180, 270]
-    assert [jlc_angles.cpl_angle(k, "Bottom", "C1") for k in turns] == [180, 90, 0, 270]
+    assert [jlc_angles.turned(k, "Top", "C1") for k in turns] == [0, 90, 180, 270]
+    assert [jlc_angles.turned(k, "Bottom", "C1") for k in turns] == [180, 90, 0, 270]
     assert [jlc_angles.cpl_angle(k, "Bottom", "C2870458") for k in turns] == [90, 0, 270, 180]
-    assert jlc_angles.cpl_angle(22.5, "Bottom", "C1") == 157.5
+    assert jlc_angles.turned(22.5, "Bottom", "C1") == 157.5
     for k in turns:  # what the supplier's own drawing must be turned by
-        assert jlc_angles.drawing_angle(jlc_angles.cpl_angle(k, "Bottom", "C1"), "Bottom") == k == jlc_angles.drawing_angle(k, "Top")
+        assert jlc_angles.drawing_angle(jlc_angles.turned(k, "Bottom", "C1"), "Bottom") == k == jlc_angles.drawing_angle(k, "Top")
 
 
 def test_the_half_turn_of_the_antenna():
@@ -140,7 +140,7 @@ def test_the_half_turn_of_the_antenna():
             at = lambda pads, n, angle: complex(pads[n][0], flip * pads[n][1]) * (-1j) ** (angle // 90)  # noqa: E731
             return max(abs(at(ours, n, k) - at(theirs, n, int(jlc_angles.drawing_angle(cpl, face)))) for n in theirs)  # noqa: B023
         right = jlc_angles.cpl_angle(k, face, "C50311081")
-        assert right == (jlc_angles.cpl_angle(k, face, "C17531353") + 180) % 360 and off(right) < .05
+        assert right == (jlc_angles.turned(k, face, "C17531353") + 180) % 360 and off(right) < .05
         assert all(off(other) > .5 for other in (0, 90, 180, 270) if other != right)
 
 
@@ -158,10 +158,10 @@ def test_the_half_turn_of_the_polymer_capacitor():
         for k in (0, 90, 180, 270):
             turn = (jlc_angles.drawing_angle(jlc_angles.cpl_angle(k, face, "C600583"), face) - k) % 360
             assert turn == 180 and all(abs(ours[n] + theirs[n]) < .4 for n in ours)
-            assert jlc_angles.cpl_angle(k, face, "C600583") == (jlc_angles.cpl_angle(k, face, "C696794") + 180) % 360
+            assert jlc_angles.cpl_angle(k, face, "C600583") == (jlc_angles.turned(k, face, "C696794") + 180) % 360
 
 
-@pytest.mark.parametrize("face,code", [("Top", "C2870458"), ("bottom", "C1"), ("", "C1"), ("Bottom", ""), ("Bottom", None)])
+@pytest.mark.parametrize("face,code", [("Top", "C2870458"), ("bottom", "C5365289"), ("", "C5365289"), ("Bottom", ""), ("Bottom", None)])
 def test_no_angle_without_evidence(face, code):
     with pytest.raises(ValueError):
         jlc_angles.cpl_angle(0, face, code)
@@ -173,14 +173,67 @@ def test_a_new_clamp_has_no_angle_until_the_preview_was_seen(ref, code, tmp_path
     import review_package
 
     for face in ("Top", "Bottom"):
-        with pytest.raises(ValueError, match=f"{code}.*not seen"):
+        with pytest.raises(ValueError, match=f"{code}.*not proven"):
             jlc_angles.cpl_angle(0, face, code)
-        assert "not seen" in next(jp.wrong_angles([SimpleNamespace(ref=ref, face=face, code=code, kicad=0, angle=0)]))
+        assert "not proven" in next(jp.wrong_angles([SimpleNamespace(ref=ref, face=face, code=code, kicad=0, angle=0)]))
     cpl = tmp_path / "cpl.csv"
     cpl.write_text(f"Designator,Mid X,Mid Y,Layer,Rotation\n{ref},1mm,1mm,Top,0\n")
-    with pytest.raises(ValueError, match=f"{ref}.*not seen"):
+    with pytest.raises(ValueError, match=f"{ref}.*not proven"):
         review_package.jlc_rule(cpl, [{"Designator": ref, "LCSC Part #": code}])
     assert not cpl.exists()
+
+
+NEW = "C99999999"  # no such part on the board
+
+
+@pytest.mark.parametrize("ref", ["R7", "C41", "U1", "ANT1"])
+def test_a_new_code_has_no_angle_in_rule_check_or_export(ref, tmp_path):
+    """A code planted in the BOM, polar or not. JLCPCB's drawings differ from code to code, so one that nobody has proven stops the export."""
+    import review_package
+
+    for face in ("Top", "Bottom"):
+        with pytest.raises(ValueError, match=f"{NEW}.*not proven"):
+            jlc_angles.cpl_angle(0, face, NEW)
+        assert "not proven" in next(jp.wrong_angles([SimpleNamespace(ref=ref, face=face, code=NEW, kicad=0, angle=0)]))
+    row = {"Designator": ref, "Mid X": "1mm", "Mid Y": "1mm", "Layer": "Top", "Rotation": "0"}
+    assert "not proven" in next(review_package.cpl_errors([row], {ref: ("", "", NEW)}, {ref: (1, 1, 0, "Top")}, {}))
+    cpl = tmp_path / "cpl.csv"
+    cpl.write_text(f"Designator,Mid X,Mid Y,Layer,Rotation\nY3,1mm,1mm,Bottom,0\n{ref},1mm,1mm,Top,0\n")
+    with pytest.raises(ValueError, match=f"{ref}.*not proven"):
+        review_package.jlc_rule(cpl, [{"Designator": "Y3", "LCSC Part #": "C1987384"}, {"Designator": ref, "LCSC Part #": NEW}])
+    assert not cpl.exists()
+
+
+def test_every_code_of_the_bom_is_proven_or_refused():
+    """One list each, and no code of the board beside them. The lists name no code that is not on the board."""
+    names = jp.pin_names(PCB.with_suffix(".kicad_sch"))
+    used = {code for _, _, code in names.values()} - {""}
+    seen, equal, refused = set(jlc_angles.SEEN), set(jlc_angles.SYMMETRIC), set(jlc_angles.NOT_SEEN)
+    assert seen | equal | refused == used
+    assert not seen & equal and not seen & refused
+    for code in used:
+        if code in refused:  # also when its two ends are equal: JLCPCB's drawing may still lie a quarter turn off
+            with pytest.raises(ValueError, match="not proven"):
+                jlc_angles.cpl_angle(0, "Top", code)
+        else:
+            jlc_angles.cpl_angle(0, "Bottom", code)
+    assert refused == {"C461221", "C436349", "C49260564"}
+
+
+def test_what_was_seen_is_what_the_record_of_the_preview_says():
+    """docs/fab/preview-h15f-trial.md, 1 Jan 2027, by reference. ANT1 was not placed there; it was seen on 30 Dec 2026. TF1 has no picture."""
+    import re
+
+    text = (jp.ROOT / "docs/fab/preview-h15f-trial.md").read_text()
+    names = jp.pin_names(PCB.with_suffix(".kicad_sch"))
+    row = lambda start: set(re.findall(r"\b[A-Z]+[0-9]+\b", next(line for line in text.splitlines() if line.startswith("| " + start)).split("|")[2].split(":")[0]))  # noqa: E731
+    marked = {names[ref][2] for ref in row("JLCPCB's own mark agrees") - {"ED11", "ED12"}}  # other codes on h15f
+    oneway = {names[ref][2] for ref in row("No single pin 1 mark")}
+    assert len(marked) == 22 and len(oneway) == 2
+    by = lambda how: {code for code, (kind, date, _) in jlc_angles.SEEN.items() if kind == how and date == "1 Jan 2027"}  # noqa: E731
+    assert by("mark") == marked and by("one way") == oneway
+    assert by("equal ends") == {names[ref][2] for ref in ("ED20", "ED8", "DP40")}
+    assert {code: value[:2] for code, value in jlc_angles.SEEN.items() if value[1] != "1 Jan 2027"} == {"C50311081": ("mark", "30 Dec 2026")}
 
 
 def test_only_the_supply_clamp_has_a_direction():
@@ -192,7 +245,7 @@ def test_only_the_supply_clamp_has_a_direction():
 def test_a_cpl_that_does_not_follow_the_rule_is_refused():
     """The files uploaded first had KiCad's angle on the bottom."""
     part = lambda ref, face, code, kicad, angle: SimpleNamespace(ref=ref, face=face, code=code, kicad=kicad, angle=angle)  # noqa: E731
-    good = [part("U1", "Top", "C1", 90, 90), part("Y3", "Bottom", "C1", 0, 180), part("U10", "Bottom", "C2870458", 0, 90),
+    good = [part("U1", "Top", "C5365289", 90, 90), part("Y3", "Bottom", "C1987384", 0, 180), part("U10", "Bottom", "C2870458", 0, 90),
             part("ED20", "Top", "C970028", 0, 270), part("ED21", "Bottom", "C970028", 180, 270)]
     assert not list(jp.wrong_angles(good))
     for at in range(1, 5):
@@ -207,5 +260,5 @@ def test_the_table_of_the_parts_without_a_mark_follows_the_rule():
     rows = [line.strip("| ").split(" | ") for line in text.splitlines() if line[:4] in ("| M ", "| D ")]
     assert {(r[0], ref) for r in rows for ref in r[1].split(", ")} == {(b, ref) for b in "MD" for ref in ("TF1", "DP40", "HDMI1", *(f"ED{n}" for n in range(20, 28)))}
     for _, _, code, face, k, best, off, other, _ in rows:
-        assert jlc_angles.cpl_angle(int(k), face, code) == int(best) and float(off) < .02 < .2 < float(other)
+        assert jlc_angles.turned(int(k), face, code) == int(best) and float(off) < .02 < .2 < float(other)
     assert "docs/fab/jlc-orientation.md" in jlc_angles.__doc__

@@ -24,7 +24,7 @@ Findings that do not reopen the layout (owner decision of 1 Jan 2027, point H). 
 
 They come with the final layout. If one is worse than what you accepted, you get the figure and a question, not a line in this list.
 
-- The start margin of 0.06 V from your letter. It says "diode D10", but the board has no such diode. We read it as the room between +5V at the start and the voltage at which the 5 V converter U8 stops ([STARTUP.md](electrical/STARTUP.md)).
+- The start margin of 0.06 V from your letter. It says "diode D10". That is not a part: D10 was the number of our draft for this limit, now row 38 of [WAIVERS.md](../WAIVERS.md). It is the room between +5V at the start and the voltage at which the 5 V converter U8 stops ([STARTUP.md](electrical/STARTUP.md)).
 - The command margin of the memory with slightly more noise. On an earlier trial board it fell from 603 to about 140 ps.
 - All figures of your letter on the final board (`tools/rescope/owner_bounds.py`).
 
@@ -32,4 +32,4 @@ They come with the final layout. If one is worse than what you accepted, you get
 
 - The short dip of the 5 V supply when a device is plugged into a powered adapter on TYPEC2. You accepted at most 2.8 V for 30 us. The calculation now gives up to 2.5 V for up to 0.15 ms, five times as long. What you notice stays the same: the HDMI picture or a device on J1 or the header can drop out. New: when the 5 V come back they overshoot to about 5.9 V for 0.1 to 0.2 ms. Three switches on the board stand 6.0 V at most, HDMI allows 5.3 V, and what a display or an accessory stands is not known. Plugging the device into the adapter first avoids both.
 - A static discharge into the supply pin of TYPEC2. You accepted 17 to 23 V. The calculation now gives 22 to 23.5 V, and 33 to 35 V for about a billionth of a second with the inductance of the tracks, which we had to assume. The switch takes 6 V, so the risk is the same kind, only larger.
-- The supply for the processor's pins (VCC_IO) and the 3.3 V rail under load steps, the free area and the ground vias at the antenna, the voltage peaks on the SD card and radio lines, and the noise of the power chip at the Wi-Fi supply. Table "With the owner since 1 Jan 2027" in [TABLES.md](electrical/TABLES.md), section 8.
+- The supply for the processor's pins (VCC_IO) and the 3.3 V rail under load steps, the free area and the ground vias at the antenna, the voltage peaks on the SD card and radio lines, and the noise of the power chip at the Wi-Fi antenna line. Table "With the owner since 1 Jan 2027" in [TABLES.md](electrical/TABLES.md), section 8.
