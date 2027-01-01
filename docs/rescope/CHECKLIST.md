@@ -288,12 +288,12 @@ Accepted by the owner on 1 Jan 2027, point A: **not proven**, measured here, and
 - [ ] R9.36 (H) Wi-Fi with 4 bits at 40 MHz: 10 minutes each way at 20 Mbit/s or more, 1 GB with the same checksum, 0 errors in the kernel log.
   - Proof: [BRINGUP.md 11.33](../../firmware/BRINGUP.md#1133-wi-fi-transfer-over-10-minutes), result written down | Who: owner | Today: **needs the first board**, accepted by the owner, not proven (1 Jan, point A, Q3 and Q5): hold time, and B40 and B41 in [COMMON_ROWS.md](../fab/COMMON_ROWS.md)
 
-**With the owner, not accepted:**
+**With the owner or still to be asked, not accepted:**
 
 - [ ] R9.37 (H) Noise of U2 at the Wi-Fi antenna line: at 1 and at 54 Mbit/s, Wi-Fi needs at most 3 dB more signal with CPU and memory loaded than idle.
   - Proof: [BRINGUP.md 11.34](../../firmware/BRINGUP.md#1134-noise-of-u2-at-the-wi-fi-antenna-line), from [TABLES.md](../fab/electrical/TABLES.md) section 8, "With the owner since 1 Jan 2027", reading written down | Who: owner | Today: **needs the first board**. The owner has been asked whether it may wait for it
 - [ ] R9.38 (H) +5V1 after a device was plugged into a powered adapter on TYPEC2: at most 5.3 V, 20 plug-ins with a load and 20 with a stick. Over 5.5 V once stops the test.
-  - Proof: [BRINGUP.md 11.35](../../firmware/BRINGUP.md#1135-overshoot-of-5v1-when-a-device-is-plugged-in), from [TABLES.md](../fab/electrical/TABLES.md) section 2c, reading written down | Who: owner | Today: **needs the first board**. Calculated 5.9 to 6.1 V in the worst case, the limit is 6.0 V: not provable, and expected to stop. With the dip of row 6 before the owner
+  - Proof: [BRINGUP.md 11.35](../../firmware/BRINGUP.md#1135-overshoot-of-5v1-when-a-device-is-plugged-in), from [TABLES.md](../fab/electrical/TABLES.md) section 2c, reading written down | Who: owner | Today: **needs the first board**. Calculated 5.9 to 6.1 V in the worst case, the limit is 6.0 V: not provable, and expected to stop. The question about row 6 is still to be asked
 
 ## Red, accepted by the owner
 For the final checker. These findings stay red **only** because of the points A to D of the owner's second set of 30 Dec and the points A to G of 1 Jan 2027 ([BRIEF.md](../BRIEF.md)). Report them as "accepted by the owner, not proven", never as passed. No check and no limit was changed for them.
@@ -329,10 +329,10 @@ The check stays red. Its findings come from a language model that reads the sche
 | P1, as the check prints it | Run | Judgement | State |
 |---|---|---|---|
 | `32.768 kHz sleep clock (Y3) suffers supply droop via RW22 and excessive attenuation via RW9/RW10` | 1 | **Wrong.** AP6212 sheet, PDF p17, "External LPO signal characteristics": 400 to 3300 mV peak to peak. Ours is 2.04 to 2.13 V, and the finding's own worst figure, 1.66 V, is inside too. Its cure, the full 3.3 V, would reach 3.40 V and break the limit | nothing to do |
-| `DP40 GPIO header is completely unprotected and J1 exposes unswitched +3V3 and unclamped GPIOs`; `DP40 40-pin GPIO header lacks ESD protection and exposes unswitched +3V3 shared with boot/radio rails` | 1; 2 | The facts are right. No limit is broken | **with the owner**, TABLES.md section 8 |
-| `U6 (TPS259470A) OVLO threshold sits close to 5.5 V USB-C max with recovery below 5.2 V PSU` | 1 | Partly right: U6 can stay off after a spike. Its cure is wrong, the cut-off would lie over the 6.0 V of U3 and U8 | **with the owner**, TABLES.md section 8 |
+| `DP40 GPIO header is completely unprotected and J1 exposes unswitched +3V3 and unclamped GPIOs`; `DP40 40-pin GPIO header lacks ESD protection and exposes unswitched +3V3 shared with boot/radio rails` | 1; 2 | The facts are right. No limit is broken | **to be asked of the owner**, TABLES.md section 8 |
+| `U6 (TPS259470A) OVLO threshold sits close to 5.5 V USB-C max with recovery below 5.2 V PSU` | 1 | Partly right: U6 can stay off after a spike. Its cure is wrong, the cut-off would lie over the 6.0 V of U3 and U8 | **to be asked of the owner**, TABLES.md section 8 |
 | `U6 2.63 A input cap and U8 5 V buck-boost cannot support all downstream port limits simultaneously`; `Tight +5V/+5V1 current budget: U4+U5+U9 limits sum to 1.75 A typ vs. U8 (2 A) and U6 (2.63 A)` | 1; 2 | The facts are right | decided by the owner on 29 Dec, no. 4: the present power budget stays. README, "Accessory budget" |
-| `USB1_VBUS on TYPEC2 has only 100 nF bulk capacitance (1,200x below USB 2.0 120 uF minimum)` | 2 | The facts are right | decided by the owner on 29 Dec, no. 3, at the size calculated then. The larger figures of row 6 are with him |
+| `USB1_VBUS on TYPEC2 has only 100 nF bulk capacitance (1,200x below USB 2.0 120 uF minimum)` | 2 | The facts are right | decided by the owner on 29 Dec, no. 3, at the size calculated then. The larger figures of row 6 are still to be asked |
 
 - **The seven `[checklist]` rows are accepted by nobody.** They stand here because no work before the order can close them.
 - **One more name of that line, `pdn-impedance`, is not covered:** it stands for all supplies of the SoC. Q1 of 1 Jan covers VDD_CPU, VDD_SYS, +1V35 and +1V8, Q5 of 30 Dec AVCC. VCC_IO was in no question to the owner; it is calculated to hold at the assumed speed of the regulators only.
