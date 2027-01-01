@@ -81,7 +81,10 @@
    {
     "controller": "U1",
     "connector": "TYPEC1",
-    "protector": "ED11",
+    "protector": [
+     "ED11",
+     "ED28"
+    ],
     "nets": [
      "USB0_DP",
      "USB0_DM"
@@ -104,7 +107,10 @@
    {
     "controller": "U1",
     "connector": "TYPEC2",
-    "protector": "ED12",
+    "protector": [
+     "ED12",
+     "ED29"
+    ],
     "nets": [
      "USB1_DP",
      "USB1_DM"

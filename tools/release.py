@@ -45,7 +45,7 @@ import one_thread
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = "tau-zero-rpi-clone"
 PCB, SCH = f"hardware/{SLUG}.kicad_pcb", f"hardware/{SLUG}.kicad_sch"
-PIN = ("v422", "9014b2678a884b19543e9e1d9cec5d80aeecc86d")  # v420 and one change: paste openings of their own are no lands. Without v421
+PIN = ("v423", "176d14a3b89ede95ff1eabc32da1aa94cc05647c")  # v422 and one change: a USB port may have one clamp on each line. Without v421. The branch head, not the merge on main
 # Named by the checklist. check_design.AUDITS adds what it has beyond these. Each exits 0 only when it passes.
 AUDITS = ["power_screen.py", "check_pinmaps.py", "check_hdmi_lands.py hardware", "rescope/make_critical.py --check", "rescope/limits.py",
           "rescope/load_floors.py", "rescope/j1_case.py", "rescope/j1_marks.py", "rescope/rail_case.py", "rescope/process_checks.py", "rescope/fill_webs.py", "rescope/legend_widths.py", "rescope/ddr_limits.py",
