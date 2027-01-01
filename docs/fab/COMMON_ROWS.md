@@ -14,6 +14,9 @@ Left out: the eight `local_routes` rows of the owner's decision (docs/BRIEF.md, 
 **Reference board:** H616_DDR3 of Kononenko-K, boots Linux at 720 MHz [by its author's report](https://github.com/Kononenko-K/Allwinner_H616_Devboard/issues/2). No memory stress test is known. It has 4 layers and is 0.6 mm thick, ours has 6 and 1.0 mm (1.6 mm until 29 Dec).
 Measured with `docs/fab/common-rows/measure.py`, which calls the gates' own functions. Preparation of the file: [ddr-limits](ddr-limits/REPORT.md). No other open H616 board counts: for the LPDDR4 board of the same author no boot report was found, the Nebula board is in development.
 
+**What is in force, 1 Jan 2027:** the first table of [WAIVERS.md](../WAIVERS.md) and nothing else. Measured on the release board `h15f` (md5 1980e4c3) and in force there: rows 27 to 29, 31 to 37, 39 (B22), 40 (B28), 41 (B29), 42 to 47 (V1 to V4, planes, lands), 49 (B15), 50 (B32), 51 (B33) and 52 (B34).
+Not in force: row 30 (B3) and B36 to B41, questions to the owner; every refused or withdrawn draft. The sections below keep the figures and the words of their dates; "not in force" there means that day.
+
 ## A: the checker was wrong
 
 The pipeline is pinned and stays as it is. `tools/rescope/answers.py` answers its finding with a measurement, and `RELEASE.md` or `LAYOUT.md` shows both.
@@ -218,7 +221,7 @@ HDMI connector", without a figure. The clamp ED8 of HDMI_5V stands 7.9 mm away. 
 **On g1 the track from HDMI1.14 to ED7.4 is 26.4 mm: over the 22 mm, a fault of the layout.** It showed only after the length of D17.1 was gone, which failed first.
 So for the discharge at CEC the 22 mm prove nothing. The reviewer should judge whether ED7 may stay there.
 
-**2. DRAFT B15, accepted by the coordinator on 31 Dec, not in force before the release board's figure is in, row in [WAIVERS.md](../WAIVERS.md)**
+**2. B15, accepted by the coordinator on 31 Dec, in force as row 49 of [WAIVERS.md](../WAIVERS.md) with the figure of the release board**
 
 | | Row | Now | Draft | Why | D | Reference |
 |---|---|---|---|---|---|---|
@@ -266,7 +269,7 @@ Straight line from the pad to the ball, as the gate measures. The same five line
 - **What this does not show:** `pdn.py` on h8 says NOT PROVABLE for CPU, SYS and DRAM. At a load step of the whole maximum in 100 ns VDD_CPU holds 1.72 of 1.8 A even with a regulator of 300 kHz (h8's figure; h14 holds 1.58 A, because C53 moved to the converter's coil LP2), VDD_SYS its 1.6 A only from 300 kHz on.
   Those steps are upper bounds, no published figures. These rows do not close checklist 03.07. The load steps are measured in BRINGUP.md.
 - **Fault, not a row: VDD_CPU has no capacitor at the output of its converter.** X p28 wants the output capacitor near the inductor, X p26 at least 10 uF, guide p9 22 uF at the DCDC. The nearest one to LP2.2 is CP8, 18.0 mm away in a straight line.
-  VDD_SYS has CP4 at 0.8 mm, +1V35 CP15 (1 uF) and CP10 (10 uF) at about 2.6 and 4.5 mm. `tools/rescope/converter_caps.py` finds it now (checklist R4.12), and table 2b of TABLES.md no longer passes on the total.
+  VDD_SYS has CP4 at 0.8 mm, +1V35 CP15 (1 uF) and CP10 (10 uF) at about 2.6 and 4.5 mm (all of h8; on `h15f` CP10 stands 2.0 mm from LP3.2, and CP15 at the SoC, 0.36 mm from its ball, no longer at the converter). `tools/rescope/converter_caps.py` finds it now (checklist R4.12), and table 2b of TABLES.md no longer passes on the total.
   **Ordered for h10: C53 (22 uF, the value of the guide) to LP2.2 and CP7 into its place at the SoC.** The SoC then keeps CP7, CP8 and CS4, 30 uF nominal; the guide asks 28.6 uF there. Second choice: CP7 alone to LP2.2, the SoC keeps 42 uF.
   With the first, B17a falls away: C53 is the converter's own part, and CP7 needs a row only if it ends over 3 mm from its ball. The final board decides which name the row gets.
 - **CP10** is to move within 3 mm of LP3.2 on h10 (now 4.5 straight, 4.97 through the copper). Then the gate drops it as well. **B17d stands only if CP10 cannot move**, and then `converter_caps.py` fails too.
@@ -699,9 +702,9 @@ Step `reset-dram` of `rea/critical.json`. The owner moved "DDR3L start" to R9 on
 
 Scripts: `tools/rescope/ddr_eye.py`. The comparison of the two boards is not in the repository.
 
-## C54 to its ball: DRAFT B32, 30 Dec 2026, not in force yet
+## C54 to its ball: B32, 30 Dec 2026, in force as row 50 of WAIVERS.md
 
-**Decided by the coordinator, 30 Dec, after the layouts of two working boards were measured: accepted, at most 4.1 mm. Supported by working boards, not proven on ours.** It enters WAIVERS.md only with the figure of the release board, if it is inside, and after the reviewer has approved the final text. **It does not close question 5b** (supply steps): no ripple is known from any of those boards.
+**Decided by the coordinator, 30 Dec, after the layouts of two working boards were measured: accepted, at most 4.1 mm. Supported by working boards, not proven on ours.** It stands in WAIVERS.md with the figure of the release board. **It does not close question 5b** (supply steps): no ripple is known from any of those boards.
 
 **The reviewer had not supported it before that, 30 Dec:** the parameter was changed after the figure was known; the old reference has seven parts of about 2.2 uF near the balls, we have two; our VDD_SYS is above it from 1.6 to 4.1 MHz, where this part should help. He has withdrawn that verdict for the new sources. **The exchange with CP5 does not fit** (layout D, 30 Dec; measured again on `h15b`, md5 88a2452e): 0.788 mm short beside R33, 0.342 mm below it.
 
@@ -737,7 +740,7 @@ For the board that carries CS7 and CS22 with 2.2 uF (`fab/serr`, h15). Without t
   - **The best of all is 0.05 mm short:** (137.80, 105.83), turned by 90 degrees, 2.98 mm from the ball. It needs three vias moved (BT_UART_RX, SPI1_MOSI, DXOUT) and lies on the track of the 24 MHz crystal, where the guide (2.3) forbids other tracks. So it is not free, but it is not shown to be impossible either.
 - The name is read by `answers.py` already; without a row in WAIVERS.md it answers nothing.
 
-## CS8 to its ball: DRAFT B33, 30 Dec 2026, not applied
+## CS8 to its ball: B33, 30 Dec 2026, in force as row 51 of WAIVERS.md
 
 | # | Limit | Old | New | Source supporting the new value | Ours, `h15b` (unfinished, as on `h15a`) | Risk at bring-up |
 |---|---|---|---|---|---|---|
@@ -820,9 +823,9 @@ The names a row in WAIVERS.md needs, and what else has to be true on the board. 
 - The 0.1 A and 0.2 A of the SoC are its whole maximum, not a published step.
 - |Z| at ball E18 alone on `h13`: 95 mOhm at 1 MHz, 37 at 10, 542 at 50. Only M18 is better at 50 MHz among the five balls of VCC_IO.
 
-## HDMI clock at its own vias: DRAFT B34, 30 Dec 2026, not in force yet
+## HDMI clock at its own vias: B34, 30 Dec 2026, in force as row 52 of WAIVERS.md
 
-**Decided by the coordinator, 30 Dec, after the layout of a working board was found: accepted in the wording below.** It enters WAIVERS.md only with the figures of the release board, if they are inside, and after the reviewer has approved the final text. Until then the check stays red. Before that find it was refused, for want of a source.
+**Decided by the coordinator, 30 Dec, after the layout of a working board was found: accepted in the wording below.** It stands in WAIVERS.md with the figures of the release board. Before that find it was refused, for want of a source.
 
 **Supported by a working board, not proven on ours.**
 
@@ -856,16 +859,16 @@ The names a row in WAIVERS.md needs, and what else has to be true on the board. 
 - **SD D0, D1:** the source is a radio bus. That is not the same parameter as an SD card line. The reference board has no gap beside D0 and D1, and those of its other lines are via holes, not slots.
 - **SDIO D2:** only one board has gaps over supply planes, and it rests on one sentence of its author.
 
-`tools/rescope/sd_plane.py` stays red for these three lines until the owner has answered. If he accepts, the rows still need the figures of the release board and the reviewer's approval.
+`tools/rescope/sd_plane.py` stays red for these three lines until the owner has answered. If he accepts, the rows still need the reviewer's approval.
 
-| # | Limit | Old | New | Source supporting the new value | Ours, trial `6c806dc6`, **to be replaced by the release board** | Risk at bring-up |
+| # | Limit | Old | New | Source supporting the new value | Ours, `h15f` (md5 1980e4c3) | Risk at bring-up |
 |---|---|---|---|---|---|---|
-| DRAFT B36 | SD card D0, longest gap in the GND plane beside it, mm (`sd_plane.SD_D0.gap_mm`) | 0, at an own via 0.43 | `0.43` | Yuzuki Chameleon, radio bus SDC1, its D0: 4.16 mm, a slot under a slow track, as ours. 4 bits, station mode with transfer tested. Limits: **the port of the radio, not of the card.** Its own SD card is only "Configured", not tested; its device tree names the H618; the real clock is not stated | 0.433, read to 0.01 as every figure of this check | Errors on the SD card. BRINGUP 11.32 |
-| DRAFT B37 | SD card D0, sum of its gaps, mm (`sd_plane.SD_D0.sum_mm`) | none, shown only | the release figure | Larger than any on the reference board (2.67 mm, D3), smaller than Chameleon's radio line D0, 7.06 mm. Limits as in B36 | 4.909 | the same |
-| DRAFT B38 | SD card D1, longest gap, mm (`sd_plane.SD_D1.gap_mm`) | 0, at an own via 0.43 | `0.43` | The same bus, its D1: 4.33 mm. Limits as in B36 | 0.431 | the same |
-| DRAFT B39 | SD card D1, sum of its gaps, mm (`sd_plane.SD_D1.sum_mm`) | none, shown only | the release figure | Larger than any on the reference board (2.67 mm), smaller than Chameleon's radio line D1, 7.08 mm. Limits as in B36 | 5.142 | the same |
-| DRAFT B40 | SDIO D2 of the radio, longest gap, mm (`sd_plane.SDIO_D2.gap_mm`) | 0.52, our own choice | `3.0` | Yuzuki Chameleon, its D2: 3.82 mm, a slot under a slow track, **not over a supply.** For a gap over a supply only wfxengineer, its D2: 4.34 mm, **weak** | 2.916 | Wi-Fi errors or lower speed. BRINGUP 11.33 |
-| DRAFT B41 | SDIO D2, sum of its gaps, mm (`sd_plane.SDIO_D2.sum_mm`) | none, shown only | the release figure | Chameleon's D2 has 6.49 mm, **less than ours**; its D3 has 10.63 mm. None of it lies over a supply | 8.347 | the same |
+| DRAFT B36 | SD card D0, longest gap in the GND plane beside it, mm (`sd_plane.SD_D0.gap_mm`) | 0, at an own via 0.43 | `0.43` | Yuzuki Chameleon, radio bus SDC1, its D0: 4.16 mm, a slot under a slow track, as ours. 4 bits, station mode with transfer tested. Limits: **the port of the radio, not of the card.** Its own SD card is only "Configured", not tested; its device tree names the H618; the real clock is not stated | 0.43, read to 0.01 as every figure of this check | Errors on the SD card. BRINGUP 11.32 |
+| DRAFT B37 | SD card D0, sum of its gaps, mm (`sd_plane.SD_D0.sum_mm`) | none, shown only | `4.94` | Larger than any on the reference board (2.67 mm, D3), smaller than Chameleon's radio line D0, 7.06 mm. Limits as in B36 | 4.94 | the same |
+| DRAFT B38 | SD card D1, longest gap, mm (`sd_plane.SD_D1.gap_mm`) | 0, at an own via 0.43 | `0.43` | The same bus, its D1: 4.33 mm. Limits as in B36 | 0.43 | the same |
+| DRAFT B39 | SD card D1, sum of its gaps, mm (`sd_plane.SD_D1.sum_mm`) | none, shown only | `5.17` | Larger than any on the reference board (2.67 mm), smaller than Chameleon's radio line D1, 7.08 mm. Limits as in B36 | 5.17 | the same |
+| DRAFT B40 | SDIO D2 of the radio, longest gap, mm (`sd_plane.SDIO_D2.gap_mm`) | 0.52, our own choice | `1.9` (3.0 until 1 Jan, set for a gap of 2.92 mm; the coordinator's decision for the release board) | Yuzuki Chameleon, its D2: 3.82 mm, a slot under a slow track, **not over a supply.** For a gap over a supply only wfxengineer, its D2: 4.34 mm, **weak** | 1.87 | Wi-Fi errors or lower speed. BRINGUP 11.33 |
+| DRAFT B41 | SDIO D2, sum of its gaps, mm (`sd_plane.SDIO_D2.sum_mm`) | none, shown only | `6.37` | Chameleon's D2 has 6.49 mm, just over ours; its D3 has 10.63 mm. None of it lies over a supply | 6.37 | the same |
 
 **SD card, D0 and D1**
 - **The sums** are almost twice the largest one on the reference board, and under those of Chameleon's radio lines. The rows B37 and B39 keep them from growing.
@@ -877,11 +880,11 @@ The names a row in WAIVERS.md needs, and what else has to be true on the board. 
 **SDIO D2**
 - **Chameleon** (Yuzuki): its software page says "Tested (station mode connect and transfer; AP mode only starts)". Its device tree in mainline Linux has `bus-width` 4, so D2 carries data. **It has another radio, XR829, and neither speed nor clock is stated.** Its gaps are slots under slow tracks, none over a supply.
 - **wfxengineer** is the only source for a gap over a supply, and weak: one sentence of the author, without version, bus width or speed. Of its 4.34 mm, 3.7 lie over VDD_CPU, like ours.
-- Ours runs on In3. 7.8 mm of it have no GND on In2 or In4. Most of that lies over supplies, mainly on In4, 0.3 mm away: VDD_CPU 5.35 mm, VDD_SYS 0.55 mm, +3V3 0.98 mm; 1.0 mm also has +3V3 on In2, 0.09 mm away.
-- **What the calculation says, on D's candidate `edce0245`, not on the release board, resistors 3 %, planes and capacitors at their worst:** set-up at least 7.0 ns and hold at least 3.8 ns, crosstalk included (6 and 2 are needed). **The peak voltage is not proven,** limit 0.5 V over the supply: 0.03 to 0.29 V with a 35 ohm driver, 0.33 to 0.60 V with 25 ohm, without crosstalk (`tools/rescope/serial_timing/run.sh`). The low figure shares the return current between GND on In1 and the supply planes, the high one sends all of it through the supply planes. Crosstalk adds up to 0.17 V: then up to 0.47 V with 35 ohm, up to 0.77 V with 25 ohm. We assume 35 to 234 ohm; no ohms are published for this pin, so 25 is not excluded. BRINGUP 11.16, part 4, measures the peak of D2 at UW1.14; the transfer test of 11.33 does not see it.
+- Ours runs on In3. On `h15f` 5.1 mm of it have no GND on In2 or In4: VDD_CPU 4.2 mm, VDD_SYS 0.6 mm, +3V3 0.3 mm. The longest gap, 1.87 mm, lies over VDD_CPU at (133.17, 109.11).
+- **What the calculation says, on the release board `h15f`, md5 1980e4c3, resistors 3 %, planes and capacitors at their worst:** set-up at least 7.06 ns and hold at least 3.83 ns, crosstalk included (6 and 2 are needed). **The peak voltage is not proven,** limit 0.5 V over the supply: 0 to 0.13 V with a 35 ohm driver, 0.19 to 0.44 V with 25 ohm, without crosstalk (`tools/rescope/serial_timing/run.sh`). The low figure shares the return current between GND on In1 and the supply planes, the high one sends all of it through the supply planes. Crosstalk adds up to 0.17 V: then 0.17 to 0.30 V with 35 ohm, 0.36 to 0.61 V with 25 ohm. **Only 25 ohm with crosstalk and the return wholly in the supply planes is over the limit.** At U1, when the radio sends with 15 ohm, 0.26 V with crosstalk, limit 0.3 V. We assume 35 to 234 ohm; no ohms are published for this pin, so 25 is not excluded. BRINGUP 11.16, part 4, measures the peak of D2 at UW1.14; the transfer test of 11.33 does not see it.
 - The old limit of 0.52 mm is our own choice. The H616 guide names none for SDIO.
 
-**The check, if rows are ever accepted.** One line needs both of its rows, and no row answers for another line. No row takes the longest gap over 0.43 or 3.0 mm. A gap of D0 or D1 over a supply, or on In2 without GND on In1 behind it (exits of its own vias apart), stays red with the rows; so does a gap of SDIO D2 over any other net than the three supplies. All other lines keep their limits. Run it only with the board's own `.kicad_pro` and `.kicad_dru` beside the file: without them the zones are filled with other clearances and the gaps differ.
+**The check, if rows are ever accepted.** One line needs both of its rows, and no row answers for another line. No row takes the longest gap over 0.43 or 1.9 mm. A gap of D0 or D1 over a supply, or on In2 without GND on In1 behind it (exits of its own vias apart), stays red with the rows; so does a gap of SDIO D2 over any other net than the three supplies. All other lines keep their limits. Run it only with the board's own `.kicad_pro` and `.kicad_dru` beside the file: without them the zones are filled with other clearances and the gaps differ.
 
 ## Accepted waivers reach the gates
 

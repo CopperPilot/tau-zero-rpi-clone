@@ -106,7 +106,7 @@ def rows(line, gap, total):
 
 
 SD = [("SD D0", .43), ("SD D1", .43)]
-ROWED = [*SD, ("SDIO D2", 3.)]
+ROWED = [*SD, ("SDIO D2", 1.9)]
 
 
 @pytest.mark.parametrize("name, most", ROWED)
@@ -132,14 +132,14 @@ def test_the_rows_have_an_end(name, most):
     if name != "SDIO D2":      # 0.4 mm is inside its limit without a row
         assert name in judge(lines(), pair, waived=rows(name, limit, .79))
     else:
-        assert name in judge(lines(), slot(name, 2.)[0], waived=rows(name, 3., 1.99))
+        assert name in judge(lines(), slot(name, 1.5)[0], waived=rows(name, 3., 1.49))
 
 
 @pytest.mark.parametrize("name, most", ROWED)
 @pytest.mark.parametrize("net", ["+3V3", "+0V9_VDD_CPU", "+1V35_VCC_DRAM", ""])
 def test_a_supply_under_a_card_line_is_not_in_its_row(name, most, net):
     """SDIO D2 has three supplies in its row, SD D0 and D1 none."""
-    cut, _ = slot(name, .4 if most < 1 else 2.)
+    cut, _ = slot(name, .4 if most < 1 else 1.5)
     fills = [("In1.Cu", "GND", FIELD, 0), ("In4.Cu", "GND", FIELD, 0), ("In3.Cu", "GND", FIELD.difference(cut), 0), ("In3.Cu", net, cut, 0)]
     assert (name in judge(lines(), fills=fills, waived=rows(name, 9., 9.))) is not (net in sd_plane.ROWS[name][1])
 

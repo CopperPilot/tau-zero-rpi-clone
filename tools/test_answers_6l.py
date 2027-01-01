@@ -80,7 +80,7 @@ def test_the_row_of_this_board_and_the_strict_limit_beside_it():
         assert limits.current()[name]["value"] == most == json.loads(limits.BASELINE.read_text())[name]["value"]
 
 
-@pytest.mark.parametrize("group,value,row,fails", [("DDR_CA", 10., True, False), ("DDR_CA", 10.1, True, True), ("DDR_CA", 10., False, True), ("DDR_BYTE1", 1.3, True, True)])
+@pytest.mark.parametrize("group,value,row,fails", [("DDR_CA", 10., True, False), ("DDR_CA", 10.1, True, True), ("DDR_CA", 10., False, True), ("DDR_BYTE1", 1.3, False, True), ("DDR_BYTE1", 3., True, False), ("DDR_BYTE1", 3.1, True, True)])
 def test_a_wider_spread_in_the_profile_needs_the_row(group, value, row, fails, monkeypatch):
     """The baseline had 44 and 21 mm from the ten-layer board, so 44 mm in rea/spec.yaml passed."""
     now, name = limits.current(), f"groups.{group}.tolerance_mm"
@@ -114,7 +114,7 @@ def test_a_route_row_works_like_any_other(monkeypatch):
 def test_the_other_limits_wait_for_a_row(gate, where, text, name, least, most, tmp_path):
     root = workspace(tmp_path, HEAD)
     ask = lambda **row: bool((r := an.Answers(root, waived=row).waiver(gate, where, text)) and r[0])  # noqa: E731
-    assert name not in limits.waived() and not ask()
+    assert not ask()      # which rows are in force: test_limits_6l.py, test_the_waivers_of_this_board
     assert not ask(**{name: least}) and ask(**{name: most})
 
 

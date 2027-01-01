@@ -42,7 +42,7 @@ EXIT = .43
 SUM = {"CLK": 2.03, "CMD": 1.30, "D0": 0., "D1": 0., "D2": 1.81, "D3": 2.67}      # all gaps of the line there: shown, no limit
 READ = .01      # the figures above are read to 0.01 mm
 # {line: (no row takes its longest gap over this, supplies that a gap may lie over)}. Drafts B36 to B41 in docs/fab/COMMON_ROWS.md
-ROWS = {"SD D0": (.43, set()), "SD D1": (.43, set()), "SDIO D2": (3., {"+0V9_VDD_CPU", "+0V9_VDD_SYS", "+3V3"})}
+ROWS = {"SD D0": (.43, set()), "SD D1": (.43, set()), "SDIO D2": (1.9, {"+0V9_VDD_CPU", "+0V9_VDD_SYS", "+3V3"})}
 
 
 @dataclass

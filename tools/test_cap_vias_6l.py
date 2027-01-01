@@ -77,5 +77,5 @@ def test_a_row_answers_only_its_own_kind_and_only_up_to_its_value():
 
 
 def test_no_row_for_a_group_of_capacitors_is_in_force():
-    """Only the rows for one capacitor each may come: test_cap_rows_6l.py."""
-    assert not [name for name in limits.waived() if name.startswith("decoupling.") and name not in {own.limit for own in cap_vias.OWN.values()}]
+    """Only rows for one capacitor each: test_cap_rows_6l.py, and row 50 for C54, which cap_vias.py does not read."""
+    assert not [name for name in limits.waived() if name.startswith("decoupling.") and name not in {own.limit for own in cap_vias.OWN.values()} | {"decoupling.C54.ball_mm"}]
