@@ -290,8 +290,8 @@ Accepted by the owner on 1 Jan 2027, point A: **not proven**, measured here, and
 
 **With the owner, not accepted:**
 
-- [ ] R9.37 (H) Noise of the supplies at the radio: at 1 and at 54 Mbit/s, Wi-Fi needs at most 3 dB more signal with CPU and memory loaded than idle.
-  - Proof: [BRINGUP.md 11.34](../../firmware/BRINGUP.md#1134-supply-noise-at-the-radio), from [TABLES.md](../fab/electrical/TABLES.md) section 8, "With the owner since 1 Jan 2027", reading written down | Who: owner | Today: **needs the first board**. The owner has been asked whether it may wait for it
+- [ ] R9.37 (H) Noise of U2 at the Wi-Fi antenna line: at 1 and at 54 Mbit/s, Wi-Fi needs at most 3 dB more signal with CPU and memory loaded than idle.
+  - Proof: [BRINGUP.md 11.34](../../firmware/BRINGUP.md#1134-noise-of-u2-at-the-wi-fi-antenna-line), from [TABLES.md](../fab/electrical/TABLES.md) section 8, "With the owner since 1 Jan 2027", reading written down | Who: owner | Today: **needs the first board**. The owner has been asked whether it may wait for it
 - [ ] R9.38 (H) +5V1 after a device was plugged into a powered adapter on TYPEC2: at most 5.3 V, 20 plug-ins with a load and 20 with a stick. Over 5.5 V once stops the test.
   - Proof: [BRINGUP.md 11.35](../../firmware/BRINGUP.md#1135-overshoot-of-5v1-when-a-device-is-plugged-in), from [TABLES.md](../fab/electrical/TABLES.md) section 2c, reading written down | Who: owner | Today: **needs the first board**. Calculated about 5.9 V, not provable. With the dip of row 6 before the owner
 

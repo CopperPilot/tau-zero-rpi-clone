@@ -795,7 +795,7 @@ Accepted by the owner, not proven (1 Jan, point A, Q3 and Q5): the hold time, wh
 - **Stop:** an error in `dmesg` or a different sum. Take the steps "Errors, but clean peaks" of 11.29 with the names of the radio: step 2 lowers the clock to 25 MHz, step 3 keeps it in `firmware/boot/boot.cmd`. For good it is `max-frequency` in `&mmc1` of `firmware/u-boot/dts/sun50i-h616-tau-zero.dts`. Clean only at 25 MHz: a finding for the owner, a slower Wi-Fi, no pass. Too slow without any error: 11.9 and 11.27 first, it is then the radio path. No order of more boards before.
 - **Source:** 20 Mbit/s as in 11.27, 10 minutes and 1 GB are our own choice. A wrong bit on the bus shows as a CRC error in `dmesg`.
 
-### 11.34 Supply noise at the radio
+### 11.34 Noise of U2 at the Wi-Fi antenna line
 
 TABLES section 8, "With the owner since 1 Jan 2027". The power chip U2 and the other converters switch at 1 to 3 MHz. The switch nodes of U2 run beside the Wi-Fi feed, LX3 at 0.53 mm. By our own calculation that costs 0 to 17 dB of sensitivity, depending on how fast the edges are, which nobody publishes. It would show as a radio that needs a stronger signal as soon as the board works hard.
 - **Instrument:** a Linux computer with a Wi-Fi card as access point (`hostapd`, 2.4 GHz, 20 MHz wide, channel 1), whose sending power can be lowered, or attenuators in its antenna cable. Nothing else on the channel.
