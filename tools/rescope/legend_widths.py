@@ -25,8 +25,9 @@ BOARD = ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"
 MARKS = ROOT / "rea/tau-zero-rpi-clone.legend.json"
 LIMIT = .15
 SHAPES = ("line", "circle", "arc", "poly", "rect", "curve")
-# Parts with a mark in their footprint on h15f, 1 Jan 2027. TP: a ring round a test point is no pin 1 mark
-MARKED = {"U1", "U2", "U6", "U8", "U10", "U61", "UD1", "UW1", "DP40", "TF1", "Q2", "Q4", "Q5", "LW1", "XS1", "YW1"}
+# Parts that need a pin 1 mark, in the footprint or as a dot on the board that stands in MARKS. A ring round a test point is none. J1: j1_marks.py
+MARKED = {"U1", "U2", "U6", "U8", "U10", "U61", "UD1", "UW1", "DP40", "TF1", "Q2", "Q4", "Q5", "LW1", "XS1", "YW1",
+          "ED7", "ED9", "ED10", "ED11", "ED12", "ED15", "ED17", "D1", "D2", "D17", "CP26", "U3", "U4", "U5", "U7", "U9", "Y3", "ANT1", "HDMI1", "TYPEC1", "TYPEC2"}
 
 
 def shapes(pcb):
@@ -85,7 +86,7 @@ def check(drawn, plots=None, registered=frozenset()):
         res.error(f"[requirement] {len(rows)} legend shapes under {LIMIT} mm on {side}.SilkS, least {width:g} mm ({kind} at {place[0]:.2f}, {place[1]:.2f})", ref)
     marks = [row for row in drawn if row[0] in MARKED and row[1] in ("circle", "poly")]
     for ref in sorted(MARKED - {row[0] for row in marks} - set(registered)):
-        res.error("The pin 1 mark of the footprint is gone from the board file", ref)
+        res.error("[requirement] no pin 1 mark: none in the footprint and no dot registered in rea/tau-zero-rpi-clone.legend.json", ref)
     for ref, kind, side, width, filled, place, ink in marks if plots is not None else []:
         mm = thick(plots[side].intersection(ink.buffer(.002)))
         res.metrics["marks"].setdefault(ref, []).append([round(mm, 3), side, *(round(v, 3) for v in place)])
