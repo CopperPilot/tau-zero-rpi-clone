@@ -447,16 +447,6 @@ electrical:
     tolerance_mm: 0.25
     diff_impedance_ohm: 90.0
     source: USB 2.0 High-Speed Specification (90 ohm +-10% diff, intra-pair skew <= 0.25 mm)
-  open_rail_pins:
-  - ref: ED11
-    lcsc: C117562
-    pin: '5'
-    reason: Row 26 of docs/WAIVERS.md. The sheet of this part shows pin 5 on Vcc only, the open pin comes from the RClamp0504FA
-      sheet, same family. +5V reaches 5.36 V, over the 5.0 V stand-off of the part, and does not leave the board. On +3V3
-      a driven line would feed the rail with the board off and a strike would go into the supply of the SoC
-    source: 'Semtech RClamp0504FA, Revision 4/15/2010, p5, option 2: sister part, same family. Semtech RClamp0502A, 06/28/2008,
-      p1: the same TVS from pin 5 to pin 2'
-    sha256: 5da6a8cd8dd0526d0118739bbf11cdde8626339237c6d0171af6903b22f98c01
 board:
   ddr_fill:
     planes:

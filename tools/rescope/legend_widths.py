@@ -27,7 +27,7 @@ LIMIT = .15
 SHAPES = ("line", "circle", "arc", "poly", "rect", "curve")
 # Parts that need a pin 1 mark, in the footprint or as a dot on the board that stands in MARKS. A ring round a test point is none. J1: j1_marks.py
 MARKED = {"U1", "U2", "U6", "U8", "U10", "U61", "UD1", "UW1", "DP40", "TF1", "Q2", "Q4", "Q5", "LW1", "XS1", "YW1",
-          "ED7", "ED9", "ED10", "ED11", "ED12", "ED15", "ED17", "D1", "D2", "D17", "CP26", "U3", "U4", "U5", "U7", "U9", "Y3", "ANT1", "HDMI1", "TYPEC1", "TYPEC2"}
+          "ED7", "ED9", "ED10", "ED15", "ED17", "ED30", "D1", "D2", "D17", "CP26", "U3", "U4", "U5", "U7", "U9", "Y3", "ANT1", "HDMI1", "TYPEC1", "TYPEC2"}
 
 
 def shapes(pcb):

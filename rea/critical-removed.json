@@ -342,5 +342,14 @@
    "bodies.C17531353.ANT1.minimum_gap_mm",
    "lands.Johanson 2450AT07"
   ]
+ },
+ {
+  "reason": "ED11 and ED12 are one Toshiba DF2B6M4SL (C1973332) each since h15g, 1 Jan 2027, with ED28 and ED29 on the other lines (docs/fab/electrical/CHANGES.md): bodies.C1973332.* hold the same 0.2 mm, lands.Toshiba DF2B6M4SL * the two lands. Pin 5 of ED12 on USB1_VBUS became ED30, a part of its own: load_floor.ED30.1 exempts it in the same way.",
+  "names": [
+   "bodies.C117562.ED11.minimum_gap_mm",
+   "bodies.C117562.ED12.minimum_gap_mm",
+   "lands.Semtech RClamp0502A on the ST SOT-666 land",
+   "load_floor.ED12.5.not_a_load"
+  ]
  }
 ]

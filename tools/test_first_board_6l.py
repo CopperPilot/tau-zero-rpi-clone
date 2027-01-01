@@ -172,11 +172,11 @@ def test_r4_06_stays_open_while_a_row_of_section_3_is_not_settled():
     assert re.search(r"^- \[ \] R4\.06 ", CHECKLIST, re.M), "accepted without a proof is not a tick"
     assert "accepted by the owner, not proven (30 Dec, second set, point A, Q11)" in re.search(r"^- \[ \] R4\.06 .*\n.*$", CHECKLIST, re.M)[0]
     left = {row[0].strip("*"): row[-1] for row in rows if not row[-1].startswith("PASS")}
-    assert set(left) == {"U6 IN, slew when a live cable is plugged in", "U6 IN, slew at unplug and in a short", "Over-current report to the software", "Resistance VBUS to GND, TYPEC2 off", "5 V fed into J1 or the header", "ED12 pin 5 on USB1_VBUS", "ED11 pin 5, open"}
-    # Not in the sheet of this part, so only an accepted row settles it. This fails while the row is a draft
-    assert "Not covered by the sheet of this part" in left["ED11 pin 5, open"] and re.search(r"^\| 26 ACCEPTED \| ED11", (ROOT / "docs/WAIVERS.md").read_text(), re.M)
-    # Decided 29 Dec 2026 after review. It must not read as inside the rating
-    assert "Intended use, not inside the rating" in left["ED12 pin 5 on USB1_VBUS"] and "above V_RWM 5.0 V" in left["ED12 pin 5 on USB1_VBUS"]
+    assert set(left) == {"U6 IN, slew when a live cable is plugged in", "U6 IN, slew at unplug and in a short", "Over-current report to the software", "Resistance VBUS to GND, TYPEC2 off", "5 V fed into J1 or the header", "ESD strike on USB1_VBUS, seen by U4"}
+    # Single clamps since h15g: no pin 5, so rows 25 and 26 settle nothing any more, and they stay readable
+    assert not re.search(r"^\| 2[56] ACCEPTED", waivers := (ROOT / "docs/WAIVERS.md").read_text(), re.M) and len(re.findall(r"^\| 2[56] NO LONGER APPLIES", waivers, re.M)) == 2
+    # The clamp on VBUS does not bring the strike under the 6 V of U4. It must not read as a pass
+    assert "Over the 6 V maximum of U4, as it was before" in left["ESD strike on USB1_VBUS, seen by U4"]
     assert "accepted by the owner" in left["Over-current report to the software"] and "Forbidden" in left["5 V fed into J1 or the header"]
     assert "R9, first board" in rows_of_section_8()["6a"]
 

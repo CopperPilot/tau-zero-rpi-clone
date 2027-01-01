@@ -1949,7 +1949,7 @@
     "U9.A1": "Enable of U9, tied to its VIN. TI TPS22950 SLVSFJ2B section 7.3: high from 1 V, at most 5.5 V",
     "ED2.1": "Clamp, no supply function. Its stand-off voltage is a maximum",
     "ED8.1": "Clamp, no supply function. Its stand-off voltage is a maximum",
-    "ED12.5": "Clamp, no supply function. Its stand-off voltage is a maximum",
+    "ED30.1": "Clamp, no supply function. Its stand-off voltage is a maximum",
     "TP2.1": "Test point",
     "R47.1": "Overvoltage divider of U6",
     "RE1.2": "Enable pull-up of U6. The threshold of 1.2 V class is far below",

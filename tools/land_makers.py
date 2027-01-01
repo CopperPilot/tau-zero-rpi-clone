@@ -114,14 +114,12 @@ MAKERS = {
         kind="maker", src="YXC YSX211SL p1", pads=[("1", -.7, .55, .9, .8), ("2", .7, .55, .9, .8), ("3", .7, -.55, .9, .8), ("4", -.7, -.55, .9, .8)], body=(2, 1.6), tol="body +/-0.10"),
     "CRYSTAL-SMD_4P-L3.2-W2.5-BL": dict(
         kind="maker", src="HELE X3S026000BG1S-HU p1", pads=[("1", -1.1, .85, 1.4, 1.2), ("2", 1.1, .85, 1.4, 1.2), ("3", 1.1, -.85, 1.4, 1.2), ("4", -1.1, -.85, 1.4, 1.2)], body=(3.2, 2.5), tol="body +/-0.10"),
-    "USBLC6-2P6_ST_SOT-666": dict(
-        kind="maker", src="Semtech RClamp0502A p7 (SOT-666)", pads=row("123", -.5, .725, .5, 0, .3, .85) + row("456", .5, -.725, -.5, 0, .3, .85), body=(1.6, 1.2), limit=.16,
-        tol="over leads 1.55 to 1.70, lead 0.15 to 0.30 wide", note="Lands 0.15 longer to the outside: more room for the fillet"),
     "Tech_Public_RCLAMP0524P_C907837_DFN2510-10": dict(
         kind="maker", src="Tech Public RCLAMP0524P p5",
         pads=[("1", -1, .4375, .2, .675), ("2", -.5, .4375, .2, .675), ("3", 0, 0, .4, 1.55), ("4", .5, .4375, .2, .675), ("5", 1, .4375, .2, .675),
               ("6", 1, -.4375, .2, .675), ("7", .5, -.4375, .2, .675), ("8", 0, 0, .4, 1.55), ("9", -.5, -.4375, .2, .675), ("10", -1, -.4375, .2, .675)], body=(2.5, 1.0), tol="body +/-0.10"),
     "D_DFN0603-2_TPESD0P2RF": dict(kind="maker", src="Tech Public TPESD0P2RF-02LS p4", pads=two(.15, .25, .3), body=(.6, .3), tol="body +/-0.05"),
+    "X1SON-2_1.0x0.6_P0.70_TI_DPY0002A": dict(kind="maker", src="TPD1E05U06 p35 DPY0002A, body p34", pads=two(.4, .3, .5), body=(1.0, .6), tol="body +/-0.10, mask up to +0.07"),
     "PESD24VF1BL_SOD882_Nexperia": dict(kind="maker", src="Nexperia PESD24VF1BL p8 fig 9", pads=two(.3, .4, .7), body=(.985, .585), tol="body 0.95 to 1.02 x 0.55 to 0.62; mask 0.5 x 0.8, paste 0.3 x 0.6"),
     "DFN-2L_L1.0-W0.6-P0.65-BI": dict(
         kind="maker", src="Tech Public AZ5825-01F p4", pads=two(.3, .5, .6), term=[("1", -.325, 0, .25, .5), ("2", .325, 0, .25, .5)], body=(1, .6), limit=.14, tol="L 0.20 to 0.30, body +/-0.05",
@@ -215,9 +213,9 @@ JOINTS = {
                             j("1 5 6 10", 1, (2.3, 2.7), (.62, .62), (.42, .42), None, "TG-3541CE p3", at={"1": -1.39, "5": 1.39, "6": 1.39, "10": -1.39})],
     "CRYSTAL-SMD_4P-L2.0-W1.6-BL": [j("1 2 3 4", 0, (1.9, 2.1), (.6, .8), (.4, .6), None, "YSX211SL p1", at={"1": .55, "2": .55, "3": -.55, "4": -.55})],
     "CRYSTAL-SMD_4P-L3.2-W2.5-BL": [j("1 2 3 4", 0, (3.1, 3.3), (.9, .9), (.8, .8), None, "HELE p1, terminal without tolerance", at={"1": .85, "2": .85, "3": -.85, "4": -.85})],
-    "USBLC6-2P6_ST_SOT-666": [j(N(1, 6), 1, (1.55, 1.70), (.10, .30), (.15, .30), "flat", "RClamp0502A p7")],
     "Tech_Public_RCLAMP0524P_C907837_DFN2510-10": [j("1 2 4 5 6 7 9 10", 1, (.9, 1.1), (.30, .425), (.15, .25), "nolead", "RCLAMP0524P p5")],
     "D_DFN0603-2_TPESD0P2RF": [j("1 2", 0, (.515, .575), (.16, .22), (.215, .275), "pullback", "TPESD0P2RF p4")],
+    "X1SON-2_1.0x0.6_P0.70_TI_DPY0002A": [j("1 2", 0, (.85, .95), (.20, .30), (.45, .55), "pullback", "TPD1E05U06 p34")],
     "PESD24VF1BL_SOD882_Nexperia": [j("1 2", 0, (.87, .95), (.22, .30), (.47, .55), "pullback", "PESD24VF1BL p8")],
     "DFN-2L_L1.0-W0.6-P0.65-BI": [j("1 2", 0, (.85, .95), (.20, .30), (.45, .55), "pullback", "AZ5825-01F p4")],
     "SOD-323_L1.8-W1.3-LS2.5-RD": [j("1 2", 0, (2.55, 2.75), (.25, .40), (.25, .35), "gull", "JCET p3")],

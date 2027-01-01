@@ -21,7 +21,7 @@ NUMBER = r"-?\d+(?:\.\d+)?"
 SAID = re.compile(rf"docs/WAIVERS\.md accepts (\S+) ({NUMBER}(?:e-?\d+)?), measured ({NUMBER}(?:e-?\d+)?)")
 # No check prints the figure of these rows: somebody reads them on the release commit. Any other row without a figure is an error, so that no row
 # comes here silently when a check stops printing
-BY_HAND = {"2", "3", "4", "5", "6", "8", "9", "10", "12", "21", "25", "26", "38", "39"}
+BY_HAND = {"2", "3", "4", "5", "6", "8", "9", "10", "12", "21", "38", "39"}
 GATES = "board.critical,board.high_speed,board.ddr,board.decoupling,board.route_quality,board.edge_clearance"
 
 

@@ -17,7 +17,7 @@ import jlc_preview  # noqa: E402
 import review_package  # noqa: E402
 from rescope import cap_vias, control_paths, edge_rails, waiver_rows  # noqa: E402
 
-SEEN = {"C2870458": "seen in JLCPCB's preview of 29 Dec 2026", "C117562": "by geometry only, no picture yet", "C50311081": "seen in JLCPCB's preview of 30 Dec 2026, on the top",
+SEEN = {"C2870458": "seen in JLCPCB's preview of 29 Dec 2026", "C50311081": "seen in JLCPCB's preview of 30 Dec 2026, on the top",
         "C600583": "by geometry only: look at the stripe in the preview"}
 STEPS = [
     ("CPL", "every angle on the bottom", "written again after the export as 180 minus KiCad's angle", "tools/jlc_angles.py. JLCPCB publishes no rule; read from its preview of 29 Dec 2026"),
@@ -96,7 +96,7 @@ def rows(root=ROOT):
         out.append(("Limit", f"DRC rule {name}", said, "hardware/tau-zero-rpi-clone.kicad_dru, a rule of our own"))
     spec = (root / "rea/spec.yaml").read_text()
     for ref, code, pin in re.findall(r"- ref: (\w+)\n\s+lcsc: (\w+)\n\s+pin: '?(\w+)", spec.partition("open_rail_pins:")[2]):
-        out.append(("Limit", f"{ref}.{pin}, {code}", "open rail pin, declared", "rea/spec.yaml, electrical.open_rail_pins, row 26"))
+        out.append(("Limit", f"{ref}.{pin}, {code}", "open rail pin, declared", "rea/spec.yaml, electrical.open_rail_pins"))
     if release.PIN[0] != "v420":
         out.append(("Run", "pipeline", f"{release.PIN[0]} `{release.PIN[1][:7]}`, a branch of its own", "tools/release.py, PIN"))
     out += [("Text", f"figures in {name}", said, "docs/fab/electrical, tools/rescope/waiver_rows.py") for name, said in TABLES.items()]

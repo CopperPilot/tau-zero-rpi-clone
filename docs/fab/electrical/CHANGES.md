@@ -319,6 +319,8 @@ U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 184
 - **No 100 nF rule counted CS7:** the guide asks for none on VDD_SYS. The check of the capacitors (`board.decoupling`) treats up to 1 uF as a small part, so the same distances hold.
 
 ## ED11 and ED12 from USBLC6-2P6 to RClamp0502A, 29 Dec 2026 (branch fab/esd-usb)
+
+**Replaced for h15g on 1 Jan 2027**, see the last section. It holds for boards up to h15f.
 | Part | Change | LCSC |
 |---|---|---|
 | ED11, ED12 | ST USBLC6-2P6 (C15999) -> Semtech RClamp0502A, SOT-666, same pinout, same land | C117562, stock 1038 on 29 Dec |
@@ -499,3 +501,21 @@ What the 0.5 Ohm did, by simulation ([STARTUP.md](STARTUP.md), `startup_sim.py`;
 - **CD2 to CD5 and CW27 keep C170153:** at most 84 C at the hot end. CW27 also sets the start of the 32 kHz clock.
 - **Not changed, X5R stays:** the 10 uF (C15525) keep more at small signal than the X6S part; no 4.7 uF X6S in 0201 (CS12) and no 47 uF at 6.3 V (C54) was found; for the 22 uF 10 V (C86295) the only candidate has no curve that was read.
 - **Capacitance left, typical, at small signal as `pdn.py` counts it:** 1 uF at 3.3 V 0.47 instead of 0.28 uF; 220 nF at 1.8 V 144 nF, the old part was not calculated this way; 470 nF loses 9 instead of 31 % at 1.8 V.
+
+## ED11 and ED12 from one array to one diode per line, ED28 to ED30 new, 1 Jan 2027 (branch fab/usb-esd, for h15g)
+| Part | Net | Change | LCSC |
+|---|---|---|---|
+| ED11 | USB0_DM | Semtech RClamp0502A -> Toshiba DF2B6M4SL | C1973332, 9381 in stock, 9378 orderable, 1 Jan 2027, 09:33 to 09:38 IST |
+| ED28 | USB0_DP | new, DF2B6M4SL | C1973332 |
+| ED12 | USB1_DM | RClamp0502A -> DF2B6M4SL | C1973332 |
+| ED29 | USB1_DP | new, DF2B6M4SL | C1973332 |
+| ED30 | USB1_VBUS | new, TI TPD1E05U06DPYR, does what pin 5 of ED12 did | C436349, 162925 in stock, 159613 orderable, same time |
+
+- **Why:** 0.3 pF at most to GND instead of 0.9 pF (Toshiba p2). Two single parts also stand in the line, so the copper needs no stub to a six-pin land. With the lands counted, h15f is over the 800 ps of USB 2.0 7.1.6.2 when the SoC has 10 pF: 972 ps on USB0, 867 on USB1. With the new diodes it is 764 and 737 ps, calculated on the copper of h15f, to be repeated on h15g.
+- **Lands:** the four stand on the land of ED20 to ED27, 0.25 x 0.30 mm at 0.40. Toshiba gives 0.21 x 0.32 mm at 0.40 for reference (p7). ED30 has TI's land DPY0002A, 0.30 x 0.50 mm at 0.70 (p35).
+- **Direction:** the four may lie either way round (Toshiba p7). ED30 may not: pin 1 is the line (TI table 4-1).
+- **Rows 25 and 26 of WAIVERS.md no longer apply.** They were about pin 5 of ED12 and of ED11. Single diodes have no such pin. ED30 is made for 5.5 V, USB1_VBUS reaches 5.204 V.
+- **The strike on USB1_VBUS stays over the maximum of U4.** Estimated peak 17 to 19 V, U4 takes 6 V. Before it was 21 to 24 V. The figures 12.9 V and 14.0 to 15.1 V hold only if CP27 keeps its full 100 nF at 5 V, and it does not. See TABLES.md section 3.
+- **Not the lowest clamping:** the Nexperia PESD5V0R1BSF (C461221) has 0.15 pF and 8.3 V at 30 ns after 8 kV, against 21 V of the DF2B6M4SL (p3). It falls back to 2.7 V or less when it conducts, so a full-speed driver can hold it on until the line goes low. The DF2B6M4SL cannot be held on, and it stands 5.5 V. It fits the same land.
+- **CPL:** both codes are new, and nobody has seen JLCPCB's drawing of them. `jlc_angles.NOT_SEEN` refuses them, so no CPL is written until the preview was looked at.
+- **In the layouts:** five new lands, the two six-pin lands go, and so do the pin 1 dots of ED11 and ED12. ED30 gets one.

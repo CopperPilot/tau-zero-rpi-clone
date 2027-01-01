@@ -10,8 +10,9 @@ K is the angle of the pipeline's export: KiCad's, or the one that lays the suppl
 
 # LCSC code: the angle by which JLCPCB's drawing of the part lies turned against our footprint, seen from the part's own face.
 # Seen on the bottom only. By geometry the top would be K - 90, but no picture shows it, so the top is refused
-# C117562 (ED11, ED12) by geometry alone: our pads laid on JLCPCB's library footprint, read 29 Dec 2026. No preview picture yet, look at pin 1 in the next one
-BOTTOM_TURN = {"C2870458": 90, "C117562": 270}
+BOTTOM_TURN = {"C2870458": 90}
+# New codes of h15g, refused until somebody has seen them in JLCPCB's preview. Then the code leaves this table, and the angle gets an entry above if it needs one
+NOT_SEEN = {"C1973332": "ED11, ED12, ED28, ED29", "C436349": "ED30"}
 # Half a turn is the same from both faces, so these have an angle on the top too.
 # C50311081 (ANT1): JLCPCB's library footprint has feed 1 and 4 where ours has GND 3 and 2. Read 30 Dec 2026 and seen the
 # same day in the preview of layout D on the top: at K 270 the CPL angle 90 puts pin 1 on our pad 1. The bottom is by geometry
@@ -26,6 +27,8 @@ def cpl_angle(k, face, code):
         raise ValueError("no LCSC code, so the angle for JLCPCB is unknown")
     if code in HALF_TURN:
         k += 180
+    if code in NOT_SEEN:
+        raise ValueError(f"{code} ({NOT_SEEN[code]}): its angle was not seen in JLCPCB's preview. Look, then take the code out of NOT_SEEN in jlc_angles.py")
     if face == "Bottom":
         return (180 - k - BOTTOM_TURN.get(code, 0)) % 360
     if face != "Top":

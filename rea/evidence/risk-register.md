@@ -39,8 +39,6 @@ Row 7 was withdrawn. "None" means that WAIVERS.md expects none.
 | 16, 17, 18 | Ground tracks of U4, U9 1.55 mm, of U5 1.95 mm | A little more inductance | section 8, 11.11 |
 | 19, 20 | Capacitors of U8 2.00 mm away | **Spikes that can damage U8** | 11.1 |
 | 21 | 3.40 V on CEC at U1 | Damaged CEC pin, or no remote control. The picture does not need it | 11.25 |
-| 25 | 5.204 V on ED12, rated for 5.0 V | More leakage, not published. **Outside the rating** | none |
-| 26 | Pin 5 of ED11 stays open | Clamps higher, by an estimate one diode drop | none |
 
 ## Decisions of the owner
 

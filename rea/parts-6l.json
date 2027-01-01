@@ -732,78 +732,38 @@
       }
     },
     "ED11": {
-      "source": "Semtech RClamp0502A, revision 06/28/2008, p1 pin configuration (top view) and p5. https://www.lcsc.com/datasheet/C117562.pdf",
-      "sha256": "9feaac5656f8fbce66d54a24b3d41ed37ee66d65658d56034d4ba803c82a9712",
-      "lcsc": "C117562",
-      "mpn": "RClamp0502A",
+      "source": "Toshiba DF2B6M4SL, Rev. 4.0, 21 Dec 2017, p7 internal circuit: two equal pins, either may be the line. https://www.lcsc.com/datasheet/C1973332.pdf#page=7",
+      "sha256": "a2b253cc46979afc6efd89a376b1ca2227e272a602bf09f5f4b3b081b3895981",
+      "lcsc": "C1973332",
+      "mpn": "DF2B6M4SL",
       "pins": {
         "1": {
-          "name": "IO1",
+          "name": "1",
           "kind": "passive",
           "net": "USB0_DM"
         },
         "2": {
-          "name": "GND",
+          "name": "2",
           "kind": "passive",
           "net": "GND"
-        },
-        "3": {
-          "name": "IO2",
-          "kind": "passive",
-          "net": "USB0_DP"
-        },
-        "4": {
-          "name": "IO2",
-          "kind": "passive",
-          "net": "USB0_DP"
-        },
-        "5": {
-          "name": "VCC",
-          "kind": "passive",
-          "net": null
-        },
-        "6": {
-          "name": "IO1",
-          "kind": "passive",
-          "net": "USB0_DM"
         }
       }
     },
     "ED12": {
-      "source": "Semtech RClamp0502A, revision 06/28/2008, p1 pin configuration (top view) and p5. https://www.lcsc.com/datasheet/C117562.pdf",
-      "sha256": "9feaac5656f8fbce66d54a24b3d41ed37ee66d65658d56034d4ba803c82a9712",
-      "lcsc": "C117562",
-      "mpn": "RClamp0502A",
+      "source": "Toshiba DF2B6M4SL, Rev. 4.0, 21 Dec 2017, p7 internal circuit: two equal pins, either may be the line. https://www.lcsc.com/datasheet/C1973332.pdf#page=7",
+      "sha256": "a2b253cc46979afc6efd89a376b1ca2227e272a602bf09f5f4b3b081b3895981",
+      "lcsc": "C1973332",
+      "mpn": "DF2B6M4SL",
       "pins": {
         "1": {
-          "name": "IO1",
+          "name": "1",
           "kind": "passive",
           "net": "USB1_DM"
         },
         "2": {
-          "name": "GND",
+          "name": "2",
           "kind": "passive",
           "net": "GND"
-        },
-        "3": {
-          "name": "IO2",
-          "kind": "passive",
-          "net": "USB1_DP"
-        },
-        "4": {
-          "name": "IO2",
-          "kind": "passive",
-          "net": "USB1_DP"
-        },
-        "5": {
-          "name": "VCC",
-          "kind": "passive",
-          "net": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS"
-        },
-        "6": {
-          "name": "IO1",
-          "kind": "passive",
-          "net": "USB1_DM"
         }
       }
     },
@@ -1930,6 +1890,60 @@
           "name": "2",
           "kind": "passive",
           "net": "Net-(U8-L2)"
+        }
+      }
+    },
+    "ED28": {
+      "source": "Toshiba DF2B6M4SL, Rev. 4.0, 21 Dec 2017, p7 internal circuit: two equal pins, either may be the line. https://www.lcsc.com/datasheet/C1973332.pdf#page=7",
+      "sha256": "a2b253cc46979afc6efd89a376b1ca2227e272a602bf09f5f4b3b081b3895981",
+      "lcsc": "C1973332",
+      "mpn": "DF2B6M4SL",
+      "pins": {
+        "1": {
+          "name": "1",
+          "kind": "passive",
+          "net": "USB0_DP"
+        },
+        "2": {
+          "name": "2",
+          "kind": "passive",
+          "net": "GND"
+        }
+      }
+    },
+    "ED29": {
+      "source": "Toshiba DF2B6M4SL, Rev. 4.0, 21 Dec 2017, p7 internal circuit: two equal pins, either may be the line. https://www.lcsc.com/datasheet/C1973332.pdf#page=7",
+      "sha256": "a2b253cc46979afc6efd89a376b1ca2227e272a602bf09f5f4b3b081b3895981",
+      "lcsc": "C1973332",
+      "mpn": "DF2B6M4SL",
+      "pins": {
+        "1": {
+          "name": "1",
+          "kind": "passive",
+          "net": "USB1_DP"
+        },
+        "2": {
+          "name": "2",
+          "kind": "passive",
+          "net": "GND"
+        }
+      }
+    },
+    "ED30": {
+      "source": "TI SLVSBO7O, August 2024, table 4-1 p3 and figure 4-1, DPY package. https://www.lcsc.com/datasheet/C436349.pdf#page=3",
+      "sha256": "798ab5d3cf58d18abb1de446de304b402e794f10dbdba0d04bc40ea256002df8",
+      "lcsc": "C436349",
+      "mpn": "TPD1E05U06DPYR",
+      "pins": {
+        "1": {
+          "name": "IO",
+          "kind": "passive",
+          "net": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS"
+        },
+        "2": {
+          "name": "GND",
+          "kind": "passive",
+          "net": "GND"
         }
       }
     }
@@ -3486,78 +3500,6 @@
       },
       "bottom_refs": "any"
     },
-    "Semtech RClamp0502A on the ST SOT-666 land": {
-      "source": "The land is ST's recommendation for SOT-666 (USBLC6-2 DS4260 Rev 7 p15), kept so that the copper stays. Semtech RClamp0502A p7 gives as a reference: 0.85 x 0.30 mm lands, pitch 0.50, gap 0.60, overall 2.30 mm. Ours: 0.99 x 0.30, 0.50, 0.62, 2.60 mm. Rows, pitch and width agree, ours is 0.15 mm longer at the toe and 0.01 mm shorter at the heel. https://www.lcsc.com/datasheet/C117562.pdf#page=7",
-      "sha256": "9feaac5656f8fbce66d54a24b3d41ed37ee66d65658d56034d4ba803c82a9712",
-      "basis": "engineering choice",
-      "parts": {
-        "ED11": "C117562",
-        "ED12": "C117562"
-      },
-      "bottom_refs": "any",
-      "lands": {
-        "1": {
-          "at": [
-            0.805,
-            0.5
-          ],
-          "size": [
-            0.99,
-            0.3
-          ]
-        },
-        "2": {
-          "at": [
-            0.805,
-            0
-          ],
-          "size": [
-            0.99,
-            0.3
-          ]
-        },
-        "3": {
-          "at": [
-            0.805,
-            -0.5
-          ],
-          "size": [
-            0.99,
-            0.3
-          ]
-        },
-        "4": {
-          "at": [
-            -0.805,
-            -0.5
-          ],
-          "size": [
-            0.99,
-            0.3
-          ]
-        },
-        "5": {
-          "at": [
-            -0.805,
-            0
-          ],
-          "size": [
-            0.99,
-            0.3
-          ]
-        },
-        "6": {
-          "at": [
-            -0.805,
-            0.5
-          ],
-          "size": [
-            0.99,
-            0.3
-          ]
-        }
-      }
-    },
     "Nexperia PESD24VF1BL SOD882": {
       "source": "Nexperia PESD24VF1BL Table 2, Fig 9. https://datasheet.lcsc.com/datasheet/pdf/a0a13a37652c10ad2f9b1e7a586598b3.pdf",
       "sha256": "cbeb9da9c31a4ff082663662ddfb121807c3ee81e26beef81838e7473a80dab8",
@@ -4901,6 +4843,75 @@
         }
       },
       "bottom_refs": "any"
+    },
+    "Toshiba DF2B6M4SL on the DFN0603-2 land": {
+      "source": "The land of ED20 to ED27, Tech Public TPESD0P2RF-02LS p4: 0.25 x 0.30 mm at 0.40. Toshiba DF2B6M4SL p7 gives for reference 0.21 x 0.32 mm at 0.40. Same pitch, ours is 0.04 longer and 0.02 narrower and covers the terminals of 0.235 x 0.25 mm at 0.385 (p8). One land for both parts. https://www.lcsc.com/datasheet/C1973332.pdf#page=7",
+      "sha256": "a2b253cc46979afc6efd89a376b1ca2227e272a602bf09f5f4b3b081b3895981",
+      "basis": "engineering choice",
+      "parts": {
+        "ED11": "C1973332",
+        "ED12": "C1973332",
+        "ED28": "C1973332",
+        "ED29": "C1973332"
+      },
+      "bottom_refs": "any",
+      "lands": {
+        "1": {
+          "at": [
+            0,
+            -0.2
+          ],
+          "size": [
+            0.3,
+            0.25
+          ]
+        },
+        "2": {
+          "at": [
+            0,
+            0.2
+          ],
+          "size": [
+            0.3,
+            0.25
+          ]
+        }
+      }
+    },
+    "TI DPY0002A": {
+      "source": "TI SLVSBO7O, drawing 4224561/C 07/2024, example board layout p35 and stencil p36: 0.30 x 0.50 mm at 0.70, corners R0.05, paste as the lands. https://www.lcsc.com/datasheet/C436349.pdf#page=35",
+      "sha256": "798ab5d3cf58d18abb1de446de304b402e794f10dbdba0d04bc40ea256002df8",
+      "basis": "recommendation",
+      "parts": {
+        "ED30": "C436349"
+      },
+      "bottom_refs": "any",
+      "lands": {
+        "1": {
+          "at": [
+            -0.35,
+            0
+          ],
+          "size": [
+            0.3,
+            0.5
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.1666666667
+        },
+        "2": {
+          "at": [
+            0.35,
+            0
+          ],
+          "size": [
+            0.3,
+            0.5
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.1666666667
+        }
+      }
     }
   },
   "shared_land_patterns": {

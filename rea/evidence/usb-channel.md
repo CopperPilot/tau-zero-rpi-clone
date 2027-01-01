@@ -6,8 +6,8 @@
 
 | Port | Where | Protection | Role |
 |---|---|---|---|
-| USB0 | TYPEC1 | RClamp0502A, at most 0.9 pF | Device: power input, FEL recovery |
-| USB1 | TYPEC2 | RClamp0502A, at most 0.9 pF | Host, VBUS through U4 |
+| USB0 | TYPEC1 | DF2B6M4SL on each line, at most 0.3 pF | Device: power input, FEL recovery |
+| USB1 | TYPEC2 | DF2B6M4SL on each line, at most 0.3 pF; TPD1E05U06 on VBUS | Host, VBUS through U4 |
 | USB2 | J1 pins 5, 6 | at most 0.8 pF | Host over the flat cable |
 | USB3 | J1 pins 3, 4 | at most 0.8 pF | Host over the flat cable |
 

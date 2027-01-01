@@ -41,7 +41,7 @@ for refs, names in [
     ("U7","CC1 CC2 PORT VBUS_DET ADDR INT_N/OUT3 SDA/OUT1 SCL/OUT2 ID GND EN_N VDD"),
     ("U61","CS DO/IO1 WP/IO2 GND DI/IO0 CLK HOLD/IO3 VCC"),
     ("ANT1","Feed GND GND Feed"),
-    ("ED11 ED12","IO1 GND IO2 IO2 VCC IO1"), ("Q2","G S D"),
+    ("ED11 ED12 ED28 ED29","1 2"), ("ED30","IO GND"), ("Q2","G S D"),
     # Rohm 2SK3018 Rev.B p1 numbers UMT3 from the source
     ("Q4 Q5","S G D"),
     ("ED7 ED9 ED10 ED15 ED17","I/O1 I/O2 GND I/O3 I/O4 NC NC GND NC NC"),

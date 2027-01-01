@@ -12,7 +12,7 @@ def test_every_table_is_in_the_list():
     rows = set_by_hand.rows()
     said = text(rows)
     assert all(len(r) == 4 and all(isinstance(c, str) and c for c in r) for r in rows)
-    for name in [*control_paths.UNUSED, *edge_rails.OVERHANG, *release.PROVES, "R0.01", "bga_neckdown", "escape_pour_spacing", "rea/evidence", *jlc_angles.BOTTOM_TURN, *jlc_angles.HALF_TURN, *release.NOT_OURS, *release.INFORMATION, "ED11.5", "DP40 (40-pin header)", "Route all four board edges", "TF1"]:
+    for name in [*control_paths.UNUSED, *edge_rails.OVERHANG, *release.PROVES, "R0.01", "bga_neckdown", "escape_pour_spacing", "rea/evidence", *jlc_angles.BOTTOM_TURN, *jlc_angles.HALF_TURN, *release.NOT_OURS, *release.INFORMATION, "DP40 (40-pin header)", "Route all four board edges", "TF1"]:
         assert name in said, name
     waived = release.re.findall(r"^\| *(\d+) ACCEPTED", (release.ROOT / "docs/WAIVERS.md").read_text(), release.re.M)
     assert [r[1].split(":")[0] for r in rows if r[1].startswith("row ")] == [f"row {n}" for n in waived]

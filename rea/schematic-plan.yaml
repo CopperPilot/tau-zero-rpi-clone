@@ -29,7 +29,7 @@ blocks:
   purpose: 'USB-C sink: 5 V in, USB0 for data and for FEL loading'
   sheet: usbc_leds_wifi.kicad_sch
   area: top left
-  refs: [TYPEC1, ED2, ED3, ED4, ED11, C5, RP1, RP2]
+  refs: [TYPEC1, ED2, ED3, ED4, ED11, ED28, C5, RP1, RP2]
   in: 5 V from the cable
   out: TYPEC1_VBUS, USB0_DP/DM
 - id: efuse
@@ -53,7 +53,7 @@ blocks:
   purpose: USB-C host port that gives 5 V only to an attached device
   sheet: usbc_leds_wifi.kicad_sch
   area: bottom left
-  refs: [U4, U7, Q2, TYPEC2, ED12, ED13, ED14, CU4, CU7, CP27, R44, R45, R49, RP3, RP4]
+  refs: [U4, U7, Q2, TYPEC2, ED12, ED13, ED14, ED29, ED30, CU4, CU7, CP27, R44, R45, R49, RP3, RP4]
   in: +5V1, +3V3
   out: USB1_DP/DM, USB1_VBUS
 - id: leds

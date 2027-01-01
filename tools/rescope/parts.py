@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SHUNTS = ("ED2", "ED3", "ED4", "ED13", "ED14")
 PMIC_INDUCTORS = ("LP1", "LP2", "LP3")
 CLAMPS = ("ED7", "ED9", "ED10", "ED15", "ED17")
+USB_CLAMPS = ("ED11", "ED12", "ED28", "ED29")
 STEM = "tau-zero-rpi-clone"
 
 
@@ -29,9 +30,9 @@ def audit(root=ROOT, tables=ROOT / "rea/parts-6l.json"):
                 or assignment["parts"] != drawing["parts"]):
             raise ValueError(f"Changed shared drawing {name}")
         drawings[name] = lands.Drawing.model_validate({**drawing, **assignment})
-    expected = {"TF1": 14, "D1": 2, "D2": 2, "D17": 2, "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U9": 6, "U8": 10, "U10": 7, "L3": 2, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(SHUNTS, 2), **dict.fromkeys(PMIC_INDUCTORS, 2), **dict.fromkeys(CLAMPS, 10)}
+    expected = {"TF1": 14, "D1": 2, "D2": 2, "D17": 2, "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U9": 6, "U8": 10, "U10": 7, "L3": 2, "U7": 12, "UD1": 96, "UW1": 47, **dict.fromkeys(USB_CLAMPS, 2), "ED30": 2, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(SHUNTS, 2), **dict.fromkeys(PMIC_INDUCTORS, 2), **dict.fromkeys(CLAMPS, 10)}
     if {ref: len(t.pins) for ref, t in specs.items()} != expected:
-        raise ValueError("Require microSD socket, both LEDs, CEC diode, polarized bulk capacitor, regulator, five power inductors, switches, boost converter, AVCC regulator, controller, Samsung, AMPAK, both Semtech arrays, five TECH PUBLIC arrays, five Nexperia protectors and both HRO ports")
+        raise ValueError("Require microSD socket, both LEDs, CEC diode, polarized bulk capacitor, regulator, five power inductors, switches, boost converter, AVCC regulator, controller, Samsung, AMPAK, five single USB-C clamps, five TECH PUBLIC arrays, five Nexperia protectors and both HRO ports")
     registered = {ref: (code, set(d.lands)) for d in drawings.values() for ref, code in d.parts.items()}
     if sum(len(d.parts) for d in drawings.values()) != len(registered):
         raise ValueError("Duplicate drawing assignment")
@@ -56,12 +57,13 @@ def audit(root=ROOT, tables=ROOT / "rea/parts-6l.json"):
     package_keepout.check(routing.load(path), pcb, kicad.load_board(path).footprints, exclusions, result)
     # The module has a project-local footprint. Preserve the earlier QFN comparison
     # and use the manufacturer's nominal outline, never an inference from its name.
-    # Semtech RClamp0502A p7. E1 and D maxima on the footprint axes.
-    # The screen takes the union with the actual six leads and lands.
     # Bound the CJ SOD-323 body at its maximum. Use the SOT spacing row as a
     # two-terminal leaded package proxy until supplier-specific DFM is available.
-    sizes = {"D17": (1.8, 1.4), "U7": (1.6, 1.6), "UW1": (12, 12), "ED11": (1.25, 1.70), "ED12": (1.25, 1.70)}
-    classes = {"D17": "SOT", "U7": "QFN", "UW1": "QFN", "ED11": "SOT", "ED12": "SOT"}
+    sizes = {"D17": (1.8, 1.4), "U7": (1.6, 1.6), "UW1": (12, 12)}
+    classes = {"D17": "SOT", "U7": "QFN", "UW1": "QFN"}
+    # Toshiba DF2B6M4SL p8, maximum body, long axis as the footprint. TI DPY0002A p34, maximum body
+    sizes.update(dict.fromkeys(USB_CLAMPS, (.35, .65)) | {"ED30": (1.1, .7)})
+    classes.update(dict.fromkeys(USB_CLAMPS, "0201") | {"ED30": "0402"})
     # Nexperia SOD882. A custom name must never remove these devices from spacing checks.
     sizes.update(dict.fromkeys(SHUNTS, (1.0, .6)))
     classes.update(dict.fromkeys(SHUNTS, "0402"))

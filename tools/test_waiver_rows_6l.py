@@ -41,7 +41,7 @@ def test_the_figure_is_compared_at_its_last_digit():
 def test_a_row_does_not_become_a_row_to_be_read_by_hand_silently():
     bad, _, read = w.differences([("13", "local_routes.x.max_mm", "1.37 mm"), ("2", "ddr.supply_ref_ok", "none")], {})
     assert read == ["13", "2"] and len(bad) == 1 and bad[0].startswith("row 13: no check printed")
-    assert w.BY_HAND == set("2 3 4 5 6 8 9 10 12 21 25 26 38 39".split())
+    assert w.BY_HAND == set("2 3 4 5 6 8 9 10 12 21 38 39".split())
 
 
 def test_the_figure_nearest_to_its_limit_is_taken():
