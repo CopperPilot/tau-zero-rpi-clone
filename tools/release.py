@@ -67,9 +67,10 @@ MOVED = [("29 Dec, no. 6", "R9.03", "11.2", ("io-pll",)),
          ("30 Dec, first set, no. 1: TABLES.md section 2a, row \"DDR3L start\", which names the ddr3-* steps of rea/critical.json", "R9.25", "11.24",
           ("ddr3-ramp", "ddr3-reset-low", "ddr3-cke-low", "ddr3-cke-active", "ddr3-clock", "ddr3-txpr"))]
 EVIDENCE = re.compile(r"Missing or stale channel evidence for (.+)")
-MARGINS = [("D, Q12", r"ddr3l-(read|write|ca)-(setup|hold)", "only while the calculated margins of TABLES.md are positive on this board"), ("1 Jan, F", r"usb[01]-eye", "only with the condition of R9.23"),
+MARGINS = [("D, Q12", r"ddr3l-(read|write|ca)-(setup|hold)", "only while the calculated margins of TABLES.md are positive on this board"), ("1 Jan, F", r"usb[01]-eye", "condition of R9.23, in the row of owner_bounds.py"),
            ("A, Q3", r"usb[23]-eye", "first board, R9")]  # pdn-impedance is not here: it stands for VCC_IO too, which was in no question to the owner
 FAR_VIAS = 50                                                      # 1 Jan, B, Q2: as many memory vias as in the letter, their distance in owner_bounds.py
+BOUNDED, WITHIN = "Not worse than the owner accepted on 1 Jan", ("1 Jan, B, Q2", "1 Jan, F")      # accepted only within figures, so only if this row passes
 SILENT = {"check_pinmaps.py"}                                      # prints only what is wrong
 JUDGED = {"board.critical", "board.prototype"}                     # through check_design.py, which knows the cleared findings
 ENCLOSURE = "enclosure and film are out of scope, rea/spec.yaml fidelity.out_of_scope"
@@ -206,6 +207,9 @@ class Release:
         return [r.item for r in self.rows if r.ok is False]
 
     def write(self, head):
+        if not any(r.item == BOUNDED and r.ok is True for r in self.rows):
+            self.red += [(where, f"{text} ({point}: not accepted, the row of its bounds did not pass)") for point, where, text in self.accepted if point in WITHIN]
+            self.accepted = [a for a in self.accepted if a[0] not in WITHIN]
         mark = {True: "PASS", False: "**FAIL**", None: "not in scope"}
         ok = bool(self.rows) and not self.failed
         lines = ["# Release check", "", *head, "", f"**{'PASS' if ok else 'FAIL'}: {len(self.failed)} of {sum(r.ok is not None for r in self.rows)} rows fail.**", "",
@@ -256,7 +260,7 @@ def owner_accepted(left):
         elif (m := re.match(r"\[heuristic\] Body gap ([\d.]+) mm", text)) and where == "DP40/UW1" and float(m[1]) >= .14:
             known.append(("B, Q8", where, f"{text} (JLCPCB has to confirm before the order that it holds the header away)"))
         elif (m := re.match(r"\[ddr\] (\d+) DDR signal vias have no GND via within", text)) and int(m[1]) <= FAR_VIAS:
-            known.append(("1 Jan, B, Q2", where, f"{text} (only with the row \"Not worse than the owner accepted on 1 Jan\" passed)"))
+            known.append(("1 Jan, B, Q2", where, f"{text} (row \"{BOUNDED}\" passed)"))
         else:
             rest.append((where, text))
     return known, rest
@@ -646,7 +650,7 @@ def calculations(rel):
             judge=of_this(lambda text: (tail(text, 1).startswith(f"DDR GATE PASS, board md5 {mark}"), tail(text, 1))))
     rel.run("SD card and radio bus, timing", ["bash", ROOT / "tools/rescope/serial_timing/run.sh", board, rel.out / "serial"], timeout=7200, env=one,
             judge=of_this(lambda text: (tail(text, 1) == f"SERIAL TIMING DONE, board md5 {mark}", "figures only, judged in the next row")))
-    rel.tool("tools/rescope/owner_bounds.py", [board, rel.out / "ddr", rel.out / "serial"], item="Not worse than the owner accepted on 1 Jan", timeout=7200, env=one,
+    rel.tool("tools/rescope/owner_bounds.py", [board, rel.out / "ddr", rel.out / "serial"], item=BOUNDED, timeout=7200, env=one,
              judge=of_this(lambda text: (tail(text, 1) == f"OWNER BOUNDS kept, board md5 {mark}", tail(text, 1))))
     rel.tool("tools/rescope/necks.py", [board], item="Temperature of the supply copper", timeout=7200, env=one,
              judge=of_this(lambda text: ("PASS all copper" in text, tail(text, 1))))

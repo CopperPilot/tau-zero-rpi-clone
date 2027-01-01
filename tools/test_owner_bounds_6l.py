@@ -97,3 +97,27 @@ def test_the_run_makes_the_comparison():
     text = (release.ROOT / "tools/release.py").read_text()
     body = text[text.index("def calculations(rel):"):text.index("def refill(")]
     assert "serial_timing/run.sh" in body and "owner_bounds.py" in body and 'f"OWNER BOUNDS kept, board md5 {mark}"' in body
+
+
+def port(ps, margin):
+    """One side of a port as pair_link.usb() gives it"""
+    return {"tdr": {1.: {"by_shape": {"linear": 100.}}, 10.: {"by_shape": {"linear": 700., "boxcars": ps, "gaussian": 720.}}}, "send": {(40.5, 1., 300.): (50., 400.), (49.5, 10., 500.): (margin, 380.)}}
+
+
+def test_point_f_is_judged_by_the_worst_side_edge_and_margin():
+    rows = {"USB0 A": port(735., 40.), "USB0 B": port(799.9, 33.), "USB1 A": port(700., 38.), "USB1 B": port(759., 45.), "USB2": port(900., -5.)}
+    got = ob.sockets(rows)
+    names = [n for n in ob.BOUNDS if ob.BOUNDS[n][0] == "F"]
+    assert [got[n] for n in names] == [799.9, 33., 759., 38.] and worse(LETTER | got) == []
+    assert worse(LETTER | ob.sockets(rows | {"USB0 B": port(800.1, 33.)})) == [names[0]]
+    assert worse(LETTER | ob.sockets(rows | {"USB1 A": port(700., 0.)})) == [names[3]]
+    missing = {n: LETTER[n] for n in LETTER if n not in names}
+    assert worse(missing | ob.sockets({k: v for k, v in rows.items() if k != "USB1 B"})) == names[2:]          # one side of the plug is not a port
+    assert worse(missing | ob.sockets(rows | {"USB0 A": {"tdr": {1.: {"by_shape": {"linear": 1.}}}, "send": {}}})) == names[:2]
+    assert worse(missing | ob.sockets({})) == names
+
+
+def test_point_f_has_the_assumptions_of_the_owner():
+    """BRIEF.md, 1 Jan, F: 10 pF in the SoC, 0.5 pF at an open contact, worst of three pulse shapes"""
+    assert ob.pair_link.CONTACT == .5e-12 and ob.SOC_PF == 10. in ob.pair_link.SOC_PF_USB and len(ob.pair_link.SHAPES) == 3
+    assert {n: b[1] for n, b in ob.BOUNDS.items() if b[0] == "F" and "ps" in n} == {"USB0, longest time outside 70 to 110 ohm, ps": 800, "USB1, longest time outside 70 to 110 ohm, ps": 800}

@@ -452,6 +452,18 @@ def test_the_accepted_group_changes_no_verdict(rel):
     assert data["passed"] is False and data["failed"] == ["Gate board.critical"] and data["accepted_by_owner"] == [["A, Q1", "ramp-io", "unproven"]]
 
 
+@pytest.mark.parametrize("ok", [True, False, None])
+def test_a_point_with_a_bound_is_accepted_only_if_the_bounds_row_passed(rel, ok):
+    """1 Jan, B, Q2 and F: more or farther vias, or a USB port over 800 ps, were not accepted"""
+    rel.accepted = [("1 Jan, B, Q2", "", "50 vias"), ("1 Jan, F", "rea/margins.json", "no evidence for usb0-eye"), ("A, Q1", "ramp-io", "unproven")]
+    if ok is not None:
+        rel.add("Not worse than the owner accepted on 1 Jan", "owner_bounds.py", 0, ok, "x")
+    rel.write([])
+    data = json.loads((rel.out / "release.json").read_text())
+    assert [a[0] for a in data["accepted_by_owner"]] == (["1 Jan, B, Q2", "1 Jan, F", "A, Q1"] if ok else ["A, Q1"])
+    assert [w[1] for w in data["other_open"]] == ([] if ok else ["50 vias (1 Jan, B, Q2: not accepted, the row of its bounds did not pass)", "no evidence for usb0-eye (1 Jan, F: not accepted, the row of its bounds did not pass)"])
+
+
 def test_without_the_list_of_the_gate_nothing_is_accepted(rel):
     r.read_left(rel, "board.critical", rel.root / "none.json")
     assert rel.accepted == [] and rel.failed == ["Open errors of board.critical"]
