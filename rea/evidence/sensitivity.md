@@ -9,7 +9,7 @@
 | Result | Unknown | Range looked at | Turns? | Damage or no start possible? | First board |
 |---|---|---|---|---|---|
 | DDR write | Data drive and edge of the SoC | 29 to 60 Ohm, 114 to 400 ps | **Yes, from 50 Ohm with 114 ps edges.** Our code is taken as 29 to 40 Ohm | No start or memory errors. No damage | BRINGUP 5, 11.14 |
-| DDR commands | Command drive | 15 to 40 Ohm | **Yes, at 17 Ohm with 114 ps and at 15 Ohm.** Not trained | the same | the same |
+| DDR commands | Command drive | 15 to 40 Ohm | **Yes, with edges of 114 ps, at 17 Ohm (11 ps too late) and at 15 Ohm (no eye).** With slower edges at 15 Ohm 7 ps are left at 200 ps, 25 at 250, 43 at 300; 150 ps was not calculated there. Not trained | the same | the same |
 | Reference for the DDR result | Return path between planes | capacitors only, or planes joined everywhere | No for ours at the assumed drive. The reference fails in the strict bound and still boots | - | - |
 | +1V35 rise in 200 ms | Time of the boot ROM and SD card | 120 to 210 ms, open upwards | **Yes** | No start or memory errors possible | BRINGUP 11.2 |
 | Supply droop | Loop speed of PMIC and U10 | 50 to 300 kHz | **Yes, on every PMIC rail**, table below | Reset or errors under load | 11.12; 11.23 |
@@ -31,7 +31,7 @@ At 480 MHz, least time left in ps in the strict bound (return only through capac
 
 Read has 92 ps. The step from 45 to 50 Ohm of data drive takes write from 131 ps left to 231 ps too late. The ohms of our drive code are inferred, so this is the assumption that matters most.
 
-- **The commands stand just before a step:** 3.3 mV more noise on DDR_CKE at 40 Ohm takes them from 603 to about 300 ps, still over 0.
+- **The commands stand just before a step:** 3.4 mV more noise at 40 Ohm takes them from 635 to 396 ps (DDR_CKE), 9.6 mV at 29 Ohm from 639 to 142 ps (DDR_CS_N), edges of 114 ps. Still over 0 just after the step, less with more noise.
 
 ## Supplies
 

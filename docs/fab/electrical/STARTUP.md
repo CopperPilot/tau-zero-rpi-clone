@@ -61,8 +61,8 @@ board survives while it takes less than:
 
 | Source, limits | Board current before the short |
 |---|---|
-| 5.1 V, nominal limits | **with the copper of h15f survives at 1.4 A, falls at 1.6 A.** One-point model: 1.5 and 1.7 A |
-| 4.845 V, lowest limit of U6 and highest of U9 | survives at 0.8 A, falls at 1.0 A, in both models |
+| 5.1 V, nominal limits | **with the copper of h15f survives at 60 % of the peak load (1.4 A), falls at 70 % (1.55 A).** One-point model: survives at 70 %, falls at 80 % (1.75 A) |
+| 4.845 V, lowest limit of U6 and highest of U9 | survives at 30 % (0.8 A), falls at 40 % (1.0 A), in both models |
 
 The limits protect the parts. They do not keep the board running. An accessory with a hard short can therefore reset a busy board, with the risk of a damaged SD card file system. This is inherent
 in one 3 A input feeding everything, and a lower U9 limit would cut the 0.52 A accessory budget. **Accepted by the coordinator on 28 Dec**, because no part is overloaded. It is stated in README and BRINGUP.md.
@@ -101,15 +101,12 @@ So no calculation is left before the order, as long as the board stays h15f. The
 
 ## Outputs for h15f
 
-Board SHA-256 `2888f5c49d30fc90aeaf704cd2a82243a3aa1477e1619029630c3fab4ae7bf13`. Each file starts with its command, tool commit and board md5, and ends with its exit code. They are not in the repository: `/media/NG/tau-fab/analysis-work/release/h15f/letter/`.
-The runs at 75 % used the scripts from that directory. The same scripts are now in `tools/rescope/`, where the two sweeps have gained the option `eff=`.
+Board SHA-256 `2888f5c49d30fc90aeaf704cd2a82243a3aa1477e1619029630c3fab4ae7bf13`. Again from a checkout: `tools/rescope/release_figures.sh NEW_DIR start`, about half an hour. Each output starts with the tool commit, the board md5 and the command, and ends with its exit code.
 
-| File | Script | What |
+| Output | Script | What |
 |---|---|---|
-| 4_copper.txt, 4_pairs.txt | `start_copper.py`, `start_pairs.py` | resistances |
-| 4_path.txt | `start_path.py`, 36, 45, 60 mOhm | one-point model, 75 % |
-| 4_two_35.txt, 4_two_1.txt | `start_two.py`, 35.3 and 0.1 mOhm | two-point model, 75 % |
-| 4_start.txt | `startup_sim.py` | all cases, one-point model |
-| 4_path_70.txt, 4_two_35_70.txt | `start_path.py`, `start_two.py` with `eff=0.70` | both models at 70 % |
-| 4_cases.txt | `start_cases.py` | all cases, both models |
-| 4_limits.txt | `start_limits.py` | short on J1 and 180 uF at TYPEC2 against the load, both models |
+| start_copper, start_pairs | `start_copper.py`, `start_pairs.py` | resistances |
+| start_cases | `start_cases.py` | all cases, both models |
+| start_limits | `start_limits.py` | short on J1 and 180 uF at TYPEC2 against the load, both models |
+| start_path, start_path_70 | `start_path.py`, 36, 45, 60 mOhm | one-point model at 75 and 70 % |
+| start_two, start_two_1, start_two_70 | `start_two.py`, 35.3 mOhm; 0.1 mOhm for comparison | two-point model at 75 and 70 % |
