@@ -6,8 +6,8 @@
 
 | Port | Where | Protection | Role |
 |---|---|---|---|
-| USB0 | TYPEC1 | DF2B6M4SL on each line, at most 0.3 pF | Device: power input, FEL recovery |
-| USB1 | TYPEC2 | DF2B6M4SL on each line, at most 0.3 pF; TPD1E05U06 on VBUS | Host, VBUS through U4 |
+| USB0 | TYPEC1 | PESD5V0R1BSF (C461221) on each line, at most 0.15 pF | Device: power input, FEL recovery |
+| USB1 | TYPEC2 | PESD5V0R1BSF (C461221) on each line, at most 0.15 pF; TPD1E05U06 on VBUS | Host, VBUS through U4 |
 | USB2 | J1 pins 5, 6 | at most 0.8 pF | Host over the flat cable |
 | USB3 | J1 pins 3, 4 | at most 0.8 pF | Host over the flat cable |
 
@@ -35,6 +35,7 @@ At the ball of U1, starting from the least eye that the compulsory template 4 al
 | Impedance outside 70 to 110 Ohm at once | 800 ps, compulsory (U 7.1.6.2) | **USB0 972, USB1 867 ps: outside.** USB2 747, USB3 737 ps, with 10 pF in the SoC. With 1 pF at most 393 ps |
 
 Assumed: edges of 300 or 500 ps, 1 to 10 pF in the SoC, 0.5 pF for an open contact of a Type-C connector, ESD parts at their maximum. The lands of connectors and ESD parts are in it. Left out: tolerance of copper, prepreg and etching, body of the connector.
+These are figures of h15f with its old ESD arrays and a linear edge only. For h15g the impedance row stands in `docs/fab/electrical/TABLES.md` section 3: calculated with assumed values, not proven.
 
 **Withdrawn 1 Jan:** 781, 752, 742 and 732 ps, at most 264 ps, and 29, 36, 30 and 29 mV. They left the lands out. "19 ps left on USB0" is wrong: the limit is broken by 172 ps on USB0 and 67 ps on USB1, if the SoC has 10 pF.
 

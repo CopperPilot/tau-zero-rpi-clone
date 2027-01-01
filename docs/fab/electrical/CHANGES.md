@@ -505,17 +505,19 @@ What the 0.5 Ohm did, by simulation ([STARTUP.md](STARTUP.md), `startup_sim.py`;
 ## ED11 and ED12 from one array to one diode per line, ED28 to ED30 new, 1 Jan 2027 (branch fab/usb-esd, for h15g)
 | Part | Net | Change | LCSC |
 |---|---|---|---|
-| ED11 | USB0_DM | Semtech RClamp0502A -> Toshiba DF2B6M4SL | C1973332, 9381 in stock, 9378 orderable, 1 Jan 2027, 09:33 to 09:38 IST |
-| ED28 | USB0_DP | new, DF2B6M4SL | C1973332 |
-| ED12 | USB1_DM | RClamp0502A -> DF2B6M4SL | C1973332 |
-| ED29 | USB1_DP | new, DF2B6M4SL | C1973332 |
+| ED11 | USB0_DM | Semtech RClamp0502A -> Nexperia PESD5V0R1BSF, order code PESD5V0R1BSFYL | C461221, 436393 in stock, 436127 orderable, 1 Jan 2027, 09:32 IST |
+| ED28 | USB0_DP | new, PESD5V0R1BSF | C461221 |
+| ED12 | USB1_DM | RClamp0502A -> PESD5V0R1BSF | C461221 |
+| ED29 | USB1_DP | new, PESD5V0R1BSF | C461221 |
 | ED30 | USB1_VBUS | new, TI TPD1E05U06DPYR, does what pin 5 of ED12 did | C436349, 162925 in stock, 159613 orderable, same time |
 
-- **Why:** 0.3 pF at most to GND instead of 0.9 pF (Toshiba p2). Two single parts also stand in the line, so the copper needs no stub to a six-pin land. With the lands counted, h15f is over the 800 ps of USB 2.0 7.1.6.2 when the SoC has 10 pF: 972 ps on USB0, 867 on USB1. With the new diodes it is 764 and 737 ps, calculated on the copper of h15f, to be repeated on h15g.
-- **Lands:** the four stand on the land of ED20 to ED27, 0.25 x 0.30 mm at 0.40. Toshiba gives 0.21 x 0.32 mm at 0.40 for reference (p7). ED30 has TI's land DPY0002A, 0.30 x 0.50 mm at 0.70 (p35).
-- **Direction:** the four may lie either way round (Toshiba p7). ED30 may not: pin 1 is the line (TI table 4-1).
+- **Why:** 0.15 pF at most to GND instead of 0.9 pF (Nexperia p4). Two single parts also stand in the line, so the copper needs no stub to a six-pin land. With a linear edge and 10 pF in the SoC, h15f is over the 800 ps of USB 2.0 7.1.6.2: 972 ps on USB0, 867 on USB1. The new diodes alone are not reserve enough, so h15g also opens In1 under the data lands of the sockets and takes 0.10 mm data tracks. The figures stand in TABLES.md section 3: calculated with assumed values, not proven.
+- **Lands:** the four stand on the land of ED20 to ED27, 0.25 x 0.30 mm at 0.40. Nexperia recommends 0.14 x 0.24 mm at 0.40, with a round paste deposit of 0.20 mm (p8). Ours is larger, our own choice. ED30 has TI's land DPY0002A, 0.30 x 0.50 mm at 0.70 (p35).
+- **Direction:** the four may lie either way round, both pins are cathodes (Nexperia p2). ED30 may not: pin 1 is the line (TI table 4-1).
 - **Rows 25 and 26 of WAIVERS.md no longer apply.** They were about pin 5 of ED12 and of ED11. Single diodes have no such pin. ED30 is made for 5.5 V, USB1_VBUS reaches 5.204 V.
-- **The strike on USB1_VBUS stays over the maximum of U4.** Estimated peak 17 to 19 V, U4 takes 6 V. Before it was 21 to 24 V. The figures 12.9 V and 14.0 to 15.1 V hold only if CP27 keeps its full 100 nF at 5 V, and it does not. See TABLES.md section 3.
-- **Not the lowest clamping:** the Nexperia PESD5V0R1BSF (C461221) has 0.15 pF and 8.3 V at 30 ns after 8 kV, against 21 V of the DF2B6M4SL (p3). It falls back to 2.7 V or less when it conducts, so a full-speed driver can hold it on until the line goes low. The DF2B6M4SL cannot be held on, and it stands 5.5 V. It fits the same land.
+- **The strike on USB1_VBUS stays over the maximum of U4.** Estimated peak 17 to 23 V, U4 takes 6 V. Before it was 21 to 30 V. The figures 12.9 V and 14.0 to 15.1 V hold only if CP27 keeps its full 100 nF at 5 V, and it does not. See TABLES.md section 3.
+- **A charger on TYPEC2 by mistake is over that maximum too.** A USB-A to C cable that already carries 5 V rings to an estimated 9.8 to 12.1 V, before it was 13.6 to 15.3 V. No strike is needed. See TABLES.md section 3.
+- **The profile has to name both clamps of a port.** rea/critical.json and rea/critical-limits.json still name only ED11 and ED12, because v422 of the check tool takes one. The change to ED11 with ED28 and ED12 with ED29 is on fab/usb-esd-pin, together with the pin to v423. Without it the USB check is red on h15g.
+- **Chosen first and left again on 1 Jan: Toshiba DF2B6M4SL, C1973332.** It has 0.30 pF and the same land, stands 5.5 V, and no driver can hold it on. With +10 % line capacitance, an ordinary production spread, USB0 comes to 806 ps with it and to 771 with the Nexperia part, limit 800. The price: the Nexperia part can be held on after a strike by a full-speed or low-speed driver, until the line next goes low. It clamps lower, 8.3 V at 30 ns after 8 kV (p6) against 21 V.
 - **CPL:** both codes are new, and nobody has seen JLCPCB's drawing of them. `jlc_angles.NOT_SEEN` refuses them, so no CPL is written until the preview was looked at.
 - **In the layouts:** five new lands, the two six-pin lands go, and so do the pin 1 dots of ED11 and ED12. ED30 gets one.

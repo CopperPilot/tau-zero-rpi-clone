@@ -32,7 +32,7 @@ EDGE_HDMI = 75. / .6                          # ps, 0 to 100 %: 20 to 80 % in 75
 USB_PORTS = {"USB0": (("U1.J20", "U1.J19"), ("ED11", "ED28"), {"A": ("TYPEC1.A6", "TYPEC1.A7"), "B": ("TYPEC1.B6", "TYPEC1.B7")}),
              "USB1": (("U1.M20", "U1.M19"), ("ED12", "ED29"), {"A": ("TYPEC2.A6", "TYPEC2.A7"), "B": ("TYPEC2.B6", "TYPEC2.B7")}),
              "USB2": (("U1.K20", "U1.K19"), ("ED15",), {"-": ("J1.6", "J1.5")}), "USB3": (("U1.L20", "U1.L19"), ("ED15",), {"-": ("J1.4", "J1.3")})}
-TVS_USB = dict.fromkeys(("ED11", "ED12", "ED28", "ED29"), .3e-12) | {"ED15": .8e-12}      # one line to GND, maximum: DF2B6M4SL p2; RCLAMP0524P p2 (TABLES.md)
+TVS_USB = dict.fromkeys(("ED11", "ED12", "ED28", "ED29"), .15e-12) | {"ED15": .8e-12}      # one line to GND, maximum: PESD5V0R1BSF p4; RCLAMP0524P p2 (TABLES.md)
 CONTACT = .5e-12                              # assumed: the open contact of the unused side of the receptacle
 SOC_PF_USB = (1., 10.)                        # assumed low end; 10 pF is the most the guideline in USB 7.1.6.2 allows a transceiver
 EDGE_USB = (300., 500.)                       # ps, 10 to 90 %: 500 is the least allowed at the connector, faster ones assumed for the driver

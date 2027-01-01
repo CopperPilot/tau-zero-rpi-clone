@@ -166,19 +166,31 @@ def test_what_the_owner_did_not_name_stays_open():
 def test_r4_06_stays_open_while_a_row_of_section_3_is_not_settled():
     section = TABLES[TABLES.index("\n## 3."):TABLES.index("\n## 4.")]
     rows = [line.strip("| ").split(" | ") for line in section.splitlines() if line.startswith("| ")][1:]
-    assert len(rows) == 26
+    assert len(rows) == 27
     assert "over the limit: a fault, and forbidden" in next(r[-1] for r in rows if r[0].startswith("U6 IN, slew at unplug")) and "Do not short VBUS to GND at TYPEC1" in BRINGUP
     assert "**Do not short the USB-C plug or cable at TYPEC1 while it has power.**" in README and "Plug the cable into the board first, then switch the supply on" in README
     assert re.search(r"^- \[ \] R4\.06 ", CHECKLIST, re.M), "accepted without a proof is not a tick"
     assert "accepted by the owner, not proven (30 Dec, second set, point A, Q11)" in re.search(r"^- \[ \] R4\.06 .*\n.*$", CHECKLIST, re.M)[0]
     left = {row[0].strip("*"): row[-1] for row in rows if not row[-1].startswith("PASS")}
-    assert set(left) == {"U6 IN, slew when a live cable is plugged in", "U6 IN, slew at unplug and in a short", "Over-current report to the software", "Resistance VBUS to GND, TYPEC2 off", "5 V fed into J1 or the header", "ESD strike on USB1_VBUS, seen by U4"}
+    assert set(left) == {"U6 IN, slew when a live cable is plugged in", "U6 IN, slew at unplug and in a short", "Over-current report to the software", "Resistance VBUS to GND, TYPEC2 off", "5 V fed into J1 or the header", "ESD strike on USB1_VBUS, seen by U4", "Live cable pushed into TYPEC2, seen by U4", "USB0/1 data ESD"}
     # Single clamps since h15g: no pin 5, so rows 25 and 26 settle nothing any more, and they stay readable
     assert not re.search(r"^\| 2[56] ACCEPTED", waivers := (ROOT / "docs/WAIVERS.md").read_text(), re.M) and len(re.findall(r"^\| 2[56] NO LONGER APPLIES", waivers, re.M)) == 2
+    # It rests on two assumed values, so it reads as no pass, whatever h15g's own run gives
+    usb = next(" | ".join(r) for r in rows if r[0] == "USB0/1 data ESD")
+    assert left["USB0/1 data ESD"].startswith("**Calculated with assumed values, not proven.**")
+    for words in ("SoC 10 pF", "open contact 0.5 pF", "at 1.0 pF it does not hold", "worst of three edge shapes", "+10 % line capacitance", "until the line next goes low", "not from this part's sheet", "never on a supply", "5.25 V"):
+        assert words in usb, words
     # The clamp on VBUS does not bring the strike under the 6 V of U4. It must not read as a pass
-    assert "Over the 6 V maximum of U4, as it was before" in left["ESD strike on USB1_VBUS, seen by U4"]
+    assert all("Over the 6 V maximum of U4, as it was before" in left[f"{case}, seen by U4"] for case in ("ESD strike on USB1_VBUS", "Live cable pushed into TYPEC2"))
     assert "accepted by the owner" in left["Over-current report to the software"] and "Forbidden" in left["5 V fed into J1 or the header"]
     assert "R9, first board" in rows_of_section_8()["6a"]
+
+
+def test_both_guides_keep_a_charger_away_from_typec2():
+    """Over U4's 6 V by estimate, and only the user can prevent it. The warning closes nothing: the row of TABLES stays open."""
+    for text in (README, BRINGUP):
+        line, = [x for x in text.splitlines() if x.startswith("**") and "Never" in x and "into TYPEC2.**" in x or x.startswith("**Never connect") and "to TYPEC2.**" in x]
+        assert all(word in line for word in ("charger", "cable that already has power", "PC", "ower goes only into TYPEC1", "no power for devices", "6 V at most"))
 
 
 def test_pwron_is_never_strapped_to_ground():

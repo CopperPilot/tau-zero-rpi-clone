@@ -39,6 +39,7 @@ Calculated with our plate model, not measured: [table](docs/fab/electrical/TABLE
 
 | | TYPEC1 | TYPEC2 |
 |---|---|---|
+| Where, seen from the side with the sockets | The outer one, next to the flat cable connector J1 | The inner one, towards HDMI |
 | Use | **Power input**, and USB 2.0 device (USB0) | USB 2.0 host (USB1) |
 | Power | 5 V in. It has no USB Power Delivery and never supplies power | 5 V out, up to 0.5 A, within the shared budget below. Switched on only when a device is attached |
 | Good for | Supply, recovery from a PC (FEL mode), USB gadget functions | Keyboard, storage, a hub |
@@ -97,6 +98,8 @@ voltage. Use a short cable with thick conductors. The board cannot tell a weak s
 **Plug the cable into the board first, then switch the supply on, or use a USB-C charger with a C-to-C cable.** When a cable from a live supply is plugged in, for example from a USB-A charger, the input voltage rings. With a short thick cable it may fall faster than the input switch U6 is rated for. Calculated, not measured.
 
 **Do not short the USB-C plug or cable at TYPEC1 while it has power.** That is over the rating of U6 too and can damage it.
+
+**Power goes only into TYPEC1, the outer socket next to J1. Never plug a charger, a cable that already has power, or a PC into TYPEC2.** TYPEC2 is for USB devices, such as a keyboard or a memory stick, and gives power itself. A USB-A to USB-C cable on a charger or PC always carries 5 V. When it is plugged into TYPEC2, the voltage there can jump to about 10 to 12 V for a moment, and the power switch of TYPEC2 (U4) takes 6 V at most. **The switch can break, and TYPEC2 then has no power for devices.** What else could break with it is still being checked. Calculated, not measured. The warning does not protect the board: nothing on it stops this mistake.
 
 **Starting:** the board should start by itself as soon as you plug in the supply. That is expected, because similar boards do it, but **not yet tested** on this one. If nothing happens: use a wire to touch test pad **TP13 to a GND pad for about 1 second, then let go**. You may have to do this at each plug-in. Never hold it for 6 seconds or more and never connect TP13 to GND permanently: that switches the board off.
 

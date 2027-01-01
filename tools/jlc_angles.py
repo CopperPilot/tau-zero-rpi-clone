@@ -12,7 +12,7 @@ K is the angle of the pipeline's export: KiCad's, or the one that lays the suppl
 # Seen on the bottom only. By geometry the top would be K - 90, but no picture shows it, so the top is refused
 BOTTOM_TURN = {"C2870458": 90}
 # New codes of h15g, refused until somebody has seen them in JLCPCB's preview. Then the code leaves this table, and the angle gets an entry above if it needs one
-NOT_SEEN = {"C1973332": "ED11, ED12, ED28, ED29", "C436349": "ED30"}
+NOT_SEEN = {"C461221": "ED11, ED12, ED28, ED29", "C436349": "ED30"}
 # Half a turn is the same from both faces, so these have an angle on the top too.
 # C50311081 (ANT1): JLCPCB's library footprint has feed 1 and 4 where ours has GND 3 and 2. Read 30 Dec 2026 and seen the
 # same day in the preview of layout D on the top: at K 270 the CPL angle 90 puts pin 1 on our pad 1. The bottom is by geometry

@@ -134,7 +134,7 @@ BODIES = {
     "C50311081": dict(size_mm=[1.0, .5], max_size_mm=[1.1, .6], spacing_class="0402", source="Abracon AANI-CH-0070, revised 10-23-26, p3, 1.00 x 0.50 +/-0.10 mm, height 0.40 +/-0.05 mm"),
     "C541189": dict(size_mm=[.6, .3], max_size_mm=[.63, .33], spacing_class="0201", source="Yageo NP0 V.21 table 1, 0201: 0.6 x 0.3 +/-0.03 mm, 0.3 mm high"),
     "C1329438": dict(size_mm=[.6, .3], max_size_mm=[.63, .33], spacing_class="0201", source="Murata JELF243C-0021H-01 p5, 0.6 x 0.3 +/-0.03 mm, 0.4 mm high"),
-    "C1973332": dict(size_mm=[.32, .62], max_size_mm=[.35, .65], spacing_class="0201", source="Toshiba DF2B6M4SL Rev 4.0 p8, 0.32 x 0.62 +/-0.03 mm, 0.30 mm high, long axis vertical"),
+    "C461221": dict(size_mm=[.3, .6], max_size_mm=[.325, .625], spacing_class="0201", source="Nexperia PESD5V0R1BSF, 7 May 2015, p7, 0.30 x 0.60 +/-0.025 mm, 0.32 mm high at most, long axis vertical"),
     "C436349": dict(size_mm=[1.0, .6], max_size_mm=[1.1, .7], spacing_class="0402", source="TI SLVSBO7O drawing DPY0002A p34, 1.0 x 0.6 +/-0.1 mm, at most 0.45 mm high"),
     "C2443373": dict(size_mm=[1.0, .6], spacing_class="0402", source="Nexperia PESD24VF1BL SOD882, as in parts.py"),
     "C5122469": dict(size_mm=[2.5, 2.0], max_size_mm=[2.7, 2.2], spacing_class="1206",

@@ -32,40 +32,45 @@ def ring(ref, width, side="F", x=0., filled=False, r=.3):
     return ref, "circle", side, width, filled, (x, 0.), ink if filled else ink.difference(Point(x, 0).buffer(r - width / 2, 64))
 
 
+@pytest.fixture(scope="module")
+def directed():
+    return legend_widths.directed(PCB)
+
+
 @pytest.fixture
-def marks():
+def marks(directed):
     """One good mark for each part that has to have one"""
-    return [ring(ref, .2, x=i * 5., filled=True) for i, ref in enumerate(sorted(legend_widths.MARKED))]
+    return [ring(ref, .2, x=i * 5., filled=True) for i, ref in enumerate(sorted(directed))]
 
 
-def test_a_thin_legend_shape_is_found_on_any_part(marks):
-    check = lambda extra: errors(legend_widths.check([*marks, extra]), "legend shapes under")
+def test_a_thin_legend_shape_is_found_on_any_part(marks, directed):
+    check = lambda extra: errors(legend_widths.check([*marks, extra], directed), "legend shapes under")
     line = lambda width: ("C1", "line", "B", width, False, (1., 2.), None)
     assert check(line(.12)) == check(ring("C1", .149 - .01)) == {"C1"}
     assert not check(line(.15)) and not check(ring("C1", .15))
 
 
-def test_a_filled_shape_counts_by_its_ink(marks):
+def test_a_filled_shape_counts_by_its_ink(marks, directed):
     """A filled polygon may have a border of 0."""
     poly = lambda w: ("TF9", "poly", "F", 0., True, (0., 0.), box(0, 0, w, 2))
-    assert errors(legend_widths.check([*marks, poly(.1)]), "legend shapes under") == {"TF9"}
-    assert not errors(legend_widths.check([*marks, poly(.3)]), "legend shapes under")
+    assert errors(legend_widths.check([*marks, poly(.1)], directed), "legend shapes under") == {"TF9"}
+    assert not errors(legend_widths.check([*marks, poly(.3)], directed), "legend shapes under")
 
 
-def test_a_pin_1_mark_cut_away_on_the_plot_is_found(marks):
+def test_a_pin_1_mark_cut_away_on_the_plot_is_found(marks, directed):
     whole = {"F": union_all([m[-1] for m in marks]), "B": Polygon()}
-    assert legend_widths.check(marks, whole).status == "PASS"
+    assert legend_widths.check(marks, directed, whole).status == "PASS"
     spot = dict((m[0], m[5][0]) for m in marks)
     cut = {**whole, "F": whole["F"].difference(Point(spot["U2"], 0).buffer(1))}                      # gone
     cut["F"] = cut["F"].difference(box(spot["U6"] - 1, -1, spot["U6"] + .3, 1))                        # 0.1 mm left
-    assert errors(legend_widths.check(marks, cut), "of ink left on the plot") == {"U2", "U6"}
+    assert errors(legend_widths.check(marks, directed, cut), "of ink left on the plot") == {"U2", "U6"}
 
 
-def test_a_mark_taken_out_of_the_board_file_is_found(marks):
+def test_a_mark_taken_out_of_the_board_file_is_found(marks, directed):
     less = [m for m in marks if m[0] != "U2"]
-    assert errors(legend_widths.check(less), "no pin 1 mark") == {"U2"}
-    assert not errors(legend_widths.check(less, registered={"U2"}), "no pin 1 mark")        # held by the gate fab.package
-    assert legend_widths.check([]).status == "FAIL"
+    assert errors(legend_widths.check(less, directed), "no pin 1 mark") == {"U2"}
+    assert not errors(legend_widths.check(less, directed, registered={"U2"}), "no pin 1 mark")        # held by the gate fab.package
+    assert legend_widths.check([], directed).status == "FAIL"
 
 
 def test_the_shapes_of_the_board_are_read():
@@ -73,19 +78,47 @@ def test_the_shapes_of_the_board_are_read():
     assert {"line", "circle", "poly"} <= {row[1] for row in found} and {row[2] for row in found} == {"F", "B"}
 
 
-def test_every_part_with_a_direction_has_to_have_a_mark(marks):
+def board_with(tmp_path, **codes):
+    """A board file with one part per name, two lands each, or as many as given: ref=code or ref=(code, lands)"""
+    def part(ref, code, lands=2, dnp=False):
+        prop = lambda name, value: f'(property "{name}" "{value}" (at 0 0 0) (layer "F.Fab"))'
+        pads = "".join(f'(pad "{n}" smd rect (at {n} 0) (size 0.3 0.3) (layers "F.Cu"))' for n in range(1, lands + 1))
+        return f'(footprint "t:{ref}" (layer "F.Cu") (at 0 0) {prop("Reference", ref)} {prop("LCSC", code) if code else ""} (attr smd{" dnp" if dnp else ""}) {pads})'
+    pcb = tmp_path / "parts.kicad_pcb"
+    pcb.write_text('(kicad_pcb (version 20240108) (generator "test") (layers (0 "F.Cu" signal) (31 "B.Cu" signal)) '
+                   + " ".join(part(ref, *(row if isinstance(row, tuple) else (row,))) for ref, row in codes.items()) + ")")
+    return pcb
+
+
+def test_the_demand_for_a_mark_follows_the_part_number(tmp_path):
+    """The USB clamps: PESD5V0R1BSF has no direction, the RClamp0522P before it had one. The same references, another demand."""
+    usb = lambda **codes: legend_widths.directed(board_with(tmp_path, ED30="C436349", **codes))
+    assert usb(ED11="C461221", ED12="C461221", ED28="C461221", ED29="C461221") == {"ED30"}
+    assert usb(ED11=("C117562", 6), ED12="C461221") == {"ED11", "ED30"}
+    assert errors(legend_widths.check([ring("ED30", .2, filled=True)], usb(ED11=("C117562", 6))), "no pin 1 mark") == {"ED11"}
+
+
+def test_a_part_without_a_source_for_equal_ends_has_to_have_a_mark(tmp_path):
+    """Unknown number, no number at all, or more than two lands: asked for. Test points, holes and parts not fitted: not."""
+    found = legend_widths.directed(board_with(tmp_path, D90="C999999", D91="", R90=("C461221", 3), TP90=("", 1), H90=("", 0), C90=("", 2, True), J1="C999999"))
+    assert found == {"D90", "D91", "R90"}
+
+
+def test_every_part_with_a_direction_has_to_have_a_mark(marks, directed):
     """Ordered for h15g on 1 Jan: U9, Y3, ANT1, HDMI1, TYPEC1, TYPEC2. Those with a dot on h15f may not lose its record either. J1 is held by j1_marks.py."""
-    wanted = {"U9", "Y3", "ANT1", "HDMI1", "TYPEC1", "TYPEC2"} | {"ED7", "ED9", "ED10", "ED15", "ED17", "ED30", "D1", "D2", "D17", "CP26", "U3", "U4", "U5", "U7"}
+    assert "J1" not in directed
+    wanted = {"U9", "Y3", "ANT1", "HDMI1", "TYPEC1", "TYPEC2"} | {"ED7", "ED9", "ED10", "ED15", "ED17", "D1", "D2", "D17", "CP26", "U3", "U4", "U5", "U7"}
+    wanted |= {"U1", "U2", "U6", "U8", "U10", "U61", "UD1", "UW1", "DP40", "TF1", "Q2", "Q4", "Q5", "XS1", "YW1"}
     for ref in sorted(wanted):
-        assert errors(legend_widths.check([m for m in marks if m[0] != ref]), "no pin 1 mark") == {ref}
+        assert errors(legend_widths.check([m for m in marks if m[0] != ref], directed), "no pin 1 mark") == {ref}
 
 
-def test_every_part_with_a_direction_has_its_mark_on_the_board():
-    assert not errors(legend_widths.check(legend_widths.shapes(PCB), registered=legend_widths.registered()), "no pin 1 mark")
+def test_every_part_with_a_direction_has_its_mark_on_the_board(directed):
+    assert not errors(legend_widths.check(legend_widths.shapes(PCB), directed, registered=legend_widths.registered()), "no pin 1 mark")
 
 
-def test_every_legend_shape_of_the_board_can_be_printed():
-    assert not legend_widths.check(legend_widths.shapes(PCB), registered=legend_widths.registered()).findings
+def test_every_legend_shape_of_the_board_can_be_printed(directed):
+    assert not legend_widths.check(legend_widths.shapes(PCB), directed, registered=legend_widths.registered()).findings
 
 
 # ---- small lands
