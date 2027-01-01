@@ -18,7 +18,7 @@ Findings that do not reopen the layout (owner decision of 1 Jan 2027, point H). 
 
 ## What came out of points you decided
 
-- **Cable with power in TYPEC2 (your point G), the one attempt at a damping part: not fitted.** It needs a resistor of 1.5 Ohm that survives both the cable and a static discharge. We found none in stock at JLCPCB whose data sheet covers both. Its search refused further questions, so one may exist. The risk stays as you accepted it: 10 to 12 V for a moment at a switch that takes 6 V.
+- **Cable with power in TYPEC2 (your point G), the one attempt at a damping part: not fitted.** It needs a resistor of 1.5 Ohm that survives both the cable and a static discharge. We found none in stock at JLCPCB whose data sheet covers both. Its search refused further questions, so one may exist. A resistor that is too weak can fail as a near short, so a guess would be worse than none. The risk stays as you accepted it: about 12 V for a moment at a switch that takes 6 V.
 - **JLCPCB removes the rails (your point I).** It does that by hand. Its help text says this "carries a risk of board damage, especially for mouse-bite panels", and its liability is "limited to a refund of the PCBA cost". Our board will probably have such mouse-bite tabs.
 
 ## Figures that are still missing
@@ -29,4 +29,7 @@ They come with the final layout. If one is worse than what you accepted, you get
 - The command margin of the memory with slightly more noise. On an earlier trial board it fell from 603 to about 140 ps.
 - All figures of your letter on the final board (`tools/rescope/owner_bounds.py`).
 
-**Not in this list, because it needs your answer first:** the short dip of the 5 V supply when a device is plugged into a powered adapter on TYPEC2. You accepted 30 us, the calculation now gives 31.2 us.
+**Not in this list, because they need your answer first:**
+
+- The short dip of the 5 V supply when a device is plugged into a powered adapter on TYPEC2. You accepted 30 us, the calculation now gives 31.2 us.
+- A static discharge into the supply pin of TYPEC2. You accepted 17 to 23 V. The calculation now gives 22 to 23.5 V, and 33 to 35 V for about a billionth of a second with the inductance of the tracks, which we had to assume. The switch takes 6 V, so the risk is the same kind, only larger.

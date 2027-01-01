@@ -146,9 +146,10 @@ def test_the_rows_that_the_owner_accepted_say_so_and_stand_in_the_readme():
     assert all(text in rows[n] for n, text in ACCEPTED.items())
     known = README[README.index("### Known limits of USB"):README.index("### Heat")]
     assert len(re.findall(r"^- \*\*.*You may notice", known, re.M)) == 5          # three of 29 Dec, two of 1 Jan, point G
-    for start, figure in (("- **A cable that already has power must not go into TYPEC2**", "about 10 to 12 V"), ("- **A static discharge into the supply contact of TYPEC2", "17 to 23 V")):
+    for start, figure in (("- **A cable that already has power must not go into TYPEC2**", "11.5 V from a 5.0 V supply, 11.8 V from 5.25 V and 12.1 V from 5.5 V"), ("- **A static discharge into the supply contact of TYPEC2", "22 to 23.5 V there, and 33 to 35 V")):
         line, = [x for x in known.splitlines() if x.startswith(start)]
-        assert figure in line and "U4 takes 6 V" in line and "Accepted by the owner, not proven." in line and "PASS" not in line
+        assert figure in line and "U4 takes 6 V" in line and "PASS" not in line
+        assert ("the owner accepted 17 to 23 V, the higher figures are with him" if "discharge" in start else "Accepted by the owner, not proven.") in line
     for text in ("up to 30 µs", "plug the device into the adapter first", "picture drops out", "5.6 W", "2.9 W", "drop out or do not start", "Linux gives no reason"):
         assert text in known, text
 
@@ -340,7 +341,7 @@ def test_the_second_set_closes_only_its_points():
         assert name in text[text.index("**Not in this set, answered on 1 Jan 2027:**"):], name
     # Not in any question to the owner, so still open
     still = TABLES[TABLES.index("**Still open before the order**"):TABLES.index("### ", TABLES.index("**Still open before the order**"))]
-    for name in ("31.2 us, accepted were 30 us", "owner_bounds.py", "the condition for USB0 and USB1"):
+    for name in ("31.2 us, accepted were 30 us", "owner_bounds.py", "the condition for USB0 and USB1", "accepted were 17 to 23 V"):
         assert name in still, name
     lines = TABLES[TABLES.index("## 9. Signal"):].splitlines()
     supply, = [x for x in lines if x.startswith("| **Supply at the SoC and memory**")]
@@ -364,7 +365,7 @@ def test_the_set_of_january_is_whole_and_never_a_pass():
     text, rows = set_of_january()
     assert set(rows) == {*JAN, "C, Q6", "D, Q7", "G"} and "PASS" not in text
     assert "**None of these points is a pass.**" in text and "**No more boards are ordered until the tests of A and F have passed.**" in text and "A bad result could cost the whole first batch" in text
-    assert "JLCPCB confirms it in writing" in rows["D, Q7"] and "Do not confirm automatically" in rows["C, Q6"] and "17 to 23 V" in rows["G"]
+    assert "JLCPCB confirms it in writing" in rows["D, Q7"] and "Do not confirm automatically" in rows["C, Q6"] and "17 to 23 V" in rows["G"] and "With the owner, not covered." in rows["G"]
 
 
 @pytest.mark.parametrize("point", JAN)
