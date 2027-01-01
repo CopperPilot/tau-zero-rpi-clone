@@ -48,6 +48,29 @@ def test_record_holds_the_front_of_an_excursion_at_the_connector():
     assert pl.outside(t, z, longest=1e4)["longest_ps"] == pytest.approx(low.sum() * (t[1] - t[0]), abs=8)
 
 
+@pytest.mark.parametrize("shape", pl.SHAPES)
+def test_each_edge_of_the_tdr_takes_400_ps_from_10_to_90_percent(shape):
+    """Seen on a matched line that ends in 90 instead of 45 ohm: the small step has the shape of the edge, and its middle stands at the end of the line."""
+    t, z = pl.tdr(fake(z=45., s=1e-9), 45., lambda f: 1 / 90. + 0j * f, 400., shape=shape)
+    rho = (z - 90) / (z + 90) / (1 / 3)
+    at = [np.interp(x, rho[t < 3000], t[t < 3000]) for x in (.1, .5, .9)]
+    assert at[2] - at[0] == pytest.approx(400, abs=3) and at[1] == pytest.approx(2000, abs=3)
+
+
+@pytest.mark.parametrize("shape, level", [("linear", 0.), ("boxcars", .0146), ("gaussian", .0273)])
+def test_foot_of_each_edge_300_ps_before_its_middle(shape, level):
+    """0 for a ramp of 500 ps; (1 - 300 / 361.8)^2 / 2 is .0146 for two boxcars of 361.8 ps; Phi(-300 / 156.1) is .0273 for a Gaussian."""
+    t, z = pl.tdr(fake(z=45., s=1e-9), 45., lambda f: 1 / 90. + 0j * f, 400., shape=shape)
+    assert np.interp(1700, t, (z - 90) / (z + 90) * 3) == pytest.approx(level, abs=.002)
+
+
+def test_an_excursion_is_judged_by_the_worst_edge():
+    at = fake(z=45., farad=20e-12)
+    r = pl.screens(at, 45., lambda f: 1 / 45. + 0j * f, 400.)
+    one = {k: pl.outside(*pl.tdr(at, 45., lambda f: 1 / 45. + 0j * f, 400., shape=k))["longest_ps"] for k in pl.SHAPES}
+    assert r["by_shape"] == one and r["longest_ps"] == max(one.values()) and len(set(one.values())) == 3
+
+
 def test_an_excursion_cut_off_by_the_record_is_an_error():
     t = np.arange(-500, 8000, 10.)
     for low in (t < -300, t > 7900):
@@ -109,5 +132,5 @@ def test_usb_cure_gives_the_figures_of_pair_link_for_the_board_as_it_is(monkeypa
     monkeypatch.setattr(pl, "USB_PORTS", {"USB0": (pl.USB_PORTS["USB0"][0], "ED11", {"A": pl.USB_PORTS["USB0"][2]["A"]})})
     direct = pl.usb(s.board, s.fields)["USB0 A"]
     ps, _, eye = s.case("USB0", "A")
-    assert ps == pytest.approx(direct["tdr"][10.]["longest_ps"], abs=3)
+    assert ps == pytest.approx(direct["tdr"][10.]["by_shape"], abs=3)
     assert eye == pytest.approx(min(v[0] for v in direct["send"].values()), abs=.5)
