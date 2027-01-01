@@ -142,6 +142,8 @@ Rdev usb 0 1k"""
 # Owner decision 3 of 29 Dec, docs/fab/electrical/TABLES.md section 8 row 6: dip of +5V1 in V, time in us that it is over 330 mV. Anything worse is a new question
 ACCEPTED_DROOP = (2.8, 30.)
 CUTOFF = 5.9     # V, highest threshold of U8's overvoltage protection (TPS63802 8.5; typical 5.7, least 5.5). No reaction time is published
+# Energy left in the coil when U8 stops: 0.57 uH at 5.75 A (TPS63802 8.3 and 8.5, highest) into FIVE1 = 11.3 uF at CUTOFF. By hand, not in the simulation.
+COIL_V = (CUTOFF ** 2 + .57e-6 * 5.75 ** 2 / 11.3e-6) ** .5 - CUTOFF
 RECOMMENDED, ABSOLUTE = 5.5, 6.0       # V at VIN and VOUT of U4, U5, U9 (TPS22950 7.3, 7.1). VOUT of U8: 6 V absolute too (TPS63802 8.1)
 CABLE = {"plugged in directly": (.06, 20e-9), "1 m cable": (.524, 1e-6)}
 
@@ -324,17 +326,18 @@ def main():
     built = {}
     for cable in CABLE:
         for name, kw in DROOP.items():
-            got = [droop(spice, cable, **control, **kw, **x) for control in CONTROL.values() for x in (SPREAD if "120" not in name else [{}])]
-            volts, times, peaks, highs = zip(*got)
-            if not kw:
-                built[f"USB hot-plug, {cable}"] = max(volts), max(times)
-            print(f"USB hot-plug, {cable}, {name}: dip {min(volts)} to {max(volts)} V, over 330 mV for {min(times)} to {max(times)} us")
-            print(f"  after it +5V1 rises to {min(peaks)} to {max(peaks)} V without U8's overvoltage protection, over {RECOMMENDED} V for {min(highs)} to {max(highs)} us")
-        for wind in WIND:
-            for cutoff in (None, (CUTOFF, 1e-6)):
-                peaks = [droop(spice, cable, cutoff=cutoff, wind=wind, **control, **x)[2] for control in CONTROL.values() for x in SPREAD if x["volt"] == 5.2 and x["ron"] == .028]
-                print(f"USB hot-plug, {cable}, as it is, integral part up to {wind:g} times the limit (assumed), "
-                      f"{f'U8 stops 1 us (assumed) after {CUTOFF} V' if cutoff else 'without the overvoltage protection'}: up to {max(peaks)} V. Absolute maximum {ABSOLUTE} V. Not provable, no pass")
+            some = SPREAD if not kw else [{}]
+            for wind in WIND if not kw else (1.,):
+                got = [droop(spice, cable, wind=wind, **control, **kw, **x) for control in CONTROL.values() for x in some]
+                volts, times, peaks, highs = zip(*got)
+                if not kw:      # row 6 is judged by the worst of WIND: nobody can prove a smaller one
+                    worst = built.get(f"USB hot-plug, {cable}", (0., 0.))
+                    built[f"USB hot-plug, {cable}"] = max(worst[0], *volts), max(worst[1], *times)
+                print(f"USB hot-plug, {cable}, {name}, integral part up to {wind:g} times the limit (assumed): dip {min(volts)} to {max(volts)} V, over 330 mV for {min(times)} to {max(times)} us; "
+                      f"then up to {max(peaks)} V without U8's overvoltage protection, over {RECOMMENDED} V for at most {max(highs)} us")
+                if not kw:
+                    peak = max(droop(spice, cable, wind=wind, cutoff=(CUTOFF, 1e-6), **control, **x)[2] for control in CONTROL.values() for x in some if x["volt"] == 5.2 and x["ron"] == .028)
+                    print(f"  up to {peak} V if U8 stops 1 us (assumed) after {CUTOFF} V; its coil then adds up to {COIL_V:.2f} V. Absolute maximum {ABSOLUTE} V: not provable, no pass")
     rows = sweep(spice)
     for name in SWEEP["caps"]:
         some = [r for r in rows if r["corner"]["caps"] == name and r["dip"] is not None]

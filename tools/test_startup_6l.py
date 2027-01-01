@@ -1,4 +1,5 @@
 """The numbers in docs/fab/electrical/STARTUP.md come from tools/rescope/startup_sim.py."""
+import itertools
 import re
 
 import pytest
@@ -63,7 +64,8 @@ def test_the_hot_plug_dip_is_not_worse_than_the_owner_accepted(spice):
     row = re.search(r"^\| 6 \|.*$", text, re.M)[0]
     volt, us = (float(re.search(rf"at most \*\*([\d.]+) {unit}\*\*", row)[1]) for unit in ("V", "us"))
     assert (volt, us) == sim.ACCEPTED_DROOP == (2.8, 30.)
-    got = {(cable, lag): sim.droop(spice, cable, lag) for cable in sim.CABLE for lag in sim.LAGS}
+    got = {(cable, *k): sim.droop(spice, cable, wind=k[0], **sim.CONTROL[k[1]], **sim.SPREAD[k[2]])
+           for cable in sim.CABLE for k in itertools.product(sim.WIND, sim.CONTROL, range(len(sim.SPREAD)))}
     assert not sim.hot_plug_faults(got) and max(d for d, *_ in got.values()) < 2.5 and max(t for _, t, *_ in got.values()) < 25     # smaller than accepted since 1 Jan 2027
     schematic = Design(ROOT / f"hardware/{STEM}.kicad_sch")
     assert {(schematic.code[c], schematic.net[f"{c}.1"]) for c in ("C46", "C47", "C49")} == {("C86295", "+5V1")}
@@ -186,3 +188,13 @@ def test_the_control_follows_the_steps_of_ti(spice):
     assert dip == pytest.approx(.2, abs=.03) and 20 < back < 40 and peak < 3.31
     under, _, rise, _ = sim.droop(spice, "1 m cable", load="release", **at)
     assert rise - 3.3 == pytest.approx(.2, abs=.03) and under < .03
+
+
+def test_row_6_is_judged_by_the_worst_bound_of_the_integral_part(spice, monkeypatch):
+    monkeypatch.setattr("sys.argv", ["startup_sim.py"])
+    monkeypatch.setattr(sim, "CASES", {})
+    monkeypatch.setattr(sim, "SPREAD", sim.SPREAD[6:7])
+    monkeypatch.setattr(sim, "sweep", lambda s: [START | dict(corner=dict(caps=c)) for c in ("nominal", "low")])
+    monkeypatch.setattr(sim, "droop", lambda *a, wind=1., **k: (2., 31. if wind == 1.5 else 20., 5.5, 1.))
+    with pytest.raises(SystemExit, match="31.0 us over 330 mV"):
+        sim.main()
