@@ -14,7 +14,7 @@ MOVED = {"2": "11.2", "3": "11.3", "6a": "11.4", "8": "11.5", "8a": "11.6", "9":
 ACCEPTED = {"6": "2.8 V", "13": "not required", "18": "README"}      # decisions 3, 4 and 5 of 29 Dec
 STEPS = {**MOVED, "U8 spikes": "11.1", "DDR_VREF": "11.14", "3.3 V at the header": "11.15", "SDIO pull-ups": "11.16", "poweroff": "11.17",
          "+3V3 rise": "11.20", "LPO jitter": "11.21", "USB": "11.22", "ripple": "11.23", "HDMI": "11.25", "Wi-Fi": "11.27", "header": "11.28", "SD clock": "11.29", "live cable": "11.30", "AVCC": "11.31",
-         "SD file": "11.32", "Wi-Fi transfer": "11.33", "supply noise at the radio": "11.34"}
+         "SD file": "11.32", "Wi-Fi transfer": "11.33", "supply noise at the radio": "11.34", "+5V1 overshoot": "11.35"}
 MARK = "**R9, first board**"
 NUMBER = r"\d+(\.\d+)? ?(V|mV|A|ppm|C|dB|ms|kOhm|errors|plug-ins|dBm|Mbit/s|mm)\b|\d ?%"
 
@@ -398,7 +398,7 @@ def test_the_order_steps_carry_the_decisions_of_january():
     assert "**Use 1080p60, or a Wi-Fi channel outside 7 to 10.**" in README
 
 
-ASKED = {"Row 6": "11.22", "TYPEC2 strike": None, "VCC_IO and +3V3": "11.23", "Antenna": "11.9", "Peaks, SD card": "11.29", "Peaks, radio bus": "11.16", "Supply noise at the radio": "11.34"}
+ASKED = {"Row 6": "11.35", "TYPEC2 strike": None, "VCC_IO and +3V3": "11.23", "Antenna": "11.9", "Peaks, SD card": "11.29", "Peaks, radio bus": "11.16", "Supply noise at the radio": "11.34"}
 
 
 def test_what_lies_with_the_owner_has_a_row_and_is_not_accepted():
