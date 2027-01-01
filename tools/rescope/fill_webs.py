@@ -4,7 +4,9 @@
 
 JLCPCB's least track is 0.09 mm on a multilayer board. Its page has no row for a web in a fill, so the limit is our reading of that row.
 KiCad's min_connection is off in our project. All copper of one net on one layer is taken together: fills, tracks, lands and vias.
-A web is found when the copper falls into more pieces after 0.09 mm is taken off it. Not found: a web beside a second, wider way round.
+The copper is shrunk in steps up to 0.09 mm, and a piece that falls apart from one step to the next has a web there. Not found: a web beside a
+second, wider way round, and a web to a piece of less than 0.001 mm2 after the shrinking, so to any piece that is itself under 0.09 mm wide
+all over and falls away in the same step.
 Zones must be filled.
 """
 import argparse
@@ -50,16 +52,15 @@ def webs(shape, limit=LIMIT):
     for whole in get_parts(shape):
         if whole.area < 5 * LEAST:
             continue
-        sides, done = [], 0
+        before = [whole]
         for width in (.02, .03, .04, .05, .06, .07, .08, limit - ROUND):
-            pieces = sorted((p for p in get_parts(whole.buffer(-width / 2, 16)) if p.area > LEAST), key=lambda p: -p.area)
-            if len(pieces) > 1 + done:
-                fresh = [p for p in pieces[1:] if not any(p.intersects(old) for old in sides)]
-                for p in fresh:
-                    gap = shortest_line(p, pieces[0])
+            pieces = [p for p in get_parts(whole.buffer(-width / 2, 16)) if p.area > LEAST]
+            for old in before:      # what hung together at the width before and does no longer
+                largest, *rest = sorted((p for p in pieces if p.intersects(old)), key=lambda p: -p.area) or [None]
+                for p in rest:
+                    gap = shortest_line(p, largest)
                     out.append((round(width, 4), gap.centroid.coords[0], p.buffer(width / 2, 16)))
-                sides += fresh
-                done = len(pieces) - 1
+            before = pieces
     return sorted(out, key=lambda w: w[0])
 
 
