@@ -175,8 +175,11 @@ def test_r4_06_stays_open_while_a_row_of_section_3_is_not_settled():
     assert set(left) == {"U6 IN, slew when a live cable is plugged in", "U6 IN, slew at unplug and in a short", "Over-current report to the software", "Resistance VBUS to GND, TYPEC2 off", "5 V fed into J1 or the header", "ESD strike on USB1_VBUS, seen by U4", "Live cable pushed into TYPEC2, seen by U4", "USB0/1 data ESD"}
     # Single clamps since h15g: no pin 5, so rows 25 and 26 settle nothing any more, and they stay readable
     assert not re.search(r"^\| 2[56] ACCEPTED", waivers := (ROOT / "docs/WAIVERS.md").read_text(), re.M) and len(re.findall(r"^\| 2[56] NO LONGER APPLIES", waivers, re.M)) == 2
-    # Calculated on the copper of h15f. It passes only with the figures of h15g's own run
-    assert "to be repeated on h15g" in left["USB0/1 data ESD"]
+    # It rests on two assumed values, so it reads as no pass, whatever h15g's own run gives
+    usb = next(" | ".join(r) for r in rows if r[0] == "USB0/1 data ESD")
+    assert left["USB0/1 data ESD"].startswith("**Calculated with assumed values, not proven.**")
+    for words in ("SoC 10 pF", "open contact 0.5 pF", "at 1.0 pF it does not hold", "worst of three edge shapes", "+10 % line capacitance", "until the line next goes low", "not from this part's sheet", "never on a supply", "5.25 V"):
+        assert words in usb, words
     # The clamp on VBUS does not bring the strike under the 6 V of U4. It must not read as a pass
     assert all("Over the 6 V maximum of U4, as it was before" in left[f"{case}, seen by U4"] for case in ("ESD strike on USB1_VBUS", "Live cable pushed into TYPEC2"))
     assert "accepted by the owner" in left["Over-current report to the software"] and "Forbidden" in left["5 V fed into J1 or the header"]

@@ -3676,15 +3676,15 @@
  },
  "land_part.ED11": {
   "value": [
-   "Toshiba DF2B6M4SL on the DFN0603-2 land",
-   "C1973332"
+   "Nexperia PESD5V0R1BSF on the DFN0603-2 land",
+   "C461221"
   ],
   "sense": "equal"
  },
  "land_part.ED12": {
   "value": [
-   "Toshiba DF2B6M4SL on the DFN0603-2 land",
-   "C1973332"
+   "Nexperia PESD5V0R1BSF on the DFN0603-2 land",
+   "C461221"
   ],
   "sense": "equal"
  },
@@ -5295,14 +5295,14 @@
  },
  "body.ED11": {
   "value": [
-   "C1973332",
+   "C461221",
    [
-    0.32,
-    0.62
+    0.3,
+    0.6
    ],
    [
-    0.35,
-    0.65
+    0.325,
+    0.625
    ],
    "0201"
   ],
@@ -5310,14 +5310,14 @@
  },
  "body.ED12": {
   "value": [
-   "C1973332",
+   "C461221",
    [
-    0.32,
-    0.62
+    0.3,
+    0.6
    ],
    [
-    0.35,
-    0.65
+    0.325,
+    0.625
    ],
    "0201"
   ],
@@ -7058,14 +7058,14 @@
  },
  "pins.ED11": {
   "value": [
-   "C1973332",
+   "C461221",
    "f5bf2cd14c7252b1"
   ],
   "sense": "equal"
  },
  "pins.ED12": {
   "value": [
-   "C1973332",
+   "C461221",
    "f5bf2cd14c7252b1"
   ],
   "sense": "equal"
@@ -9762,19 +9762,19 @@
   "value": 0.09,
   "sense": "min"
  },
- "bodies.C1973332.ED11.minimum_gap_mm": {
+ "bodies.C461221.ED11.minimum_gap_mm": {
   "value": 0.2,
   "sense": "min"
  },
- "bodies.C1973332.ED12.minimum_gap_mm": {
+ "bodies.C461221.ED12.minimum_gap_mm": {
   "value": 0.2,
   "sense": "min"
  },
- "bodies.C1973332.ED28.minimum_gap_mm": {
+ "bodies.C461221.ED28.minimum_gap_mm": {
   "value": 0.2,
   "sense": "min"
  },
- "bodies.C1973332.ED29.minimum_gap_mm": {
+ "bodies.C461221.ED29.minimum_gap_mm": {
   "value": 0.2,
   "sense": "min"
  },
@@ -9782,21 +9782,21 @@
   "value": 0.2,
   "sense": "min"
  },
- "lands.Toshiba DF2B6M4SL on the DFN0603-2 land": {
-  "value": "0ae22b8158a4fc64",
+ "lands.Nexperia PESD5V0R1BSF on the DFN0603-2 land": {
+  "value": "c9e9bf930f4ac0bf",
   "sense": "equal"
  },
  "land_part.ED28": {
   "value": [
-   "Toshiba DF2B6M4SL on the DFN0603-2 land",
-   "C1973332"
+   "Nexperia PESD5V0R1BSF on the DFN0603-2 land",
+   "C461221"
   ],
   "sense": "equal"
  },
  "land_part.ED29": {
   "value": [
-   "Toshiba DF2B6M4SL on the DFN0603-2 land",
-   "C1973332"
+   "Nexperia PESD5V0R1BSF on the DFN0603-2 land",
+   "C461221"
   ],
   "sense": "equal"
  },
@@ -9813,14 +9813,14 @@
  },
  "body.ED28": {
   "value": [
-   "C1973332",
+   "C461221",
    [
-    0.32,
-    0.62
+    0.3,
+    0.6
    ],
    [
-    0.35,
-    0.65
+    0.325,
+    0.625
    ],
    "0201"
   ],
@@ -9828,14 +9828,14 @@
  },
  "body.ED29": {
   "value": [
-   "C1973332",
+   "C461221",
    [
-    0.32,
-    0.62
+    0.3,
+    0.6
    ],
    [
-    0.35,
-    0.65
+    0.325,
+    0.625
    ],
    "0201"
   ],
@@ -9858,14 +9858,14 @@
  },
  "pins.ED28": {
   "value": [
-   "C1973332",
+   "C461221",
    "f5bf2cd14c7252b1"
   ],
   "sense": "equal"
  },
  "pins.ED29": {
   "value": [
-   "C1973332",
+   "C461221",
    "f5bf2cd14c7252b1"
   ],
   "sense": "equal"

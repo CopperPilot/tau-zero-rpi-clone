@@ -25,7 +25,7 @@ The best angle is the one of the rule for all 22 placements. TF1 was C114218 the
 
 **C117562** (RClamp0502A, ED11 and ED12 since 29 Dec, both layouts): the best angle is 270 - K, a quarter turn more than C15999 before it. 0.056 mm off, the other three angles 1.33 mm or more. **Seen in the assembly preview** of h14 on 30 Dec: the pin 1 mark on our pad 1, both parts.
 
-**Since h15g C117562 is not on the board.** C1973332 (ED11, ED12, ED28, ED29) and C436349 (ED30) took its place. **Their angles were not seen yet:** `NOT_SEEN` in `tools/jlc_angles.py` refuses both until somebody has looked at the preview. C1973332 may lie either way round, but not a quarter turn off.
+**Since h15g C117562 is not on the board.** C461221 (ED11, ED12, ED28, ED29) and C436349 (ED30) took its place. **Their angles were not seen yet:** `NOT_SEEN` in `tools/jlc_angles.py` refuses both until somebody has looked at the preview. C461221 may lie either way round, but not a quarter turn off.
 
 **C50311081** (Abracon AANI-CH-0070-T, ANT1 since 30 Dec): **half a turn more than the rule**, on both faces (`HALF_TURN`). C17531353 before it had none. 0.046 mm off with pin 1 on pin 1. The land looks the same after half a turn, so only the pad numbers show it: with the old angle the feed is on GND. **Seen in the assembly preview** of layout D on 30 Dec: K 270, CPL 90, the pin 1 mark on our pad 1 at the feed. The bottom is by geometry.
 
