@@ -40,7 +40,7 @@ def test_the_old_limit_of_the_5v_pins_is_in_the_baseline():
 @pytest.mark.parametrize("name, value", [
     ("groups.DDR_CTRL.tolerance_mm", 50.), ("ddr.ck_pn", 2.), ("ddr.dqs_pn", 2.), ("ddr.space_other", 3.), ("ddr.ck_leads_dqs", 0.),
     ("dc_drop.DRAM UD1.B2.available_mV", 36.), ("dc_drop.VCC_DRAM U1.L9.available_mV", 36.), ("reference.max_gap_mm", 5.), ("supply.rail_floor_V", 3.),
-    ("usb.USB1.min_coupling", .01), ("sections.tolerance", .4), ("mlcc.vbat.minimum_uF", .067), ("process.slot_ring_mm", .1), ("process.hole_track_mm", .2), ("process.hole_inner_copper_mm", .2), ("process.hole_hole_mm", .4), ("process.land_land_mm", .1), ("process.mask_track_mm", .05),
+    ("usb.USB1.min_coupling", .01), ("sections.tolerance", .4), ("mlcc.vbat.minimum_uF", .067), ("process.slot_ring_mm", .1), ("process.hole_track_mm", .2), ("process.hole_inner_copper_mm", .2), ("process.hole_hole_mm", .4), ("process.via_part_hole_mm", .1), ("process.land_land_mm", .1), ("process.mask_track_mm", .05),
     ("bodies.C85923.CS13.minimum_gap_mm", .01), ("feedback.SD.limits_V", [1, 9]), ("startup.oscillator.min_ns", 0)])
 def test_a_loosened_limit_is_seen(name, value):
     now = limits.current()
@@ -449,6 +449,22 @@ def test_two_part_holes_need_their_web(copper, process):
         pads = [replace(p, x=place[p.num] + (mm if p.num == "7" else 0.), y=300., kind=kind) if p.ref == "DP40" and p.num in place else p for p in copper.pads]
         return errors(process(replace(copper, pads=pads)), "between the holes")
     assert at(.44) == at(.44, "np_thru_hole") == {"DP40.5, DP40.7"} and not at(.451)
+
+
+@pytest.mark.parametrize("kind", ["thru_hole", "np_thru_hole"])
+@pytest.mark.parametrize("name", HOLES)
+def test_a_via_bore_near_the_hole_of_a_part_fails_on_its_own_net_too(copper, process, name, kind):
+    """1 Jan: a GND via 0.016 mm from the slot HDMI1.20, also GND. No check saw it."""
+    def at(mm):
+        pad, (a, b) = beside(copper, name, mm + .075)
+        via = replace(copper.vias[0], x=(a[0] + b[0]) / 2, y=(a[1] + b[1]) / 2, size=.3, drill=.15, net=pad.net, uuid="planted")
+        pads = [replace(p, kind=kind) if p is pad else p for p in copper.pads]
+        return errors(process(replace(copper, pads=pads, vias=[via])), "bore of a via")
+    assert [where.split(",")[0] for where in at(.19)] == [".".join(name)] and not at(.201)
+
+
+def test_every_via_bore_of_the_board_keeps_off_the_holes_of_parts(copper, process):
+    assert not errors(process(copper), "bore of a via")
 
 
 def test_two_lands_of_different_nets_need_their_gap(copper, process):
