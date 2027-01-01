@@ -9736,6 +9736,10 @@
   "value": 0.45,
   "sense": "min"
  },
+ "process.via_part_hole_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
  "process.land_land_mm": {
   "value": 0.15,
   "sense": "min"

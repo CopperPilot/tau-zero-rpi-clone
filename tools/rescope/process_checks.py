@@ -122,6 +122,13 @@ def parts(board, cfg, fills, margins, res):
                 res.error(f"[requirement] {mm:.4f} mm {what}, JLCPCB asks {limit} mm", where)
 
     judge("between the holes", [(mm, f"{name(holes[i])}, {name(holes[j])}") for mm, i, j in near_pairs([(hole(p), p.drill / 2) for p in holes])], cfg["hole_hole_mm"])
+    # KiCad's hole_to_hole leaves out every slot (drc_test_provider_hole_to_hole.cpp of 10.0: "Slots are generally milled _after_ drilling, so we ignore them").
+    # It does not leave out pairs on one net. Tried with 10.0.4, bores 0.05 mm apart: round holes, plated or not, and vias are found, a plated slot is not.
+    # JLCPCB's page: "Plated slot is made by drill tools."
+    tree, wide = STRtree([Point(v.x, v.y) for v in board.vias]), max((v.drill / 2 for v in board.vias), default=0.)
+    rows = [(hole(p).distance(Point(v.x, v.y)) - (p.drill + v.drill) / 2, f"{name(p)}, via at ({v.x:.3f}, {v.y:.3f})")
+            for p in holes for v in (board.vias[i] for i in tree.query(hole(p), predicate="dwithin", distance=p.drill / 2 + wide + REACH))]
+    judge("between the hole of a part and the bore of a via", sorted(rows), cfg["via_part_hole_mm"])
     for face in FACES:
         smd = [p for p in board.pads if p.kind == "smd" and p.on(face)]
         judge(f"between the lands on {face}", [(mm, f"{name(smd[i])}, {name(smd[j])}") for mm, i, j in near_pairs([land(p) for p in smd]) if smd[i].net != smd[j].net], cfg["land_land_mm"])

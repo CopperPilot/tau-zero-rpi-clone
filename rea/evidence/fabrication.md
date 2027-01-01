@@ -20,6 +20,7 @@
 | Ring of plated part holes and slots | 0.15 mm absolute minimum, 0.20 recommended | 0.20 mm, warning below; error below 0.15 (`process_checks.py`) | **h13** ____________ |
 | Via hole to via hole | 0.2 mm | 0.2 mm | **h13** ____________ |
 | Part hole to part hole | 0.45 mm | 0.45 mm, plated or not (`process_checks.py`) | **h13** ____________ |
+| Via hole to part hole or slot, any net [3] | no row; 0.2 mm is its row for two via holes | 0.2 mm, plated or not (`process_checks.py`) | **h13** ____________ |
 | Via hole to track | 0.2 mm | 0.2 mm | **h13** ____________ |
 | Inner via hole to copper | 0.2 mm | 0.2 mm | **h13** ____________ |
 | Inner part hole to copper [2] | 0.3 mm | 0.3 mm to tracks, vias and fills on In1 to In4 (`process_checks.py`); tracks and fills also in the `.kicad_dru` | **h13** ____________ |
@@ -36,6 +37,8 @@
 [1] A tolerance says how far the made board may differ from the files. No distance on our board can break it, so there is no check.
 
 [2] Words of the [capability page][c], section "Traces", read on 31 Dec 2026, 03:03: "Inner layer PTH pad hole to copper clearance | 0.3mm" and "PTH to Track | 0.28mm | 0.35mm is recommended, minimum 0.28mm".
+
+[3] KiCad's `hole_to_hole` leaves out slots: the source of 10.0 says "Slots are generally milled _after_ drilling, so we ignore them". JLCPCB's page says "Plated slot is made by drill tools." A small trial board with `kicad-cli` 10.0.4 and bores 0.05 mm apart agreed: round part holes, plated or not, and pairs of vias were found, on one net too; a plated slot was not. **Before figures**, board h15f, MD5 1980e4c3, withdrawn: HDMI1.20 0.016 mm, TYPEC2.1 0.112 and 0.129 mm, all GND vias at GND slots.
 
 - We measure from the wall of the hole as drawn, not from its ring. **Not stated by JLCPCB:** whether it means the finished or the drilled hole, whether planes count as copper, and whether slots count as holes. We take planes and slots (HDMI1, TYPEC1, TYPEC2) as included.
 - JLCPCB's [article on plated holes](https://jlcpcb.com/blog/pcb-pth) says "Anti-pad clearance in internal planes should be at least 0.2 mm". That is general advice and less strict. We hold the 0.3 mm.
