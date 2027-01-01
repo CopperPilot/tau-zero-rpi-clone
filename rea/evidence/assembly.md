@@ -50,7 +50,7 @@ The blog figures are advice, not terms of the order.
 > Route all four board edges, no V-cut: copper is 0.3 mm from edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot rails there. Use mouse-bite tabs away from connectors and antenna. Keep mask 1:1.
 
 - "Keep mask 1:1" has nothing to do with the rails: see the mask openings in [fabrication.md](fabrication.md).
-- **Delivery:** "By default, assembled PCBs will be delivered with edge rails attached." Removal on request with the order, for a fee ([edge rails](https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order)). The owner chooses; field and price are not read yet.
+- **Delivery:** "By default, assembled PCBs will be delivered with edge rails attached." Removal on request with the order, for a fee ([edge rails](https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order)). The field is "Depanel boards & edge rail before delivery", default No. Its help text, read on 1 Jan 2027, 08:49: "$1.4 service fee plus $0.3 per panel", one more day, done by hand, no grinding, "a risk of board damage, especially for mouse-bite panels", and for such boards the liability "is limited to a refund of the PCBA cost". The owner chooses, see README, step 5 of the order.
 - JLCPCB has not answered or confirmed any of this. Its panel drawing comes with the order.
 
 ## Fiducials
@@ -61,6 +61,7 @@ Read by the JLCPCB agent on 1 Jan 2027, 08:13 to 08:15, the order form on 30 Dec
 - **With rails from JLCPCB:** "if you select "Panel by JLCPCB" with the Edge Rails, fiducial marks and tooling holes will be added to the Edge Rails by default. Fiducial marks will not be added to each small piece in the panel." ([panels](https://jlcpcb.com/help/article/pcb-panelization)). For "Single PCB", which is ours, where the marks go is not stated by JLCPCB. Its [FAQ](https://jlcpcb.com/help/article/pcb-assembly-faqs) says "No, you don't have to. We'll add fiducial marks for SMT assembly."
 - **Without rails:** the form has one field for both, with the choices "Added by JLCPCB" and "Added by Customer", none without. If the customer's file has none: "to avoid delays, we will help to add or modify them by default" ([terms][t] no. 5). Our board is below the 70 x 70 mm that Standard asks of a single board, so we expect rails in production in any case. "Without rails" can then only mean that they are taken off before delivery. Whether JLCPCB ever refuses such an order is not stated.
 - Whether JLCPCB puts marks on both faces of its rails is not stated. Its [blog](https://jlcpcb.com/blog/fiducial-marks) says that a double-sided assembly must have them on both.
+- Trial quote of h15f, 1 Jan 2027: with "Added by JLCPCB" the form says "The board size is modified to be 75mm*70mm as for Standard PCBA each side should be longer than 70mm and the edge rails should be added."
 - **h13** The two fields on the quote of the release board: ____________
 
 ## Solderability
