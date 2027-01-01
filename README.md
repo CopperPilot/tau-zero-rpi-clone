@@ -126,6 +126,7 @@ TYPEC2, J1 and the header share one budget, 5 V and 3.3 V pins together. It is *
 - **The 3.3 V pins of J1 and the header together: at most 0.17 A** (0.73 W of the budget), in air up to 50 °C. More can overheat the 3.3 V converter. Calculated, not measured.
 - **A short on an accessory can reset the board** while it is busy. No part of the board is overloaded by it, but a write to the SD card may be lost.
 - **A short on a 3.3 V pin of J1 or the header stops the board** (Wi-Fi, SD card and more lose their supply), and a write to the SD card may be lost. It stays that way until you remove the short and pull the power plug. The RESET button does not help. These pins have no current limit of their own.
+- **The signal pins of the 40-pin header and contacts 15, 16 and 17 of J1 have no protection against static discharge.** Apart from the two console pins of the header they go straight to the processor. A spark from your finger or a cable can break the pin or the whole processor. Touch something grounded first, for example a radiator, and touch the metal shell of a socket before the pins.
 - The input is protected against static discharge, not against a surge of more than 1 A, for example from lightning on the mains or a faulty supply.
 - The budget assumes copper losses, and the layout to be ordered meets them by calculation. The least that is left is 7 mV, at 5.1 V at the plug with the full budget on the 5 V pins.
 
@@ -139,6 +140,7 @@ Nothing here is measured. The first two stay as they are, nothing on the board c
 - **Switching the radio off and on again under Linux can be too quick for it.** The maker of the chip wants Wi-Fi and Bluetooth both off for at least 10 ms before one of them comes on again. Our boot script keeps to that at every start of the board. Linux does not, when it restarts Wi-Fi or Bluetooth later. You may notice that Wi-Fi or Bluetooth does not come back, for example after its driver was loaded again. Restart the board. If that does not help, shut Linux down, pull the plug, wait 10 seconds and plug in again.
 
 - **Wi-Fi and Bluetooth are started in the right order only by our own image, started in the normal way from the card or the board's flash.** With another system, a start from a USB stick, the network or an EFI loader, a start by hand, an `extlinux.conf` on the card or changed U-Boot settings, nobody has shown that the radio gets the waiting time it needs. You may notice that Wi-Fi or Bluetooth does not come up.
+- **After a voltage spike from the supply the board can stay off, although the supply is good again.** The input switch U6 turns off at 5.5 to 5.9 V to protect the board. On some boards it comes back only when the supply falls under about 5.0 V, and a good supply does not do that. Nothing is broken. Pull the plug, wait 10 seconds and plug in again. Calculated, not measured.
 - **After unplugging, wait more than 10 seconds before you plug in again.** The clock chip of the radio needs that time without power. After a quick replug Wi-Fi or Bluetooth may not come up.
 
 ### Known limits of USB

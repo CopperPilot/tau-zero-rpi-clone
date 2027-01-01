@@ -323,6 +323,17 @@ Names from the run of `tools/release.py` on h14 (commit 01bd302, board MD5 43e71
 | `[checklist] 09.05` Correlate thermal and RF | open until somebody has a finished board | none | **only after the order**, red |
 | `[checklist] 09.06` Authorize production separately | open until somebody has a finished board | none | **only after the order**, red |
 
+### `review.design`, red
+The check stays red. Its findings come from a language model that reads the schematic: two runs on `h15g_d5` on 1 Jan 2027 gave no P0, and 4 and 3 P1. Every P1 makes the check red, also a wrong one, and no check was changed for it. The release run has its own list, which is judged again.
+
+| P1, as the check prints it | Run | Judgement | State |
+|---|---|---|---|
+| `32.768 kHz sleep clock (Y3) suffers supply droop via RW22 and excessive attenuation via RW9/RW10` | 1 | **Wrong.** AP6212 sheet, PDF p17, "External LPO signal characteristics": 400 to 3300 mV peak to peak. Ours is 2.04 to 2.13 V, and the finding's own worst figure, 1.66 V, is inside too. Its cure, the full 3.3 V, would reach 3.40 V and break the limit | nothing to do |
+| `DP40 GPIO header is completely unprotected and J1 exposes unswitched +3V3 and unclamped GPIOs`; `DP40 40-pin GPIO header lacks ESD protection and exposes unswitched +3V3 shared with boot/radio rails` | 1; 2 | The facts are right. No limit is broken | **with the owner**, TABLES.md section 8 |
+| `U6 (TPS259470A) OVLO threshold sits close to 5.5 V USB-C max with recovery below 5.2 V PSU` | 1 | Partly right: U6 can stay off after a spike. Its cure is wrong, the cut-off would lie over the 6.0 V of U3 and U8 | **with the owner**, TABLES.md section 8 |
+| `U6 2.63 A input cap and U8 5 V buck-boost cannot support all downstream port limits simultaneously`; `Tight +5V/+5V1 current budget: U4+U5+U9 limits sum to 1.75 A typ vs. U8 (2 A) and U6 (2.63 A)` | 1; 2 | The facts are right | decided by the owner on 29 Dec, no. 4: the present power budget stays. README, "Accessory budget" |
+| `USB1_VBUS on TYPEC2 has only 100 nF bulk capacitance (1,200x below USB 2.0 120 uF minimum)` | 2 | The facts are right | decided by the owner on 29 Dec, no. 3, at the size calculated then. The larger figures of row 6 are with him |
+
 - **The seven `[checklist]` rows are accepted by nobody.** They stand here because no work before the order can close them.
 - **One more name of that line, `pdn-impedance`, is not covered:** it stands for all supplies of the SoC. Q1 of 1 Jan covers VDD_CPU, VDD_SYS, +1V35 and +1V8, Q5 of 30 Dec AVCC. VCC_IO was in no question to the owner; it is calculated to hold at the assumed speed of the regulators only.
 - **No check is red because of Q4, Q5 alone, Q6, Q11 and Q14.** They are rows of TABLES.md.

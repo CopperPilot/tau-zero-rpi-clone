@@ -146,6 +146,8 @@ With a wire, touch **TP13** (back, KiCad 125.92, 108.97) to the GND pad **TP10**
 **Never tie PWRON to GND for good, here or at J1.18.** Held low for over 6 s, the PMIC switches off and does not start again by itself (REG1BH default 06H, REG1EH default 80H, X p16, p23-24).
 A board that needs this touch does not pass 11.18. It can still be used: the owner accepts one touch at each plug-in.
 
+**+5V (TP2) at 0 V with a good voltage at TYPEC1_VBUS, on a board that ran before:** U6 has probably cut off after a voltage spike over 5.52 to 5.89 V. It comes back only when the supply falls under 5.02 to 5.37 V, by its thresholds. Measure R48 (EF_OVLO, 1.076 to 1.223 V is the range in which it stays as it is), write down the supply voltage, pull the plug, wait 10 s, plug in again. If TP2 is still at 0 V, it is another fault: stop. Calculated, TABLES.md section 3.
+
 Idle current with SPL not running should be a few tens of mA. A hot AXP313A, U6 or U3 is a stop.
 
 **Scope VDD_CPU and VDD_SYS**, because X-Powers publishes no largest output capacitance and VDD_CPU has 52 uF and VDD_SYS 78 uF nominal (C53 and C54 included). AC coupling off, 20 MHz bandwidth, ground spring, at the largest capacitor of each rail next to the SoC (C54 for VDD_SYS; C53 or CP7 for VDD_CPU, see the placement):
