@@ -183,6 +183,15 @@ def test_a_new_clamp_has_no_angle_until_the_preview_was_seen(ref, code, tmp_path
     assert not cpl.exists()
 
 
+@pytest.mark.parametrize("code", ["C43716014", "C17531353"])
+def test_another_antenna_has_no_angle(code, tmp_path):
+    """The written fallback and the antenna before it. ANT1's land looks the same after half a turn, and then the feed is on GND."""
+    for face in ("Top", "Bottom"):
+        for kicad in (0, 90, 180, 270):
+            assert all("not proven" in (said or "") for said in refusals(tmp_path, "ANT1", face, code, kicad)), (face, kicad)
+    assert jlc_angles.cpl_angle(270, "Top", "C50311081", "ANT1") == 90
+
+
 NEW = "C99999999"  # no such part on the board
 
 
@@ -297,19 +306,20 @@ def test_parts_without_a_drawing_are_in_the_look_after_the_order():
 
 
 def test_what_was_seen_is_what_the_record_of_the_preview_says():
-    """docs/fab/preview-h15f-trial.md, 1 Jan 2027, by reference. ANT1 was not placed there; it was seen on 30 Dec 2026. TF1 has no picture."""
+    """docs/fab/preview-h15f-trial.md, 1 Jan 2027, by reference. ANT1 came with a second upload. TF1 has no picture."""
     import re
 
     text = (jp.ROOT / "docs/fab/preview-h15f-trial.md").read_text()
     names = jp.pin_names(PCB.with_suffix(".kicad_sch"))
     row = lambda start: set(re.findall(r"\b[A-Z]+[0-9]+\b", next(line for line in text.splitlines() if line.startswith("| " + start)).split("|")[2].split(":")[0]))  # noqa: E731
     marked = {names[ref][2] for ref in row("JLCPCB's own mark agrees") - {"ED11", "ED12"}}  # other codes on h15f
+    later = {names[ref][2] for ref in row("**Seen in a second upload") & names.keys()}
     oneway = {names[ref][2] for ref in row("No single pin 1 mark")}
-    assert len(marked) == 22 and len(oneway) == 2
+    assert len(marked) == 22 and len(oneway) == 2 and later == {"C50311081"}
     by = lambda how: {code for code, (kind, date, _) in jlc_angles.SEEN.items() if kind == how and date == "1 Jan 2027"}  # noqa: E731
-    assert by("mark") == marked and by("one way") == oneway
+    assert by("mark") == marked | later and by("one way") == oneway
     assert by("equal ends") == {names[ref][2] for ref in ("ED20", "ED8", "DP40")}
-    assert {code: value[:2] for code, value in jlc_angles.SEEN.items() if value[1] != "1 Jan 2027"} == {"C50311081": ("mark", "30 Dec 2026")}
+    assert all(date == "1 Jan 2027" for _, date, _ in jlc_angles.SEEN.values())
 
 
 def test_only_the_supply_clamp_has_a_direction():
