@@ -80,7 +80,8 @@ def sockets():
     words = lambda name, ink: {**planted()["texts"][0], "text": name, "ink": [ink]}
     return {"outline": [box(0, 0, 40, 20)], "j1": {},
             "bodies": [{"ref": "TYPEC1", "face": "F", "drawn": [], "yard": [box(10, 0, 19, 7)]}, {"ref": "TYPEC2", "face": "F", "drawn": [], "yard": [box(24, 0, 33, 7)]}],
-            "openings": [{"pad": "H1.", "face": "F", "ink": [box(3, 2, 5, 4)]}, {"pad": "TYPEC1.1", "face": "F", "ink": [box(10, 6, 11, 7)]}],
+            "openings": [*({"pad": f"{ref}.", "face": "F", "ink": [box(x, y, x + 2, y + 2)]} for ref, x, y in (("H1", 3, 2), ("H2", 36, 2), ("H3", 3, 16), ("H4", 36, 16))),
+                         {"pad": "TYPEC1.1", "face": "F", "ink": [box(10, 6, 11, 7)]}],
             "texts": [words("PWR", box(11, 7.5, 14, 8.5)), words("USB", box(25, 7.5, 28, 8.5))]}
 
 
@@ -115,3 +116,11 @@ def test_a_missing_socket_fails():
     seen = sockets()
     seen["bodies"] = seen["bodies"][1:]
     assert ("PWR", "distance to TYPEC1") in wrong(seen)
+
+
+@pytest.mark.parametrize("gone", [["H1"], ["H4"], ["H1", "H2", "H3", "H4"]])
+def test_a_mounting_hole_that_is_not_found_fails(gone):
+    """Without the hole there is no distance, and that is no pass."""
+    seen = sockets()
+    seen["openings"] = [p for p in seen["openings"] if p["pad"].split(".")[0] not in gone]
+    assert wrong(seen) == {("PWR", "distance to a mounting hole"), ("USB", "distance to a mounting hole")}

@@ -27,6 +27,7 @@ HEIGHT, LINE = 1.0, 0.15        # mm: JLCPCB's least height and line of a text o
 INK = 0.15                      # mm from the ink to a pad's opening, JLCPCB
 NEAR = 3.0                      # mm, our own choice
 SOCKETS = {"PWR": "TYPEC1", "USB": "TYPEC2"}
+HOLES = {"H1", "H2", "H3", "H4"}
 SCREW = 3.0                     # mm from the centre of a mounting hole: a washer for M2.5 is 6 mm wide. Our own choice
 
 READER = r"""
@@ -158,9 +159,10 @@ def judge_sockets(seen):
         other = min((shape.distance(s) for name, (_, s) in parts.items() if name != ref), default=float("inf"))
         rows.append((mark, f"distance to {ref}", f"at most {NEAR} mm, and under half of the way to the other socket", f"{far:.2f} mm, other socket {other:.2f} mm", far <= NEAR and far < other / 2))
         rows.append((mark, "on the socket's face", "yes", text["face"], ref in parts and text["face"] == parts[ref][0]))
-        holes = [(area(p["ink"]).centroid.distance(shape), p["pad"].split(".")[0]) for p in seen["openings"] if p["pad"].startswith("H") and p["pad"].split(".")[0][1:].isdigit() and p["ink"]]
-        gap, hole = min(holes, default=(float("inf"), "no hole"))
-        rows.append((mark, "distance to a mounting hole", f"at least {SCREW} mm from its centre", f"{gap:.2f} mm, {hole}", gap >= SCREW - 1e-6))
+        holes = [(area(p["ink"]).centroid.distance(shape), p["pad"].split(".")[0]) for p in seen["openings"] if p["pad"].split(".")[0] in HOLES and p["ink"]]
+        lost = sorted(HOLES - {ref for _, ref in holes})
+        gap, hole = min(holes, default=(0., "none"))
+        rows.append((mark, "distance to a mounting hole", f"at least {SCREW} mm from its centre", f"not found: {', '.join(lost)}" if lost else f"{gap:.2f} mm, {hole}", not lost and gap >= SCREW - 1e-6))
     return rows
 
 
