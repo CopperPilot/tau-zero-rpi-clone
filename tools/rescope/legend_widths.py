@@ -30,7 +30,7 @@ SHAPES = ("line", "circle", "arc", "poly", "rect", "curve")
 # Two equal ends by the maker's sheet: jlc_preview.SYMMETRIC, and these, which the preview still lists to be looked at
 NO_DIRECTION = {**SYMMETRIC,
                 "C970028": "bidirectional clamp, drawn so between pins 1 and 2: TechPublic TPESD0P2RF-02LS p1",
-                "C2905641": "bidirectional clamp, '1-Line Bi-directional TVS Diode': Amazing Microelectronic AZ5825-01F p1"}
+                "C2905641": "bidirectional clamp, '1-Line Bi-directional TVS Diode': TECH PUBLIC AZ5825-01F p1"}
 ELSEWHERE = {"J1"}          # its mark is held by j1_marks.py
 
 
