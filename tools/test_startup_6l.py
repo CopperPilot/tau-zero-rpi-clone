@@ -51,10 +51,10 @@ def test_usb_hot_plug(spice):
     step = sim.droop(spice, "1 m cable", 2e-6, load="step")[0]
     assert step == pytest.approx(.2, abs=.03)     # the plot of TI, TPS63802 p25
     for lag in (2e-6, 4e-6):
-        assert sim.droop(spice, "1 m cable", lag)[0] > 1.6 and sim.droop(spice, "plugged in directly", lag)[0] > 2.6
+        assert sim.droop(spice, "1 m cable", lag)[0] > 1.3 and sim.droop(spice, "plugged in directly", lag)[0] > 2.2
         for at_port in (False, True):
             assert sim.droop(spice, "1 m cable", lag, bulk_uF=120, at_port=at_port)[0] <= .33
-            assert sim.droop(spice, "plugged in directly", lag, bulk_uF=120, at_port=at_port)[0] > .9
+            assert sim.droop(spice, "plugged in directly", lag, bulk_uF=120, at_port=at_port)[0] > .8
 
 
 def test_the_hot_plug_dip_is_not_worse_than_the_owner_accepted(spice):
@@ -64,7 +64,7 @@ def test_the_hot_plug_dip_is_not_worse_than_the_owner_accepted(spice):
     volt, us = (float(re.search(rf"at most \*\*([\d.]+) {unit}\*\*", row)[1]) for unit in ("V", "us"))
     assert (volt, us) == sim.ACCEPTED_DROOP == (2.8, 30.)
     got = {(cable, lag): sim.droop(spice, cable, lag) for cable in sim.CABLE for lag in sim.LAGS}
-    assert not sim.hot_plug_faults(got) and max(d for d, _ in got.values()) > 2.7 and max(t for _, t in got.values()) > 29     # the limit is the size, not more
+    assert not sim.hot_plug_faults(got) and max(d for d, *_ in got.values()) < 2.5 and max(t for _, t, *_ in got.values()) < 25     # smaller than accepted since 1 Jan 2027
     schematic = Design(ROOT / f"hardware/{STEM}.kicad_sch")
     assert {(schematic.code[c], schematic.net[f"{c}.1"]) for c in ("C46", "C47", "C49")} == {("C86295", "+5V1")}
 
@@ -77,10 +77,12 @@ def test_a_worse_dip_fails(row, fails):
 def test_the_script_ends_with_an_error_when_the_dip_is_worse(spice, monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["startup_sim.py"])
     monkeypatch.setattr(sim, "CASES", {})
+    monkeypatch.setattr(sim, "SPREAD", sim.SPREAD[:1] + sim.SPREAD[6:7])
+    monkeypatch.setattr(sim, "WIND", (1.,))
     monkeypatch.setattr(sim, "sweep", lambda s: [START | dict(corner=dict(caps=c)) for c in ("nominal", "low")])
     sim.main()
-    monkeypatch.setattr(sim, "ACCEPTED_DROOP", (2.7, 30.))
-    with pytest.raises(SystemExit, match="plugged in directly.*Accepted are 2.7 V"):
+    monkeypatch.setattr(sim, "ACCEPTED_DROOP", (2.3, 30.))
+    with pytest.raises(SystemExit, match="plugged in directly.*Accepted are 2.3 V"):
         sim.main()
 
 
@@ -160,3 +162,27 @@ def test_the_start_with_the_larger_c54(spice):
     d = spice.run(sim.deck(**dict(sim.LOW, pmic_ms=6, rail_ms=.05)), ("time", "five"))
     up = next(t for t, v in zip(d["time"], d["five"]) if v > .93 * 4.845)
     assert min(v for t, v in zip(d["time"], d["five"]) if t > up) > 4.4
+
+
+def test_overshoot_after_hot_plug(spice):
+    worst = dict(lag=2e-6, c=sim.FIVE1, volt=5.2, top=3.5, ron=.028)
+    free, wound = (sim.droop(spice, "plugged in directly", wind=w, **worst) for w in (1., 2.))
+    early, late = (sim.droop(spice, "plugged in directly", cutoff=(5.5, d), **worst) for d in (1e-7, 1e-6))
+    assert sim.RECOMMENDED < free[2] < sim.ABSOLUTE < wound[2] and free[3] > 0
+    assert free[0] == early[0] and 5.5 <= early[2] < late[2] < free[2]
+
+
+def test_the_integral_part_stops_at_the_current_limit(spice):
+    """It ran up without a bound until 1 Jan 2027, and +5V1 rang for more than 100 us."""
+    got, unbounded = (sim.droop(spice, "plugged in directly", 4e-6, c=sim.FIVE1, volt=5.2, top=2.1, ron=.028, **k) for k in ({}, dict(wind=1e9)))
+    assert got[1] < 30 and got[2] < sim.ABSOLUTE
+    assert unbounded[2] > 6.3 and unbounded[3] > 100
+
+
+def test_the_control_follows_the_steps_of_ti(spice):
+    """TPS63802 p25, figures 10-24 and 10-25: 0.1 to 1 A and back at 3.3 V out. Dip 0.19 to 0.20 V, back in about 25 to 30 us, no rebound."""
+    at = dict(c=sim.TUNED, volt=3.3, top=3.5, level=.02, **sim.CONTROL["as TI's step"])
+    dip, back, peak, _ = sim.droop(spice, "1 m cable", load="step", **at)
+    assert dip == pytest.approx(.2, abs=.03) and 20 < back < 40 and peak < 3.31
+    under, _, rise, _ = sim.droop(spice, "1 m cable", load="release", **at)
+    assert rise - 3.3 == pytest.approx(.2, abs=.03) and under < .03

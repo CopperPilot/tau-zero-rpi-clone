@@ -141,35 +141,43 @@ Rdev usb 0 1k"""
 
 # Owner decision 3 of 29 Dec, docs/fab/electrical/TABLES.md section 8 row 6: dip of +5V1 in V, time in us that it is over 330 mV. Anything worse is a new question
 ACCEPTED_DROOP = (2.8, 30.)
+CUTOFF = 5.9     # V, highest threshold of U8's overvoltage protection (TPS63802 8.5; typical 5.7, least 5.5). No reaction time is published
+RECOMMENDED, ABSOLUTE = 5.5, 6.0       # V at VIN and VOUT of U4, U5, U9 (TPS22950 7.3, 7.1). VOUT of U8: 6 V absolute too (TPS63802 8.1)
 CABLE = {"plugged in directly": (.06, 20e-9), "1 m cable": (.524, 1e-6)}
 
 
 # Farad left at 5 V, least: tolerance, -15 % X5R, -5 % age, the maker's small-signal curve at bias. C46, C47, C49 (CL10A226MP8NUNE) 8.2 uF together;
-# C50, CC7, CU4 (CL05A106MP5NUNC) 1.03 uF each. CP27 100 nF: 24 nF, no curve of its maker at hand, taken is a Samsung 0201 of the same value. RC: 2.2 uF C307418.
+# C50, CC7, CU4 (CL05A106MP5NUNC) 1.03 uF each. CP27 100 nF: 24 nF, no curve of its maker at hand, taken is a Samsung 0201 of the same value.
 FIVE1, FIVE1_TYPICAL, CP27, TUNED = 11.3e-6, 19e-6, .024e-6, 8.2e-6     # TUNED: the response of U8 was set to TI's plot with this value and stays as it is
-RC_PORT = dict(farad=.40e-6, ohm=1.5)
 
 
-def droop(spice, cable, lag=4e-6, bulk_uF=0, esr=.035, at_port=False, load="usb", c=FIVE1, volt=4.95, top=2.6, ron=.034, rc=None):
-    """The test load of USB 2.0 7.2.4.1 on TYPEC2 while VBUS is already on. Returns (dip of +5V1 in V, time in us that it is over 330 mV).
-    U4 passes everything for 5 us (typical, no maximum published) and holds its highest limit then. load="step": U8 alone, 0.1 to 1 A.
-    top: most that U8 gives, estimated. ron: U4. rc: {farad, ohm} from USB1_VBUS to GND."""
-    idle = .061 if load == "usb" else .1
-    damper = f"Rq u q {rc['ohm']}\nCq q 0 {rc['farad']} ic={volt}" if rc else ""
+def droop(spice, cable, lag=4e-6, bulk_uF=0, esr=.035, at_port=False, load="usb", c=FIVE1, volt=4.95, top=2.6, ron=.034, level=.33, cutoff=None, wind=1., ti=None, weaker=1.):
+    """The test load of USB 2.0 7.2.4.1 on TYPEC2 while VBUS is already on. Returns (dip of +5V1 in V, time in us that it is over 330 mV,
+    highest +5V1 in V, time in us that it is over RECOMMENDED).
+    U4 passes everything for 5 us (typical, no maximum published) and holds its highest limit then. load="step": U8 alone, 0.1 to 1 A, "release": back. level: the time is counted under volt - level.
+    top: most that U8 gives; TI's typical curve for 5 V out (TPS63802 figure 10-2) has 3.4 to 3.5 A at 5.0 V in and 4 A at 5.5 V. 4.6: with the boost limit at 5.75 A instead of 5. ron: U4.
+    ti, weaker: integral time in s (4 lags if not given) and a factor on the gain.
+    wind: how far the integral part can run up, in units of top. 1: it stops at the current limit. TI does not publish it.
+    cutoff: (V, s) of U8's overvoltage protection. TI gives 5.5 to 5.9 V and no reaction time, so the time is assumed. None: no protection."""
+    idle = dict(usb=.061, step=.1, release=1.)[load]
     ohm, henry = CABLE[cable]
     bulk = f"Rb {'u' if at_port else 'e'} b {esr}\nCb b 0 {bulk_uF * 1e-6} ic={volt}" if bulk_uF else ""
     device = (f"Bd u x I=v(s)*(v(u)-v(x))/0.001\nRx x y {ohm}\nLx y d {henry} ic=0\nCd d 0 10u ic=0\nRd d 0 44\nRo x 0 1meg"
-              if load == "usb" else "Bd e 0 I=v(s)*0.9")
-    gain = TUNED / lag
+              if load == "usb" else f"Bd e 0 I={'-' if load == 'release' else ''}v(s)*0.9")
+    gain = TUNED / lag * weaker
+    stop, watch = "1", ""
+    if cutoff:      # a matched line gives half of +5V1, later by the reaction time
+        stop, watch = f"(2*v(o2)>{cutoff[0]}?0:1)", f"Bo o0 0 V=v(e)\nRo1 o0 o1 1k\nTo o1 0 o2 0 z0=1k td={cutoff[1]}\nRo2 o2 0 1k"
     d = spice.run(f"""* droop of +5V1
-* U8: proportional and integral part, one lag, 2.6 A at most
-Bi 0 i I=(v(ic)<{top} || v(e)>{volt})?{gain / (4 * lag)}*({volt}-v(e))*1e-3:0
+* U8: proportional and integral part, one lag, a highest current
+Bi 0 i I=((v(i)>={wind * top} && v(e)<{volt}) || (v(i)<=0 && v(e)>{volt}))?0:{gain / (ti or 4 * lag)}*({volt}-v(e))*1e-3
 Ci i 0 1m ic={idle}
 Ri i 0 1g
 Bc 0 ic I=min({top},max(0,v(i)+({volt}-v(e))*{gain}))
 Rc ic 0 1
 Cl ic 0 {lag / 2} ic={idle}
-B8 0 e I=v(ic)
+B8 0 e I=v(ic)*{stop}
+{watch}
 C8 e 0 {c} ic={volt}
 Bb e 0 I={idle}
 {bulk}
@@ -179,18 +187,18 @@ Cu u 0 {CP27} ic={volt}
 Ru u 0 1meg
 Vs s 0 pwl(0 0 0.02m 0 0.02001m 1)
 {device}
-{damper}
 .options reltol=1e-3 method=gear
 .tran 0.02u 0.4m 0 0.02u uic
 .end""", ("time", "e"))
     rows = [(t, v) for t, v in zip(d["time"], d["e"]) if t > 19e-6]
-    return round(volt - min(v for t, v in rows), 2), round(1e6 * sum(b[0] - a[0] for a, b in zip(rows, rows[1:]) if a[1] < volt - .33), 1)
+    return round(volt - min(v for t, v in rows), 2), round(1e6 * sum(b[0] - a[0] for a, b in zip(rows, rows[1:]) if a[1] < volt - level), 1), \
+        round(max(v for t, v in rows), 2), round(1e6 * sum(b[0] - a[0] for a, b in zip(rows, rows[1:]) if a[1] > RECOMMENDED), 1)
 
 
 def hot_plug_faults(rows):
     """The cases that are worse than the owner accepted. rows: {name: (dip, time)}."""
     return [f"{name}: dip {dip} V, {us} us over 330 mV. Accepted are {ACCEPTED_DROOP[0]} V and {ACCEPTED_DROOP[1]:.0f} us"
-            for name, (dip, us) in rows.items() if not (dip <= ACCEPTED_DROOP[0] and us <= ACCEPTED_DROOP[1])]
+            for name, (dip, us, *_) in rows.items() if not (dip <= ACCEPTED_DROOP[0] and us <= ACCEPTED_DROOP[1])]
 
 
 def analyse(d, start=0.0, floor_from=None):
@@ -274,8 +282,13 @@ def start_faults(rows):
 
 
 LAGS = 2e-6, 4e-6
-SPREAD = [dict(c=c, volt=volt, top=top, ron=ron) for c in (FIVE1, FIVE1_TYPICAL) for volt in (4.95, 5.2) for top in (2.1, 2.6) for ron in (.028, .034)]     # ron: .034 typical at 25 C, .028 assumed for a cold or good part
-DROOP = {"as it is": {}, "2.2 uF and 1.5 Ohm behind U4": dict(rc=RC_PORT), "120 uF, 35 mOhm on +5V1": dict(bulk_uF=120), "120 uF, 35 mOhm behind U4": dict(bulk_uF=120, at_port=True)}
+# U8's control. TI publishes neither its gain nor its time constants. TPS63802 figures 10-24 and 10-25 (forced PWM, 3.3 V out, 0.1 to 1 A): 0.19 to 0.20 V, back in about
+# 25 to 30 us, no rebound; "as TI's step" follows them. Figures 10-21 to 10-23 (MODE low, as on the board) dip 0.11 to 0.14 V, which would be a stronger control.
+# "weaker": the divider passes 3.3/5 of an error at 5 V out.
+CONTROL = {"lag 2 us": dict(lag=2e-6), "lag 4 us": dict(lag=4e-6), "as TI's step": dict(lag=2e-6, ti=14e-6), "as TI's step, weaker": dict(lag=2e-6, ti=14e-6, weaker=.66)}
+WIND = 1., 1.5, 2.       # assumed: TI names no bound for the integral part
+SPREAD = [dict(c=c, volt=volt, top=top, ron=ron) for c in (FIVE1, FIVE1_TYPICAL) for volt in (4.95, 5.2) for top in (2.1, 3.5, 4.6) for ron in (.028, .034)]     # ron: .034 typical at 25 C, .028 assumed for a cold or good part
+DROOP = {"as it is": {}, "120 uF, 35 mOhm on +5V1": dict(bulk_uF=120), "120 uF, 35 mOhm behind U4": dict(bulk_uF=120, at_port=True)}
 
 
 def solve(spice, name):
@@ -311,11 +324,17 @@ def main():
     built = {}
     for cable in CABLE:
         for name, kw in DROOP.items():
-            got = [droop(spice, cable, lag, **kw, **x) for lag in LAGS for x in (SPREAD if "120" not in name else [{}])]
-            volts, times = zip(*got)
+            got = [droop(spice, cable, **control, **kw, **x) for control in CONTROL.values() for x in (SPREAD if "120" not in name else [{}])]
+            volts, times, peaks, highs = zip(*got)
             if not kw:
                 built[f"USB hot-plug, {cable}"] = max(volts), max(times)
             print(f"USB hot-plug, {cable}, {name}: dip {min(volts)} to {max(volts)} V, over 330 mV for {min(times)} to {max(times)} us")
+            print(f"  after it +5V1 rises to {min(peaks)} to {max(peaks)} V without U8's overvoltage protection, over {RECOMMENDED} V for {min(highs)} to {max(highs)} us")
+        for wind in WIND:
+            for cutoff in (None, (CUTOFF, 1e-6)):
+                peaks = [droop(spice, cable, cutoff=cutoff, wind=wind, **control, **x)[2] for control in CONTROL.values() for x in SPREAD if x["volt"] == 5.2 and x["ron"] == .028]
+                print(f"USB hot-plug, {cable}, as it is, integral part up to {wind:g} times the limit (assumed), "
+                      f"{f'U8 stops 1 us (assumed) after {CUTOFF} V' if cutoff else 'without the overvoltage protection'}: up to {max(peaks)} V. Absolute maximum {ABSOLUTE} V. Not provable, no pass")
     rows = sweep(spice)
     for name in SWEEP["caps"]:
         some = [r for r in rows if r["corner"]["caps"] == name and r["dip"] is not None]
