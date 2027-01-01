@@ -1,0 +1,127 @@
+"""Is the board worse than the figures that the owner accepted on 1 Jan 2027? docs/BRIEF.md, "Owner decisions, 1 Jan", A and B: questions 2, 4 and 5.
+
+    PYTHONPATH=<rea-hardware>/src python3 tools/rescope/owner_bounds.py BOARD.kicad_pcb DDR_DIR SERIAL_DIR
+
+"The final board may not be worse." The bounds are the figures of docs/fab/OWNER-LETTER-3.md, compared at the rounding of the letter. They are no limits of the
+design and turn no check green: the gates and sd_plane.py stay red. This check is red by itself when one figure is worse, missing or of another board. A worse figure
+is a question to the owner, never a new bound here. DDR_DIR is the directory of ddr_gate.sh, SERIAL_DIR that of serial_timing/run.sh, both of this board.
+"""
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+import sys
+
+from rea_hardware import routing
+
+if __package__:
+    from . import ddr_margins, sd_plane
+else:
+    import ddr_margins
+    import sd_plane
+
+FAR = .635                                                 # mm from a memory via to a GND via: our limit
+# {figure: (question, bound, decimals in the letter, +1: more is worse, -1: less is worse)}
+BOUNDS = {
+    "signal vias of the memory without a GND via within 0.635 mm": ("Q2", 50, 0, 1),
+    "farthest of them, mm": ("Q2", 2.27, 2, 1),
+    "time left, write, ps": ("Q2", 133, 0, -1),
+    "time left, read, ps": ("Q2", 92, 0, -1),
+    "time left, commands, ps": ("Q2", 603, 0, -1),
+    **{f"{line}, {what}": ("Q4", most, n, 1) for line, total in (("SD D0", 4.94), ("SD D1", 5.17)) for what, most, n in (
+        ("slots apart from its own vias", 10, 0), ("longest gap, mm", .43, 2), ("all gaps, mm", total, 2), ("slots without GND on the other layer, mm", 0, 2))},
+    "SD card, set-up, ns": ("Q4", 6.25, 2, -1),
+    "SDIO D2, longest gap, mm": ("Q5", 1.87, 2, 1),
+    "SDIO D2, all gaps, mm": ("Q5", 6.37, 2, 1),
+    "radio, set-up, ns": ("Q5", 6., 2, -1),          # the letter gives no figure, it says "inside the limit": CYW43438 p82
+    "radio, peak at 35 ohm, V": ("Q5", .30, 2, 1),
+    "radio, peak at 25 ohm, V": ("Q5", .61, 2, 1),
+}
+WORST = re.compile(r"^WORST .*?: set-up (-?[\d.]+) .*far end 35 ohm \S+ .*? / (-?[\d.]+) .*?, 25 ohm \S+ .*? / (-?[\d.]+) ", re.M)
+
+
+def vias(board):
+    ground = [(v.x, v.y) for v in board.vias if v.net == "GND"]
+    far = [min((math.dist((v.x, v.y), g) for g in ground), default=math.inf) for v in board.vias if v.net.split("/")[-1].startswith("DDR_") and "VREF" not in v.net]
+    first, second = list(BOUNDS)[:2]
+    return {first: sum(mm > FAR + 1e-6 for mm in far), second: max(far)} if far else {}
+
+
+def planes(found):
+    """found: what sd_plane.measure() gives"""
+    out = {}
+    for line in ("SD D0", "SD D1", "SDIO D2"):
+        total, gaps = found.get(line, (0, []))
+        if not total:
+            continue
+        out |= {f"{line}, longest gap, mm": max((g.mm for g in gaps), default=0.), f"{line}, all gaps, mm": sum(g.mm for g in gaps)}
+        if line != "SDIO D2":
+            slots = [g for g in gaps if not g.own_via and g.mm > sd_plane.READ]
+            out |= {f"{line}, slots apart from its own vias": len(slots), f"{line}, slots without GND on the other layer, mm": sum(g.both for g in slots)}
+    return out
+
+
+def memory(folder, md5):
+    """Least time left of write, read and commands, both bounds of the return current. Nothing if a case is missing or the files are of another board."""
+    mark = folder / "board.md5"
+    if not mark.is_file() or mark.read_text().strip() != md5:
+        return {}
+    least = {}
+    for ret in ddr_margins.RETURNS:
+        for group, kind in ddr_margins.WANTED:
+            name, ours, need = ddr_margins.JUDGED[kind]
+            try:
+                cases = [r for r in json.loads((folder / f"ddr-{ret}-{name}.json").read_text()) if (r["group"], r["kind"]) == (group, kind) and ours(r["c"])]
+            except (OSError, ValueError):
+                cases = []
+            whole = not need - {ddr_margins.corner(r) for r in cases} and all(n in r["rows"] for r in cases for n in ddr_margins.NETS[group, kind])
+            ps = ddr_margins.worst(cases)[0] if whole else None
+            least.setdefault(kind, []).append(-math.inf if ps is None else ps)
+    return {f"time left, {name}, ps": min(least[kind]) for name, kind in (("write", "write"), ("read", "read"), ("commands", "command")) if math.isfinite(min(least[kind]))}
+
+
+def serial(folder, md5):
+    """The WORST lines of SD.txt and WL.txt, resistors at 1 and 3 %, crosstalk included"""
+    out = {}
+    for port, name in (("SD", "SD card"), ("WL", "radio")):
+        try:
+            text = (folder / f"{port}.txt").read_text()
+        except OSError:
+            continue
+        rows = [tuple(map(float, m.groups())) for m in WORST.finditer(text)]
+        if md5 not in text.partition("\n")[0] or len(rows) != 2:
+            continue
+        out[f"{name}, set-up, ns"] = min(r[0] for r in rows)
+        if port == "WL":
+            out |= {"radio, peak at 35 ohm, V": max(r[1] for r in rows), "radio, peak at 25 ohm, V": max(r[2] for r in rows)}
+    return out
+
+
+def judge(found):
+    """[(figure, question, measured or None, bound, decimals, worse)]"""
+    out = []
+    for name, (question, bound, digits, sign) in BOUNDS.items():
+        value = found.get(name)
+        bad = value is None or not math.isfinite(value) or sign * (round(value, digits) - bound) > 10. ** -(digits + 3)
+        out.append((name, question, value, bound, digits, bad))
+    return out
+
+
+def main():
+    if len(sys.argv) != 4:
+        sys.exit(__doc__)
+    pcb, ddr, lines = map(Path, sys.argv[1:])
+    md5 = hashlib.md5(pcb.read_bytes()).hexdigest()
+    board = routing.load(pcb, pcb.with_suffix(".kicad_pro"))
+    rows = judge(vias(board) | planes(sd_plane.measure(board, routing.filled_zones(pcb))) | memory(ddr, md5) | serial(lines, md5))
+    for name, question, value, bound, digits, bad in rows:
+        print(f"{'WORSE' if bad else 'ok':6}{question} {name}: {'no figure of this board' if value is None else f'{value:.{digits}f}'}, accepted {bound:.{digits}f}")
+    worse = [r[0] for r in rows if r[-1]]
+    print("Accepted by the owner, not proven. No figure here is a pass of the point itself.")
+    print(f"OWNER BOUNDS {'FAIL: ' + '; '.join(worse) if worse else 'kept'}, board md5 {md5}")
+    return bool(worse)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

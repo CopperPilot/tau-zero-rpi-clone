@@ -12,7 +12,7 @@ board=$1; out=$2
 [ -f "${board%.kicad_pcb}.kicad_pro" ] || fail "no .kicad_pro beside $board"
 mkdir "$out" 2>/dev/null || fail "$out exists or cannot be made. It must be new: ddrset.py keeps an old result as it is"
 md5=$(md5sum < "$board" | cut -d' ' -f1)
-echo "Board $board, md5 $md5"
+echo "Board $board, md5 $md5"; echo "$md5" > "$out/board.md5"
 for ret in capacitors planes; do
   for set in chosen odt08; do
     file=$out/ddr-$ret-$set.json

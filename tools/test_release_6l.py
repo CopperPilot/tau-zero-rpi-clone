@@ -271,7 +271,8 @@ def test_the_calculations_fail_on_a_broken_run_and_on_another_board(rel, monkeyp
     page = rel.root / "docs/fab/electrical/TABLES.md"
     page.parent.mkdir(parents=True)
     page.write_text("### 5d. Heat\n" + "".join(f"| {h} |\n" for h in r.COOLING) + "| row |\n- line\n### 5e. x\n")
-    said = {"ddr_gate.sh": f"md5 {mark}\nDDR GATE PASS, board md5 {mark}\n", "necks.py": f"md5 {mark[:8]}\nPASS all copper at most 10 K\n",
+    said = {"ddr_gate.sh": f"md5 {mark}\nDDR GATE PASS, board md5 {mark}\n", "run.sh": f"md5 {mark}\nSERIAL TIMING DONE, board md5 {mark}\n",
+            "owner_bounds.py": f"OWNER BOUNDS kept, board md5 {mark}\n", "necks.py": f"md5 {mark[:8]}\nPASS all copper at most 10 K\n",
             "field.py": f"md5 {mark[:8]}\n" + "| row |\n" * 14 + "- line\n", "cooling.py": f"md5 {mark[:8]}\n" + "".join(f"| {h} |\n" for h in r.COOLING) + "| row |\n" * 22, "heat_list.py": "PASS README names every condition"}
     monkeypatch.setattr(r, "ROOT", rel.root)
     monkeypatch.setattr(r, "x5r_parts", lambda sch: ["C1", "C2"])
@@ -287,7 +288,10 @@ def test_the_calculations_fail_on_a_broken_run_and_on_another_board(rel, monkeyp
         r.calculations(rel)
         return rel.failed
 
-    assert run() == [] and len(rel.rows) == 7
+    assert run() == [] and len(rel.rows) == 9
+    assert run(run_sh=(1, f"SERIAL TIMING FAIL: x, md5 {mark}", "")) == ["SD card and radio bus, timing"]
+    assert run(owner_bounds_py=(1, f"OWNER BOUNDS FAIL: farthest, board md5 {mark}", "")) == ["Not worse than the owner accepted on 1 Jan"]
+    assert run(owner_bounds_py=said["owner_bounds.py"].replace(mark, "0" * 32)) == ["Not worse than the owner accepted on 1 Jan"]
     assert run(ddr_gate_sh=(1, f"md5 {mark}\nDDR GATE FAIL: x", "")) == ["Memory timing, time left"]
     assert run(ddr_gate_sh=said["ddr_gate.sh"].replace(mark, "0" * 32)) == ["Memory timing, time left"]
     assert run(necks_py=f"md5 {mark[:8]}\n") == ["Temperature of the supply copper"]
@@ -420,8 +424,17 @@ def test_what_the_owner_accepted_is_named_apart():
     known, rest = r.owner_accepted(LEFT)
     assert [(point, where, text.split(" (")[0]) for point, where, text in known] == [
         ("A, Q1", "ramp-io", LEFT[0][1]), ("A, Q7", "reset-dram", LEFT[1][1]), ("A, Q2", "WL_LPO", LEFT[3][1]), ("B, Q8", "DP40/UW1", LEFT[4][1]),
-        ("D, Q12", "rea/margins.json", "no evidence for ddr3l-read-setup, ddr3l-ca-hold"), ("A, Q3", "rea/margins.json", "no evidence for usb0-eye")]
-    assert rest == [LEFT[2], ("rea/margins.json", "no evidence for hdmi-eye, pdn-impedance"), LEFT[6], LEFT[7]]        # row 30, 5b and the rest stay open
+        ("D, Q12", "rea/margins.json", "no evidence for ddr3l-read-setup, ddr3l-ca-hold"), ("1 Jan, F", "rea/margins.json", "no evidence for usb0-eye"),
+        ("1 Jan, A, Q1", "rea/margins.json", "no evidence for pdn-impedance")]
+    assert rest == [LEFT[2], ("rea/margins.json", "no evidence for hdmi-eye"), LEFT[6], LEFT[7]]        # 52 vias are more than the 50 of 1 Jan
+
+
+@pytest.mark.parametrize("text, point", [
+    ("[ddr] 50 DDR signal vias have no GND via within 25 mil", "1 Jan, B, Q2"), ("[ddr] 51 DDR signal vias have no GND via within 25 mil", None),
+    ("Missing or stale channel evidence for usb1-eye", "1 Jan, F"), ("Missing or stale channel evidence for usb2-eye", "A, Q3"), ("Missing or stale channel evidence for usb4-eye", None)])
+def test_the_points_of_1_jan_are_named_within_their_bounds(text, point):
+    known, rest = r.owner_accepted([("x", text)])
+    assert [k[0] for k in known] == [point] * bool(point) and len(rest) == (not point)
 
 
 @pytest.mark.parametrize("where, text", [

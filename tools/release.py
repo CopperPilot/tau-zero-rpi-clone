@@ -57,7 +57,7 @@ STUDIES = ["rescope/rf_sensitivity.py", "rescope/startup_sim.py"]  # figures wit
 FAULTS = {("CP26", "C696794"): "T490B157M010ATE500 on +5V, up to 5.36 V: over the maker's recommended maximum of 5.0 V (50 % of rating); table and chart of the "
                                "sheet disagree on the working limit above 40 C (KEMET T490 p. 7: 50 % by the table; the chart falls from 100 % at 40 C to 50 % at 85 C). "
                                "Board calculated at 55 to 56 C. Other part planned for h14"}
-# docs/BRIEF.md, Owner decisions, 30 Dec, second set, A to D: (point, where, start of the finding). They stay red, the report only names them apart
+# docs/BRIEF.md, Owner decisions, 30 Dec, second set, A to D, and 1 Jan where the point says so: (point, where, start of the finding). They stay red, the report only names them apart
 ACCEPTED = [("A, Q1", "ramp-vbat", r"\[sequence\] unproven "), ("A, Q1", "ramp-io", r"\[sequence\] unproven "), ("A, Q2", "WL_LPO", r"\[evidence\] Missing bounded period jitter"),
             ("A, Q7", "reset-dram", r"\[sequence\] unproven "), ("C, Q9a", "oscillator", r"\[sequence\] unproven "), ("C, Q9b", "radio-restart", r"\[sequence\] unproven ")]
 # docs/BRIEF.md, earlier decisions: (decision, checklist row, step of firmware/BRINGUP.md, steps of rea/critical.json). They stay red as well
@@ -67,7 +67,9 @@ MOVED = [("29 Dec, no. 6", "R9.03", "11.2", ("io-pll",)),
          ("30 Dec, first set, no. 1: TABLES.md section 2a, row \"DDR3L start\", which names the ddr3-* steps of rea/critical.json", "R9.25", "11.24",
           ("ddr3-ramp", "ddr3-reset-low", "ddr3-cke-low", "ddr3-cke-active", "ddr3-clock", "ddr3-txpr"))]
 EVIDENCE = re.compile(r"Missing or stale channel evidence for (.+)")
-MARGINS = [("D, Q12", r"ddr3l-(read|write|ca)-(setup|hold)", "only while the calculated margins of TABLES.md are positive on this board"), ("A, Q3", r"usb\d-eye", "first board, R9")]
+MARGINS = [("D, Q12", r"ddr3l-(read|write|ca)-(setup|hold)", "only while the calculated margins of TABLES.md are positive on this board"), ("1 Jan, F", r"usb[01]-eye", "only with the condition of R9.23"),
+           ("A, Q3", r"usb[23]-eye", "first board, R9"), ("1 Jan, A, Q1", r"pdn-impedance", "first board, R9.24")]
+FAR_VIAS = 50                                                      # 1 Jan, B, Q2: as many memory vias as in the letter, their distance in owner_bounds.py
 SILENT = {"check_pinmaps.py"}                                      # prints only what is wrong
 JUDGED = {"board.critical", "board.prototype"}                     # through check_design.py, which knows the cleared findings
 ENCLOSURE = "enclosure and film are out of scope, rea/spec.yaml fidelity.out_of_scope"
@@ -219,7 +221,7 @@ class Release:
                       *(cells(r.item, r.result, r.why) for r in shown)]
         if self.accepted:
             lines += ["", "## Red, accepted by the owner, not proven", "",
-                      "docs/BRIEF.md, Owner decisions, 30 Dec, second set. **These findings did not pass.** The rows above count them as failed.", "",
+                      "docs/BRIEF.md, Owner decisions, 30 Dec, second set, and 1 Jan where the point says so. **These findings did not pass.** The rows above count them as failed.", "",
                       "| Point | Where | Finding |", "|---|---|---|", *(cells(*a) for a in self.accepted)]
         if self.moved:
             lines += ["", "## Red, moved to R9 by the owner's earlier decisions (28, 29, 30 Dec first set)", "",
@@ -253,6 +255,8 @@ def owner_accepted(left):
             known.append((point, where, text))
         elif (m := re.match(r"\[heuristic\] Body gap ([\d.]+) mm", text)) and where == "DP40/UW1" and float(m[1]) >= .14:
             known.append(("B, Q8", where, f"{text} (JLCPCB has to confirm before the order that it holds the header away)"))
+        elif (m := re.match(r"\[ddr\] (\d+) DDR signal vias have no GND via within", text)) and int(m[1]) <= FAR_VIAS:
+            known.append(("1 Jan, B, Q2", where, f"{text} (only with the row \"Not worse than the owner accepted on 1 Jan\" passed)"))
         else:
             rest.append((where, text))
     return known, rest
@@ -640,6 +644,10 @@ def calculations(rel):
 
     rel.run("Memory timing, time left", ["bash", ROOT / "tools/rescope/ddr_gate.sh", board, rel.out / "ddr"], timeout=7200, env=one,
             judge=of_this(lambda text: (tail(text, 1).startswith(f"DDR GATE PASS, board md5 {mark}"), tail(text, 1))))
+    rel.run("SD card and radio bus, timing", ["bash", ROOT / "tools/rescope/serial_timing/run.sh", board, rel.out / "serial"], timeout=7200, env=one,
+            judge=of_this(lambda text: (tail(text, 1) == f"SERIAL TIMING DONE, board md5 {mark}", "figures only, judged in the next row")))
+    rel.tool("tools/rescope/owner_bounds.py", [board, rel.out / "ddr", rel.out / "serial"], item="Not worse than the owner accepted on 1 Jan", timeout=7200, env=one,
+             judge=of_this(lambda text: (tail(text, 1) == f"OWNER BOUNDS kept, board md5 {mark}", tail(text, 1))))
     rel.tool("tools/rescope/necks.py", [board], item="Temperature of the supply copper", timeout=7200, env=one,
              judge=of_this(lambda text: ("PASS all copper" in text, tail(text, 1))))
     heat = rel.tool("tools/rescope/field.py", [board], item="Temperature map", timeout=7200, env=one, judge=of_this(lambda text: heat_table(ROOT, text, 14, lists=True)))
