@@ -62,7 +62,7 @@
    "codes": "C335103 C2169138 C2981729 C5140319 C6204143",
    "file": "C_0201_0603Metric_C335103.svg",
    "difference": 0.062,
-   "verdict": "fits",
+   "verdict": "fits Murata's range; CS9 and CS10: 0.05 longer than Taiyo Yuden asks, see note",
    "stack": "+0.075 / +0.134 / -0.215 / -0.100 / -0.072 / -0.013 / 0.035 / -: BELOW IPC least, with the maker's own land: heel -0.100 (pad 1), least +0.00"
   },
   "C_0402_1005Metric_C15525": {

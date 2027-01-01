@@ -37,5 +37,10 @@
 <text x="680" y="350">-0.013</text>
 <text x="680" y="369">Stack against IPC: BELOW IPC least, with the maker&#x27;s</text>
 <text x="680" y="385">own land: heel -0.100 (pad 1), least +0.00</text>
-<text x="680" y="404" font-weight="bold">Result: fits</text>
+<text x="680" y="404">Note: CS9, CS10 are Taiyo Yuden MSASL063. Its own</text>
+<text x="680" y="420">table (specification MLRME220S0228, PDF p21) asks gap</text>
+<text x="680" y="436">0.20 to 0.30, length 0.20 to 0.30, width 0.25 to 0.40:</text>
+<text x="680" y="452">our length is 0.05 over it, gap and width fit</text>
+<text x="680" y="471" font-weight="bold">Result: fits Murata&#x27;s range; CS9 and CS10: 0.05 longer</text>
+<text x="680" y="487" font-weight="bold">than Taiyo Yuden asks, see note</text>
 </svg>

@@ -22,12 +22,26 @@ Against h14, by `tools/land_overlays.py`: 48 footprints, 263 parts, 0 faults. No
 | Parts | Land | Result |
 |---|---|---|
 | RS10-14 (C295718), RW11-15 (C77623) | R_Yageo_RC0201 | Yageo's own land, the same series as the other resistors |
-| CS5, CS7, CS22 (C5140319), CS11, CS14, CP12 (C2981729), CS9, CS10 (C2169138) | C_0201_0603Metric_C335103 | Bodies +/-0.09. The land is inside Murata's range for that. Taiyo Yuden's own land for CS9 and CS10 was not read |
+| CS5, CS7, CS22 (C5140319), CS11, CS14, CP12 (C2981729), CS9, CS10 (C2169138) | C_0201_0603Metric_C335103 | Bodies +/-0.09. The land is inside Murata's range for that. CS9 and CS10: length 0.05 over Taiyo Yuden's own range, see below |
 | CS8 (C161457) | C_0201_0603Metric | Same body as the part before it |
 | TF1 (C49260564) | unchanged | not proven, point 4 |
 
 - Nearest copper between two parts: 0.13 (CC7.2 to HDMI1.20, both GND), 0.152 between different nets (ED20 to ED27), as on h14. The ten new resistors stand 0.20 apart.
 - Nearest other copper to a ball land: U1 0.1005, UD1 0.1015. JLCPCB asks 0.10.
+
+## CS9 and CS10: Taiyo Yuden's own land
+
+| | Gap | Length of a land | Width |
+|---|---|---|---|
+| **Ours**, C_0201_0603Metric_C335103 | 0.29 | **0.35** | 0.40 |
+| Taiyo Yuden, type 0603, reflow | 0.20 to 0.30 | 0.20 to 0.30 | 0.25 to 0.40 |
+| Murata, 0603M with +/-0.09 | 0.23 to 0.30 | 0.25 to 0.35 | 0.30 to 0.40 |
+
+- Source: Taiyo Yuden specification No. MLRME220S0228, 12 April 2023, for MSASL063AB5105KF1A01, page 20 (PDF page 21), "Recommended land dimensions", reflow: [LCSC copy](https://atta.szlcsc.com/upload/public/pdf/source/20230504/8603A8BB7D27D1CAA6DE5718788EC569.pdf). Specification MLRME220E0193 (2022) and an older catalogue (RS, 2008, type 063) give the same three ranges.
+- It is a sheet of the same series and case, not of our part MSASL063BC6474KFNB33. The LCSC sheet of our part (C2169138, 3 pages) has no land. The maker's product page links a land drawing (DXF) and a dimensions sheet; neither could be downloaded.
+- **Gap and width fit. Our land is 0.05 longer at the outer end.** In my view acceptable, for the signer to decide: the joint cannot miss the land, it only gets more solder. Taiyo Yuden calls its table examples "to prevent excessive solder amounts", because too much solder can crack the chip when the board bends.
+- Its table is for the case in general. It notes that the land may differ with the size tolerance of the product. That sheet's part has +/-0.05, ours +/-0.09.
+- The land before this one, C_0201_0603Metric, was further off: gap 0.18, length 0.46.
 
 ## UD1: what the memory makers say
 
