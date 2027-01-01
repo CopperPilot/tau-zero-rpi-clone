@@ -49,7 +49,7 @@ SYMMETRIC = {code: source for codes, source in (
     ("C2849424", "inductor without a start mark: DMBJ PNLS specification A2 p3, fig. 1 (larger sizes in fig. 2 have one)"),
     ("C1329438", "coil without a start mark, both ends drawn alike, blue sides: Murata JELF243C-0021H-01 p5"),
     ("C2443373", "bidirectional clamp with two cathodes: Nexperia PESD24VF1BL, 14 Feb 2014, p2"),
-    ("C1973332", "bidirectional clamp, either pin may be the line: Toshiba DF2B6M4SL Rev 4.0 p7"),
+    ("C461221", "bidirectional clamp with two cathodes: Nexperia PESD5V0R1BSF, 7 May 2015, p2"),
     ("C231329", "push button, one contact between two equal terminals: Omron B3U sheet A162-CN1-04, drawing of B3U-1000P")) for code in codes.split()}
 # Names of two equal ends in the symbol. With others, as K and A or + and -, a part is listed whatever the table says
 EQUAL = ({"K1", "K2"}, {"1", "2"}, {"~"}, {""})

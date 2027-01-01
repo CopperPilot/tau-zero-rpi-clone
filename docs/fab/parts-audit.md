@@ -85,7 +85,7 @@ Question: does the maker publish an errata sheet or a known fault for the part? 
 | ED2, ED3, ED4, ED13, ED14 | C2443373 | PESD24VF1BLYL | TVS / SOD-882 | PASS (J455628) | Nexperia PESD24VF1BL 14 Feb 2014 p2, Fig 9 p10 | Bidirectional, VRWM 24 V. | N/A: bidirectional, two pins interchangeable. |
 | ED7, ED9, ED10, ED15, ED17 | C907837 | RCLAMP0524P | TVS array / DFN2510-10 | PASS (J326134) | Tech Public RCLAMP0524P p1, p5 | Pins 3 and 8 share a centre pad. Moisture level 3. | PASS. Datasheet drawing: pins 1-5 along the bottom left to right, 6-10 along the top right to left, GND centre; fp identical orientation (pin 1 (-1.0,+0.44) bottom-left). View is unlabelled but a mirror only swaps equivalent clamp channels (1<->5, 2<->4), so it cannot change function. |
 | ED8, ED16 | C2905641 | AZ5825-01F | TVS / DFN1006-2 | PASS-note (J15919) | Tech Public AZ5825-01F p1, p4 | Pads smaller than suggested (overall 1.04 vs 1.30). Bidirectional. ED16 (30 Dec) on RESET, 1.8 V: stand-off 5 V, 27 pF. | N/A: bidirectional single line. |
-| ED11, ED12, ED28, ED29 | C1973332 | DF2B6M4SL | TVS / DFN0603-2 land | - (new 1 Jan) | Toshiba DF2B6M4SL Rev 4.0 p2, p7, p8 | Bidirectional, V_RWM 5.5 V, 0.2 typ / 0.3 max pF. Body 0.62 x 0.32 mm. Land of ED20-ED27, 0.25 x 0.30 at 0.40; Toshiba's reference 0.21 x 0.32 at 0.40. Angle at JLCPCB not seen yet. | N/A: bidirectional, p7: either pin may be the line. |
+| ED11, ED12, ED28, ED29 | C461221 | PESD5V0R1BSFYL | TVS / DFN0603-2 land | - (new 1 Jan) | Nexperia PESD5V0R1BSF 7 May 2015 p2, p4, p7, p8 | Bidirectional, V_RWM 5.0 V, 0.10 typ / 0.15 max pF. Body 0.60 x 0.30 mm. **Land of ED20-ED27, 0.25 x 0.30 at 0.40, is larger than the maker's** 0.14 x 0.24 at 0.40 with a round paste deposit of 0.20 mm (p8): our own choice, not proven by a solder test. Angle at JLCPCB not seen yet. | N/A: bidirectional, p2: both pins are cathodes. |
 | ED30 | C436349 | TPD1E05U06DPYR | TVS / X1SON DPY0002A | - (new 1 Jan) | TI SLVSBO7O p3, p7, p34 to p36 | On USB1_VBUS. V_IO 0 to 5.5 V, breakdown at least 6.5 V. Land is TI's, 0.30 x 0.50 at 0.70. Angle at JLCPCB not seen yet. | PASS. Table 4-1 p3: pin 1 I/O, pin 2 GND; pad 1 on USB1_VBUS, pad 2 on GND. |
 | ED20-ED27 | C970028 (field `LCSC Part`) | TPESD0P2RF-02LS | TVS / DFN0603-2 | PASS (J154 L150) | Tech Public TPESD0P2RF-02LS p1, p4 | On HDMI TMDS lines HTX0-2 and HTXC, pin 1 signal, pin 2 GND. VRWM 5 V, Cj 0.2 typ / 0.25 max pF. Low stock, see the stock table. | N/A: bidirectional. |
 | L2 (changed 28 Dec) | C24383011 | AOTA-B252010S1R5MT | inductor / tau_zero:L_Abracon_AOTA-B252010S | PASS (J856) | Abracon AOTA-B252010S data sheet | 1.5 uH, Isat 3.7 A, Irms 3.6 A, DCR 42 mohm max. Body 1.0 mm high. Pads 1.0x2.0 at +-0.9, the recommended land. | N/A: two-terminal. |
@@ -234,7 +234,7 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C190862 | W25Q128JVPIQ | U61 | 1 | 7 | 18497 | 18497 | extended | ok |
 | C274341 | RC0201FR-075K1L | R4, RP1, RP2 | 3 | 35 | 96786 | 41300 | extended | ok |
 | C5122469 | CMLO252010T1R0MTT | LP1, LP2, LP3 | 3 | 17 | 1840 | not read | extended | ok |
-| C1973332 | DF2B6M4SL | ED11, ED12, ED28, ED29 | 4 | 20 (need; loss not read) | 9381 | 9378 | extended | ok (1 Jan 2027, 09:38) |
+| C461221 | PESD5V0R1BSFYL | ED11, ED12, ED28, ED29 | 4 | 28 | 436393 | 436127 | extended | ok (1 Jan 2027, 09:32) |
 | C436349 | TPD1E05U06DPYR | ED30 | 1 | 5 (need; loss not read) | 162925 | 159613 | extended | ok (1 Jan 2027, 09:38) |
 | C24383011 | AOTA-B252010S1R5MT | L2 | 1 | 7 | 856 | not read | extended | ok |
 | C113315 | 2SK3018T106 | Q4, Q5 | 2 | 12 | 53753 | 42210 | extended | ok |
@@ -399,7 +399,7 @@ Public LCSC-hosted URLs, as returned by the LCSC product API on 2026-12-28. Revi
 | C15525 | CL05A106MQ5NUNC | Samsung Electro-Mechanics | https://datasheet.lcsc.com/datasheet/pdf/65bc266350d348ca20afaa6e412e395a.pdf |
 | C155737 | RC0201FR-071K5L | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
 | C155745 | RC0201FR-07240RL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
-| C1973332 | DF2B6M4SL | Toshiba | https://www.lcsc.com/datasheet/C1973332.pdf |
+| C461221 | PESD5V0R1BSFYL | Nexperia | https://www.lcsc.com/datasheet/C461221.pdf |
 | C436349 | TPD1E05U06DPYR | Texas Instruments | https://www.lcsc.com/datasheet/C436349.pdf |
 | C165948 | TYPE-C-31-M-12 | Korean Hroparts Elec | https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf |
 | C170153 | CL03A105MP3NSNC | Samsung Electro-Mechanics | https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf |

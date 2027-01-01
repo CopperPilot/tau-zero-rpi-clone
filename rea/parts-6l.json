@@ -732,10 +732,10 @@
       }
     },
     "ED11": {
-      "source": "Toshiba DF2B6M4SL, Rev. 4.0, 21 Dec 2017, p7 internal circuit: two equal pins, either may be the line. https://www.lcsc.com/datasheet/C1973332.pdf#page=7",
-      "sha256": "a2b253cc46979afc6efd89a376b1ca2227e272a602bf09f5f4b3b081b3895981",
-      "lcsc": "C1973332",
-      "mpn": "DF2B6M4SL",
+      "source": "Nexperia PESD5V0R1BSF, 7 May 2015, p2 table 2: both pins are cathodes, the diode is bidirectional, so either may be the line. https://www.lcsc.com/datasheet/C461221.pdf#page=2",
+      "sha256": "1c24a0cccc0750da19d1989fce00f3f1dc3887c4b8c764fa94f7d27f157c08b1",
+      "lcsc": "C461221",
+      "mpn": "PESD5V0R1BSFYL",
       "pins": {
         "1": {
           "name": "1",
@@ -750,10 +750,10 @@
       }
     },
     "ED12": {
-      "source": "Toshiba DF2B6M4SL, Rev. 4.0, 21 Dec 2017, p7 internal circuit: two equal pins, either may be the line. https://www.lcsc.com/datasheet/C1973332.pdf#page=7",
-      "sha256": "a2b253cc46979afc6efd89a376b1ca2227e272a602bf09f5f4b3b081b3895981",
-      "lcsc": "C1973332",
-      "mpn": "DF2B6M4SL",
+      "source": "Nexperia PESD5V0R1BSF, 7 May 2015, p2 table 2: both pins are cathodes, the diode is bidirectional, so either may be the line. https://www.lcsc.com/datasheet/C461221.pdf#page=2",
+      "sha256": "1c24a0cccc0750da19d1989fce00f3f1dc3887c4b8c764fa94f7d27f157c08b1",
+      "lcsc": "C461221",
+      "mpn": "PESD5V0R1BSFYL",
       "pins": {
         "1": {
           "name": "1",
@@ -1894,10 +1894,10 @@
       }
     },
     "ED28": {
-      "source": "Toshiba DF2B6M4SL, Rev. 4.0, 21 Dec 2017, p7 internal circuit: two equal pins, either may be the line. https://www.lcsc.com/datasheet/C1973332.pdf#page=7",
-      "sha256": "a2b253cc46979afc6efd89a376b1ca2227e272a602bf09f5f4b3b081b3895981",
-      "lcsc": "C1973332",
-      "mpn": "DF2B6M4SL",
+      "source": "Nexperia PESD5V0R1BSF, 7 May 2015, p2 table 2: both pins are cathodes, the diode is bidirectional, so either may be the line. https://www.lcsc.com/datasheet/C461221.pdf#page=2",
+      "sha256": "1c24a0cccc0750da19d1989fce00f3f1dc3887c4b8c764fa94f7d27f157c08b1",
+      "lcsc": "C461221",
+      "mpn": "PESD5V0R1BSFYL",
       "pins": {
         "1": {
           "name": "1",
@@ -1912,10 +1912,10 @@
       }
     },
     "ED29": {
-      "source": "Toshiba DF2B6M4SL, Rev. 4.0, 21 Dec 2017, p7 internal circuit: two equal pins, either may be the line. https://www.lcsc.com/datasheet/C1973332.pdf#page=7",
-      "sha256": "a2b253cc46979afc6efd89a376b1ca2227e272a602bf09f5f4b3b081b3895981",
-      "lcsc": "C1973332",
-      "mpn": "DF2B6M4SL",
+      "source": "Nexperia PESD5V0R1BSF, 7 May 2015, p2 table 2: both pins are cathodes, the diode is bidirectional, so either may be the line. https://www.lcsc.com/datasheet/C461221.pdf#page=2",
+      "sha256": "1c24a0cccc0750da19d1989fce00f3f1dc3887c4b8c764fa94f7d27f157c08b1",
+      "lcsc": "C461221",
+      "mpn": "PESD5V0R1BSFYL",
       "pins": {
         "1": {
           "name": "1",
@@ -4844,15 +4844,15 @@
       },
       "bottom_refs": "any"
     },
-    "Toshiba DF2B6M4SL on the DFN0603-2 land": {
-      "source": "The land of ED20 to ED27, Tech Public TPESD0P2RF-02LS p4: 0.25 x 0.30 mm at 0.40. Toshiba DF2B6M4SL p7 gives for reference 0.21 x 0.32 mm at 0.40. Same pitch, ours is 0.04 longer and 0.02 narrower and covers the terminals of 0.235 x 0.25 mm at 0.385 (p8). One land for both parts. https://www.lcsc.com/datasheet/C1973332.pdf#page=7",
-      "sha256": "a2b253cc46979afc6efd89a376b1ca2227e272a602bf09f5f4b3b081b3895981",
+    "Nexperia PESD5V0R1BSF on the DFN0603-2 land": {
+      "source": "The land of ED20 to ED27, Tech Public TPESD0P2RF-02LS p4: 0.25 x 0.30 mm at 0.40. Nexperia PESD5V0R1BSF p8 fig. 14 recommends 0.14 x 0.24 mm at 0.40, with a round paste deposit of 0.20 mm. Same pitch, ours is 0.11 longer and 0.06 wider and covers the terminals of 0.14 x 0.24 mm (p7). So the land is larger than the maker's, and the paste too, if the stencil opens the whole land: our own choice. One land for both parts. https://www.lcsc.com/datasheet/C461221.pdf#page=8",
+      "sha256": "1c24a0cccc0750da19d1989fce00f3f1dc3887c4b8c764fa94f7d27f157c08b1",
       "basis": "engineering choice",
       "parts": {
-        "ED11": "C1973332",
-        "ED12": "C1973332",
-        "ED28": "C1973332",
-        "ED29": "C1973332"
+        "ED11": "C461221",
+        "ED12": "C461221",
+        "ED28": "C461221",
+        "ED29": "C461221"
       },
       "bottom_refs": "any",
       "lands": {

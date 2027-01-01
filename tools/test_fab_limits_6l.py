@@ -91,16 +91,16 @@ def board_with(tmp_path, **codes):
 
 
 def test_the_demand_for_a_mark_follows_the_part_number(tmp_path):
-    """The USB clamps: DF2B6M4SL has no direction, the RClamp0522P before it had one. The same references, another demand."""
+    """The USB clamps: PESD5V0R1BSF has no direction, the RClamp0522P before it had one. The same references, another demand."""
     usb = lambda **codes: legend_widths.directed(board_with(tmp_path, ED30="C436349", **codes))
-    assert usb(ED11="C1973332", ED12="C1973332", ED28="C1973332", ED29="C1973332") == {"ED30"}
-    assert usb(ED11=("C117562", 6), ED12="C1973332") == {"ED11", "ED30"}
+    assert usb(ED11="C461221", ED12="C461221", ED28="C461221", ED29="C461221") == {"ED30"}
+    assert usb(ED11=("C117562", 6), ED12="C461221") == {"ED11", "ED30"}
     assert errors(legend_widths.check([ring("ED30", .2, filled=True)], usb(ED11=("C117562", 6))), "no pin 1 mark") == {"ED11"}
 
 
 def test_a_part_without_a_source_for_equal_ends_has_to_have_a_mark(tmp_path):
     """Unknown number, no number at all, or more than two lands: asked for. Test points, holes and parts not fitted: not."""
-    found = legend_widths.directed(board_with(tmp_path, D90="C999999", D91="", R90=("C1973332", 3), TP90=("", 1), H90=("", 0), C90=("", 2, True), J1="C999999"))
+    found = legend_widths.directed(board_with(tmp_path, D90="C999999", D91="", R90=("C461221", 3), TP90=("", 1), H90=("", 0), C90=("", 2, True), J1="C999999"))
     assert found == {"D90", "D91", "R90"}
 
 

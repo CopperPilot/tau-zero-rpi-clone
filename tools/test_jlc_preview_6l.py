@@ -167,7 +167,7 @@ def test_no_angle_without_evidence(face, code):
         jlc_angles.cpl_angle(0, face, code)
 
 
-@pytest.mark.parametrize("ref,code", [("ED11", "C1973332"), ("ED30", "C436349")])
+@pytest.mark.parametrize("ref,code", [("ED11", "C461221"), ("ED30", "C436349")])
 def test_a_new_clamp_has_no_angle_until_the_preview_was_seen(ref, code, tmp_path):
     """New codes on h15g. Nobody has seen JLCPCB's drawing of them, so neither the rule nor the preview table nor the export may make up an angle."""
     import review_package
@@ -184,8 +184,8 @@ def test_a_new_clamp_has_no_angle_until_the_preview_was_seen(ref, code, tmp_path
 
 
 def test_only_the_supply_clamp_has_a_direction():
-    """Toshiba p7: either pin may be the line. TI table 4-1: pin 1 is the line."""
-    assert jp.symmetric("C1973332", {"1": "1", "2": "2"}, {"1", "2"})
+    """Nexperia p2, table 2: both pins are cathodes, the diode is bidirectional. TI table 4-1: pin 1 is the line."""
+    assert jp.symmetric("C461221", {"1": "1", "2": "2"}, {"1", "2"})
     assert not jp.symmetric("C436349", {"1": "IO", "2": "GND"}, {"1", "2"}) and "C436349" not in jp.SYMMETRIC
 
 
