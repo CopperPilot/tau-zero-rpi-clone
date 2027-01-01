@@ -297,10 +297,21 @@ Simulated with `tools/rescope/startup_sim.py`, worst case: 8.2 uF left on +5V1, 
   On +5V1 it works as well, but a short on J1 then resets the board at 60 % load, where it survives now. TC allows it (up to 3000 uF, table 4-2).
 - **Decided 28 Dec: not fitted.** The rule protects the neighbours on a hub. Here a short dip on HDMI and J1 would be traded for a reset of the whole board. The limit is stated in README: plug the device into the adapter first, then the adapter into the board.
 - **Overshoot of +5V1 after the dip: CALCULATED, NOT PROVABLE.** [BRINGUP.md 11.35](../../../firmware/BRINGUP.md#1135-overshoot-of-5v1-when-a-device-is-plugged-in), R9.38. A device plugged into an adapter that already sits on TYPEC2 pulls +5V1 down, and U8 overshoots when it recovers.
-  - **Limits:** 6.0 V absolute maximum, 5.5 V recommended, at the inputs of U4, U5 and U9 (L section 7.1).
-  - **Calculated** with `startup_sim.py` of fab/droop-inputs, over six corners, U8 without its overvoltage cut-off: 5.8 to 6.8 V. U8 stops switching at 5.5 to 5.9 V (K 9.3.9), so **about 5.9 V is expected, 0.1 V under the limit**. TI gives no reaction time, and U8 cannot take current back with MODE low. Over 5.3 V for about 0.1 to 0.2 ms (21 to 29 uF, 0.115 A; longer with less load).
-  - **HDMI pin 18 at 5.9 V:** over HDMI's 4.8 to 5.3 V for that time. What a display stands is not known: not provable. On the board nothing there is over a rating: CH2 10 V, CC8 16 V, ED8 starts to conduct at 6 V or more, the SoC's DDC lies behind Q4 and Q5.
-  - **J1 and DP40 at 5.9 V:** on the board nothing is over a rating, C3 and C52 stand 16 V. Over the 5.25 V of USB; what a connected accessory stands is not known.
+  - **Limits:** 6.0 V is the absolute maximum at VOUT of U8 (K 8.1) and at VIN and VOUT of U4, U5 and U9 (L 7.1). U4, U5 and U9 are recommended for 5.5 V.
+  - With U8's cut-off **about 5.9 to 6.1 V is expected in the worst case: 6.0 V can be passed.** We cannot show that +5V1 stays under it, and these parts can break.
+  - **Cases,** `startup_sim.py` of fab/droop-inputs, 32 for each way of plugging in: U8's lag 2 and 4 us (assumed); +5V1 with 11.3 uF (worst) and 19 uF (typical); U8's output 4.95 and 5.2 V; U8 at most 2.1 and 2.6 A (estimated); U4 28 and 34 mOhm. The load is 10 uF beside 44 Ohm, plugged in directly (60 mOhm, 20 nH) or through a 1 m cable (0.524 Ohm, 1 uH).
+
+    | Peak of +5V1 | Plugged in directly | Through a 1 m cable |
+    |---|---|---|
+    | without U8's cut-off | 5.67 to 6.98 V | 5.29 to 6.23 V |
+    | cut-off at 5.9 V, its highest threshold (K 9.3.9), acting after 0.5 us | up to 6.00 V | not calculated |
+    | the same, after 1 us | up to 6.06 V | up to 5.99 V |
+    | the same, after 2 us | up to 6.18 V | not calculated |
+
+  - TI publishes no reaction time, so those times are assumed. Energy left in U8's coil is not in the model and would add up to about 0.1 V (estimate by hand). U8 cannot take current back with MODE low.
+  - **Time over 5.5 V,** plugged in directly: 35 to 170 us without the cut-off, 35 to 90 us with it. **The dip before it,** same cases: up to 2.5 V, 44 to 137 us over 330 mV.
+  - **HDMI pin 18 at 5.9 to 6.1 V:** over HDMI's 4.8 to 5.3 V for that time. What a display stands is not known: not provable. On the board nothing there is over a rating: CH2 10 V, CC8 16 V, ED8 starts to conduct at 6 V or more, the SoC's DDC lies behind Q4 and Q5.
+  - **J1 and DP40 at 5.9 to 6.1 V:** on the board nothing is over a rating, C3 and C52 stand 16 V. Over the 5.25 V of USB; what a connected accessory stands is not known.
 - **Accepted by the owner on 29 Dec at this size:** at most 2.8 V, and at most 30 us over 330 mV. `startup_sim.py` ends with an error if a later calculation is worse.
 
 **Option of the reviewer, 29 Dec: an inductor before U4 and more ceramic on +5V1. Result: as drawn it does not work. With a freewheel diode only a board can tell.** On paper only, no schematic change.
@@ -1058,7 +1069,7 @@ Words of the owner: [BRIEF.md](../../BRIEF.md), "Owner decisions, 1 Jan". The qu
 
 | What | Calculated or read | Limit | Test on the first board | State |
 |---|---|---|---|---|
-| Row 6 | +5V1 dips by up to 2.5 V, over 330 mV for up to 0.15 ms, when a device is plugged into a powered adapter on TYPEC2. With all six capacitors of +5V1, what CP27 keeps at 5 V, and the spread of the inputs (`startup_sim.py` of fab/droop-inputs). After the dip +5V1 overshoots to about 5.9 V, section 2c; on U4, U5 and U9 6.0 V is the absolute maximum | Accepted on 29 Dec: 2.8 V and 30 us | [BRINGUP.md 11.35](../../../firmware/BRINGUP.md#1135-overshoot-of-5v1-when-a-device-is-plugged-in) | **asked, not answered** |
+| Row 6 | +5V1 dips by up to 2.5 V, over 330 mV for up to 0.15 ms, when a device is plugged into a powered adapter on TYPEC2. With all six capacitors of +5V1, what CP27 keeps at 5 V, and the spread of the inputs (`startup_sim.py` of fab/droop-inputs). After the dip +5V1 overshoots, in the worst case to about 5.9 to 6.1 V, section 2c: the 6.0 V that U4, U5, U8 and U9 stand at most can be passed | Accepted on 29 Dec: 2.8 V and 30 us | [BRINGUP.md 11.35](../../../firmware/BRINGUP.md#1135-overshoot-of-5v1-when-a-device-is-plugged-in) | **asked, not answered** |
 | TYPEC2 strike | 22 to 23.5 V, and 33 to 35 V for about 1 ns with an assumed track inductance | 6 V at U4; accepted on 1 Jan: 17 to 23 V | none | **asked, not answered** |
 | VCC_IO and +3V3 | VCC_IO needs 0.2 A. It holds 0.24 A with the regulator at 300 kHz (assumed) and 0.20 A at 200 kHz. +3V3: radio 20.2 of 29.8 mV, SD card 14.9 of 62.5 mV, each alone. Both starting at the same instant (0.52 A) are not covered, 0.47 A is | Section 9, supply row | [BRINGUP.md 11.23](../../../firmware/BRINGUP.md#1123-ripple-of-the-soc-supplies) | **asked, not answered** |
 | Antenna | The copper-free area is 0.5 mm less deep than Abracon's drawing. By the loop model of 6b that shifts the antenna by at most 1.9 %. A row of ground vias on three sides is "highly recommended", we have 4 vias | 4.6 x 3.5 mm (AB p2, p5). BRIEF.md, 28 Dec, decision 4: the antenna layout must pass before the order | [BRINGUP.md 11.9](../../../firmware/BRINGUP.md#119-antenna-matching-and-channel-13), then [BRINGUP.md 11.27](../../../firmware/BRINGUP.md#1127-wi-fi-near-the-boards-own-copper) | **asked, not answered** |

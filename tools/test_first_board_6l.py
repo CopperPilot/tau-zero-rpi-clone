@@ -413,6 +413,17 @@ def test_what_lies_with_the_owner_has_a_row_and_is_not_accepted():
         assert step is None or f"BRINGUP.md {step}](../../../firmware/BRINGUP.md#{anchor(step)})" in " ".join(rows[name]), name
 
 
+def test_the_overshoot_reads_as_over_the_limit_wherever_it_stands():
+    """Worst case 5.9 to 6.1 V against 6.0 V. An earlier text said 0.1 V under the limit."""
+    owner = (ROOT / "docs/fab/FOR-OWNER-BEFORE-ORDER.md").read_text()
+    for text in (TABLES, BRINGUP, CHECKLIST, README, owner):
+        assert "5.9 to 6.1 V" in text and "0.1 V under the limit" not in text and "about 5.9 V" not in text
+    assert "**about 5.9 to 6.1 V is expected in the worst case: 6.0 V can be passed.**" in TABLES and "We cannot show that it stays under 6.0 V" in owner and "can break" in owner
+    assert "The other way round can damage the board" in README
+    step = step_text("11.35")
+    assert "**By the calculation this step is expected to stop:**" in step and "at most **5.3 V**" in step and "over **5.5 V** once" in step
+
+
 def test_what_the_review_of_the_schematic_found_is_said_to_the_user_and_the_owner():
     """review.design on h15g_d5, 1 Jan 2027. The figures of U6 follow from its thresholds and R47, R48 with 1 %."""
     ratio = lambda a, b: 1 + 374 * a / (100 * b)  # noqa: E731
