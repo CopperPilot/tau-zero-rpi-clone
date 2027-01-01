@@ -158,7 +158,7 @@ def test_the_heat_at_the_planned_peak():
 def test_the_result_in_the_tables_is_marked_and_is_no_pass():
     text = (ROOT / "docs/fab/electrical/TABLES.md").read_text()
     text = text[text.index("### 5d."):text.index("### 5e.")]
-    assert "**Calculated, not measured.**" in text and "not the release board" in text and "tools/rescope/field.py" in text
+    assert "**Calculated, not measured.**" in text and "release board h15f" in text and "tools/rescope/field.py" in text
     cells = [[c.strip().replace("**", "") for c in l.split("|")[1:-1]] for l in text.splitlines() if re.search(r"\| \d\.\d\d W \| (25|40) C \|", l)]
     assert sorted((c[0], c[2]) for c in cells) == sorted((n, f"{air} C") for n in field.scenes(0) for air in (25, 40))
     assert {c[0]: c[1] for c in cells} == {n: f"{sum(w.values()):.2f} W" for n, w in field.scenes(thermal.INTERFACE).items()}
@@ -168,7 +168,7 @@ def test_the_result_in_the_tables_is_marked_and_is_no_pass():
     heat = (ROOT / "README.md").read_text()
     heat = heat[heat.index("### Heat"):heat.index("## J1, 24-contact")]
     assert "**Do not run CPU, GPU and memory at full load without a pause, also not with a heatsink and a fan.**" in heat
-    assert "everything in use at once" in heat and "not the final board" in heat and "still to come" not in heat
+    assert "everything in use at once" in heat and "release board h15f" in heat and "h14" not in heat and "still to come" not in heat
     # README repeats the rows at 480 MHz in 25 C air, with their range
     rows = {c[0]: c for c in cells if c[2] == "25 C"}
     for title, column in (("SoC", 3), ("Memory", 4), ("Power chip", 5), ("5 V converter", 7), ("Radio", 8)):
@@ -221,7 +221,7 @@ def test_the_slowdown_stops_at_70_c_or_at_480_mhz():
 def test_the_x5r_table_is_sorted_and_readme_repeats_it():
     text = (ROOT / "docs/fab/electrical/TABLES.md").read_text()
     text = text[text.index("#### X5R capacitors against 85 C"):text.index("### 5e.")]
-    for said in ("**Calculated, not measured.**", "not the release board", "not below 480 MHz", "own heating", "--lands"):
+    for said in ("**Calculated, not measured.**", "Release board h15f", "not below 480 MHz", "own heating", "--lands"):
         assert said in text, said
     rows = [[c.strip() for c in l.split("|")[1:-1]] for l in text.splitlines() if re.match(r"\| C[A-Z]?\d+ \|", l)]
     pair = lambda c: [tuple(int(x) for x in re.findall(r"\d+", part)) for part in c.split(" / ")]

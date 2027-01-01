@@ -1,6 +1,6 @@
 # Risk register: accepted limits, owner decisions, open points
 
-**DRAFT, NOT SIGNED.** Author: the author of the electrical tables. Lines marked **h13** are filled on the final commit; that is now the board h14.
+**DRAFT, NOT SIGNED.** Author: the author of the electrical tables. The board to be ordered is h15f. Lines marked **h13** are still to be filled for it.
 
 State of 30 Dec 2026, branch `fab/evidence` 71a6249. Details: [WAIVERS.md](../../docs/WAIVERS.md) for the accepted limits, [BRIEF.md](../../docs/BRIEF.md) for the words of the owner, `docs/rescope/FINDINGS.md` for every finding of a release run. "11.x" is a step of [BRINGUP.md](../../firmware/BRINGUP.md).
 
@@ -100,7 +100,7 @@ Row 7 was withdrawn. "None" means that WAIVERS.md expects none.
 
 ## To fill in
 
-- **h13** Commit, MD5 and SHA-256 of the board: ____________
+- Board: fab/release d4f81c73 (1 Jan 2027), MD5 1980e4c392baadc932a66b8b8d022273, SHA-256 2888f5c49d30fc90aeaf704cd2a82243a3aa1477e1619029630c3fab4ae7bf13.
 - **h13** Measured value of each row of WAIVERS.md on this board, inside or not: ____________
 - **h13** Extra spike at U8, input and output, and the room left (rows 19, 20): ____________
 - **h13** Draft rows accepted since, by whom, with the measured value: ____________

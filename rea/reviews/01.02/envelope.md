@@ -42,12 +42,12 @@
 
 ## Air temperature and the 1008 MHz cap
 
-Open board, still air, no heatsink, board h14 (md5 43e7134c); middle and range of the assumptions (TABLES.md 5d). Air at which the SoC reaches the limit with the clock at 1008 MHz:
+Open board, still air, no heatsink, release board h15f (md5 1980e4c3); middle and range of the assumptions (TABLES.md 5d). Air at which the SoC reaches the limit with the clock at 1008 MHz:
 
 | Load | 70 C, slowing down starts | 105 C, shutdown |
 |---|---|---|
 | Four busy cores, 1.68 W | 10 C (0 to 16) | 49 C (39 to 54) |
-| The same with radio and HDMI, 2.21 W | 2 C (-10 to 9) | 41 C (30 to 48) |
+| The same with radio and HDMI, 2.21 W | 2 C (-10 to 9) | 42 C (30 to 48) |
 | Everything in use, 6.02 to 8.06 W | over it from 0 C up | over it from 0 C up |
 
 So at 25 C air the cap is held only for a short time under full load.

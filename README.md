@@ -11,7 +11,7 @@ Values marked **TBF** depend on the final layout. They are *to be filled from th
 |---|---|
 | Board | 65 × 30 mm, 6 copper layers, through vias only, JLCPCB stackup JLC06101H-1080B, nominal 1.0 mm, parts on both sides |
 | SoC | Allwinner H616, four Cortex-A53 cores. The device tree limits the clock to 1008 MHz |
-| Memory | 512 MB DDR3L, 16 bits wide: one Samsung K4B4G1646E-BYMA (4 Gbit, 256M × 16). Designed for 480 MHz (DDR3-960) with CL8 and CWL6; calculated, assuming slow output edges of the H616, which are unpublished. In our calculation, with the 1.0 mm board, it fails only if the H616 drives weakly and with fast edges at the same time ([table](docs/fab/electrical/TABLES.md#9-signal-links-and-supply-on-the-10-mm-board)). **This cannot be proven before a board exists.** The risk is accepted for the first boards, and a memory test on two of them decides. Timing on the final copper: TBF |
+| Memory | 512 MB DDR3L, 16 bits wide: one Samsung K4B4G1646E-BYMA (4 Gbit, 256M × 16). Designed for 480 MHz (DDR3-960) with CL8 and CWL6; calculated, assuming slow output edges of the H616, which are unpublished. In our calculation, with the 1.0 mm board, it fails if the H616 has fast edges and, at the same time, drives the data weakly or the commands very strongly ([table](docs/fab/electrical/TABLES.md#9-signal-links-and-supply-on-the-10-mm-board)). **This cannot be proven before a board exists.** The risk is accepted for the first boards, and a memory test on two of them decides. Timing on the final copper: TBF |
 | Power | USB-C input with an input eFuse, X-Powers AXP313A PMIC, SY8089 buck for 3.3 V, TPS63802 buck-boost for the regulated 5 V of the ports |
 | Wireless | AMPAK AP6212 module: Wi-Fi 802.11 b/g/n, 2.4 GHz only, and Bluetooth 4.1. Chip antenna on the board, no antenna connector. Radio range and tuning: TBF, then measured |
 | Display | Mini-HDMI, designed for up to 1080p60. 2160p30 may work and is not promised. 2160p60 is not supported. Calculated, not measured ([table](docs/fab/electrical/TABLES.md#9-signal-links-and-supply-on-the-10-mm-board)). U-Boot shows nothing on it. Linux needs patches that are in our image, never run on this board, see [Software](#software) |
@@ -132,10 +132,13 @@ Examples and reasons: [firmware/BRINGUP.md](firmware/BRINGUP.md), "FPC connector
 
 ### Known limits at the start and when the radio restarts
 
-These two stay as they are. Nothing on the board can change them, and nothing here is measured.
+Nothing here is measured. The first two stay as they are, nothing on the board can change them.
 
 - **The start of the 24 MHz main clock is not under our control.** The H616 starts it by itself. Its maker asks for a waiting time of 4 ms and nobody states that the chip keeps it. You may notice that the board does not start, or not at every plug-in. Pull the plug, wait 10 seconds and plug in again.
 - **Switching the radio off and on again under Linux can be too quick for it.** The maker of the chip wants Wi-Fi and Bluetooth both off for at least 10 ms before one of them comes on again. Our boot script keeps to that at every start of the board. Linux does not, when it restarts Wi-Fi or Bluetooth later. You may notice that Wi-Fi or Bluetooth does not come back, for example after its driver was loaded again. Restart the board. If that does not help, shut Linux down, pull the plug, wait 10 seconds and plug in again.
+
+- **Wi-Fi and Bluetooth are started in the right order only by our own image, started in the normal way from the card or the board's flash.** With another system, a start from a USB stick, the network or an EFI loader, a start by hand, an `extlinux.conf` on the card or changed U-Boot settings, nobody has shown that the radio gets the waiting time it needs. You may notice that Wi-Fi or Bluetooth does not come up.
+- **After unplugging, wait more than 10 seconds before you plug in again.** The clock chip of the radio needs that time without power. After a quick replug Wi-Fi or Bluetooth may not come up.
 
 ### Known limits of USB
 
@@ -162,17 +165,17 @@ shuts down at 105 °C, and refreshes the memory every 3.9 µs, which DDR3L needs
 
 **No range of air temperature and no lifetime is claimed for this board.** The figures of this project are calculated for 25 °C air unless a line says otherwise.
 
-**Without a heatsink the 1008 MHz do not last at room temperature.** Open board, still air, calculated on the copper of h14, the board planned for the order. In brackets the range of our assumptions:
+**Without a heatsink the 1008 MHz do not last at room temperature.** Open board, still air, calculated on the copper of the release board h15f. In brackets the range of our assumptions:
 
 | Load at 1008 MHz | SoC reaches 70 °C and slows down, in air from | SoC would reach 105 °C and shut down, in air from |
 |---|---|---|
 | Four busy cores | 10 °C (0 to 16) | 49 °C (39 to 54) |
-| The same with radio and HDMI | 2 °C (−10 to 9) | 41 °C (30 to 48) |
+| The same with radio and HDMI | 2 °C (−10 to 9) | 42 °C (30 to 48) |
 | Everything in use at once | at any temperature from 0 °C up | at any temperature from 0 °C up |
 
 The last column is for a clock that stays at 1008 MHz.
 
-**Every number below is calculated, not measured**, for an open board in still air, from a similar board (MangoPi MQ Quad) and from Allwinner's design guide. A closed case is worse. The section on everything in use at once is calculated on our own copper, on h14.
+**Every number below is calculated, not measured**, for an open board in still air, from a similar board (MangoPi MQ Quad) and from Allwinner's design guide. A closed case is worse. The section on everything in use at once is calculated on our own copper, on h15f.
 
 **Heatsink on the H616 for 1008 MHz without slowing down** (SoC at 70 °C, estimate):
 
@@ -189,9 +192,9 @@ The H616 is on the front of the board, beside the memory chip. The 40-pin header
 |---|---|---|
 | No heatsink | 124 / 180 °C | 126 / 168 °C |
 | Heatsink on the SoC | 80 / 113 °C | 109 / **144 °C** |
-| Heatsink on the SoC and a fan | 67 / 98 °C | 88 / 118 °C |
+| Heatsink on the SoC and a fan | 67 / 97 °C | 88 / 118 °C |
 | One wider heatsink on SoC and PMIC, no fan | 82 / 116 °C | 82 / 109 °C |
-| The wider one and a fan | 69 / 101 °C | 69 / 94 °C |
+| The wider one and a fan | 69 / 101 °C | 69 / 93 °C |
 
 **A wider heatsink over both is possible by the heights of the parts, but not as a plain flat plate.** By the 3D models the SoC is 1.25 mm high and the PMIC 0.76 mm: a thermal pad of about 0.5 mm has to fill the gap (calculated with 3 W/(m·K)). The coil between them (LP3) is 1.0 mm high and must not touch metal; the plate clears it by 0.25 mm. The radio module beside them is 1.51 mm high, higher than the SoC, so the plate must leave it out, and so must it the USB-C sockets (3.2 mm). We have chosen no such heatsink, and what the metal does to the antenna is not calculated.
 
@@ -217,12 +220,13 @@ The H616 is on the front of the board, beside the memory chip. The 40-pin header
 | Condition | Calculated | Limit |
 |---|---|---|
 | **Four busy cores at 1008 MHz, room temperature (25 °C)** | SoC 83 °C (78 to 92): **it slows down** | 70 °C |
-| **The same with radio and HDMI, in air from about 41 °C (30 to 48)** | SoC 105 °C: **shutdown**, if slowing down does not prevent it | 105 °C |
-| **Everything in use, slowed down to 480 MHz, SYS at 0 W, 25 °C air** | **PMIC 126 °C (116 to 157)**; SoC and memory over theirs, see the table below | 125 °C |
-| The same with SYS at 1.5 W | PMIC 168 °C (154 to 204) | 125 °C |
-| Everything in use at 1008 MHz, before it slows down, SYS at 0 / 1.5 W, 25 °C air | PMIC 146 / 187 °C, SoC 151 / 206 °C, memory 111 / 131 °C, radio 134 / 157 °C, 3.3 V converter 131 / 145 °C | 125, 105, 95, 125, 125 °C |
-| Everything in use, slowed down to 480 MHz, 25 °C air: the X5R capacitors, all 61 | 93 to 121 °C with SYS at 0 W, 106 to 160 °C with 1.5 W, if it lasted. Outside the makers' limit: capacitance no longer guaranteed, shorter life, and a short circuit is not excluded ([table](docs/fab/electrical/TABLES.md#x5r-capacitors-against-85-c)) | 85 °C |
-| Four busy cores with radio and HDMI (2.21 W), 40 °C air | SoC 96 to 113 °C, up to 120 °C if the similar board took less power than assumed | 105 °C |
+| **The same with radio and HDMI, in air from about 42 °C (30 to 48)** | SoC 105 °C: **shutdown**, if slowing down does not prevent it | 105 °C |
+| **Everything in use, slowed down to 480 MHz, SYS at 0 W, 25 °C air** | **PMIC 126 °C (115 to 156)**; SoC and memory over theirs, see the table below | 125 °C |
+| The same with SYS at 1.5 W | PMIC 168 °C (153 to 204) | 125 °C |
+| Everything in use at 1008 MHz, before it slows down, SYS at 0 / 1.5 W, 25 °C air | PMIC 146 / 187 °C, SoC 151 / 205 °C, memory 111 / 131 °C, radio 134 / 157 °C, 3.3 V converter 131 / 145 °C | 125, 105, 95, 125, 125 °C |
+| Everything in use, slowed down to 480 MHz, 25 °C air: the X5R capacitors, all 54 | 93 to 115 °C with SYS at 0 W, 106 to 151 °C with 1.5 W, if it lasted. Outside the makers' limit: capacitance no longer guaranteed, shorter life, and a short circuit is not excluded ([table](docs/fab/electrical/TABLES.md#x5r-capacitors-against-85-c)) | 85 °C |
+| The same: the X6S capacitors at the SoC and the PMIC, all nine | 109 to 116 °C with SYS at 0 W, 143 to 151 °C with 1.5 W, if it lasted. The same consequences | 105 °C |
+| Four busy cores with radio and HDMI (2.21 W), held at 1008 MHz, 40 °C air | SoC 104 °C (98 to 113) on our own copper: **the hot end is above the limit**. 96 to 113 °C from the similar board, up to 120 °C if the similar board took less power than assumed | 105 °C |
 | 1008 MHz at the maxima of the design guide, supply SYS at 0 W, 25 °C air | SoC 96 °C, or 110 °C if the memory supply takes the guide's 1 A | 105 °C |
 | The same in 40 °C air | SoC 111 °C, or 125 °C | 105 °C |
 | The same with SYS at 1.5 W, 25 / 40 °C air | SoC 148 / 163 °C, or 162 / 177 °C | 105 °C |
@@ -230,20 +234,20 @@ The H616 is on the front of the board, beside the memory chip. The 40-pin header
 | Slowed down to 480 MHz, SYS at 1.5 W, 25 / 40 °C air | SoC 128 / 143 °C, or 142 / 157 °C | 105 °C |
 | Whole board over 3.68 W in 25 °C air, or over 2.89 W in 40 °C air | memory case over 95 °C | 95 °C |
 
-**Do not run CPU, GPU and memory at full load without a pause, also not with a heatsink and a fan.** With everything in use at once (four busy cores, memory, Wi-Fi sending, SD card, HDMI and a 0.5 A USB device) and slowed down to 480 MHz, the calculation gives for 25 °C air, on the copper of h14, the board planned for the order, **not the final board** until it is ordered. In brackets the range of our assumptions:
+**Do not run CPU, GPU and memory at full load without a pause, also not with a heatsink and a fan.** With everything in use at once (four busy cores, memory, Wi-Fi sending, SD card, HDMI and a 0.5 A USB device) and slowed down to 480 MHz, the calculation gives for 25 °C air, on the copper of the release board h15f. In brackets the range of our assumptions:
 
 | | Supply SYS at 0 W | SYS at the planned 1.5 W | Limit |
 |---|---|---|---|
 | Board, average | 100 °C | 122 °C | - |
 | SoC | 124 °C (115 to 156) | 180 °C (167 to 218) | 105 °C |
-| Memory | 100 °C (93 to 119) | 122 °C (112 to 143) | 95 °C |
-| Power chip | 126 °C (116 to 157) | 168 °C (154 to 204) | 125 °C |
+| Memory | 100 °C (93 to 119) | 122 °C (112 to 142) | 95 °C |
+| Power chip | 126 °C (115 to 156) | 168 °C (153 to 204) | 125 °C |
 | Radio | 122 °C (113 to 143) | 146 °C (135 to 169) | 125 °C |
 | 3.3 V converter: **may** exceed its limit, its efficiency is not known | 99 to 123 °C | 115 to 139 °C | 125 °C |
-| 5 V converter | 107 °C (99 to 121) | 119 °C (111 to 134) | 125 °C |
-| SoC with a heatsink of 24 °C/W and a fan (2 m/s along both faces) | 67 °C | 98 °C | 105 °C |
+| 5 V converter | 107 °C (100 to 121) | 119 °C (111 to 134) | 125 °C |
+| SoC with a heatsink of 24 °C/W and a fan (2 m/s along both faces) | 67 °C | 97 °C | 105 °C |
 
-You would notice that the board gets slow within seconds and then shuts down. The firmware watches the SoC only: **nothing slows the board down or switches it off when the PMIC gets too hot.** A heatsink without a fan is not enough. With both, all six parts of this table stay inside their limits in 25 °C air after slowing down, by the middle of our assumptions; in 40 °C air only with SYS at 0 W. **The capacitors do not:** in 25 °C air the hottest one is at 83 °C (up to 99) with SYS at 0 W and at 110 °C (up to 130) with 1.5 W, limit 85 °C. With the worst of our assumptions the SoC (108 °C) and the PMIC (138 °C) are over theirs too at 1.5 W. In a closed case the SoC gets 17 to 54 °C hotter still.
+You would notice that the board gets slow within seconds and then shuts down. The firmware watches the SoC only: **nothing slows the board down or switches it off when the PMIC gets too hot.** A heatsink without a fan is not enough. With both, all six parts of this table stay inside their limits in 25 °C air after slowing down, by the middle of our assumptions; in 40 °C air only with SYS at 0 W. **The capacitors do not:** in 25 °C air the hottest one is at 77 °C (up to 90) with SYS at 0 W and at 101 °C (up to 116) with 1.5 W, limit 85 °C. With the worst of our assumptions the SoC (108 °C) and the PMIC (137 °C) are over theirs too at 1.5 W. In a closed case the SoC gets 17 to 54 °C hotter still.
 
 The rows with the guide's maxima are pessimistic: 1.5 W on SYS includes the GPU, which is switched off. In these conditions the board may shut down. Use less load; a heatsink and a fan help.
 Sources and assumptions: [TABLES.md](docs/fab/electrical/TABLES.md), section 5. The first board is measured in [BRINGUP.md](firmware/BRINGUP.md), section 11.7.

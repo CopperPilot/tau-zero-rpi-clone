@@ -75,19 +75,18 @@ def test_a_neck_warms_like_a_bar_with_both_ends_held():
     assert thermal.neck_rise(amp * ohm) == pytest.approx(amp ** 2 * ohm * length / (8 * k * area), rel=.01)
 
 
-def test_the_neck_table_names_what_is_over_the_limit_and_stays_open():
+def test_the_neck_table_is_that_of_the_release_board_and_inside_the_limit():
     text = (ROOT / "docs/fab/electrical/TABLES.md").read_text()
     text = text[text.index("### 5e."):text.index("## 6. Antenna")]
-    rows = re.findall(r"^\| ([DM]) \| (\S+)[^|]* \| [\d.]+ A \| [\d.]+ mV \| ([\d.]+) K \| ([\d.]+) K \| \S+ at \([\d., ]+\) \|$", text, re.M)
-    assert len(rows) == 6 and all(float(r[2]) > 8 for r in rows)
-    over = {(board, net) for board, net, rise, _ in rows if float(rise) > thermal.NECK_RISE}
-    assert over == {("D", "+5V")}
-    assert "**+5V on D is over the limit: 10.2 K**" in text and "**M passes with 0.3 K to spare at LX1**" in text
+    rows = re.findall(r"^\| (\S+) \| [^|]+ \| [\d.]+ A \| [\d.]+ mV \| (-?[\d.]+) K \| -?[\d.]+ K \| \S+ at \([\d., ]+\) \| \d+ mW \|$", text, re.M)
+    rise = {net.split("-")[-1].strip("()"): float(k) for net, k in rows}
+    assert len(rows) == 22 and max(rise.values()) < thermal.NECK_RISE
+    assert f"highest rise {max(rise.values()):.2f} K, at LX2 of U2" in text and max(rise, key=rise.get) == "LX2"
     for net, (amps, _) in necks.LOADS.items():
         name = net.removeprefix("+0V9_").replace("+1V35_VCC_DRAM", "+1V35")
         assert re.search(rf"^\| {re.escape(name)}[^|]* \| \**{amps:.4g}(\.0)? A\** \|", text, re.M), net
     assert "0.23 W/(m K)" in text and necks.FR4 == .23e-3 and "2.23e-8" in text and necks.LORENZ_COPPER == 2.23e-8
-    assert "**OPEN until" in text and "not the release board" in text and f"{thermal.BOARD_TO_AIR['high']:.0f} C/W" in text
+    assert "**The release board h15f passes" in text and f"{thermal.BOARD_TO_AIR['high']:.0f} C/W" in text
 
 
 def test_the_cap_and_the_trip_of_the_model_are_those_of_the_device_tree():

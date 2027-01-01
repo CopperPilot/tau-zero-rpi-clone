@@ -106,19 +106,21 @@ What can disturb the radio on this board. "Beside the feed" is the calculation o
 
 ## Heat
 
-Board h14 (md5 43e7134c), open board, still air, no heatsink. Middle and range of the assumptions.
+Release board h15f (md5 1980e4c3), open board, still air, no heatsink. Middle and range of the assumptions.
 
-| Load, 25 C air | SoC | Memory | PMIC | Limits |
-|---|---|---|---|---|
-| Four busy cores, 1.68 W | 83 C (78 to 92) | 57 C (54 to 63) | 69 C (64 to 76) | 105 / 95 / 125 C |
-| Everything in use, 480 MHz, VDD_SYS 0 W | **124 C (115 to 156)** | **100 C (93 to 119)** | **126 C (116 to 157)** | the same |
-| The same, VDD_SYS 1.5 W | **180 C (167 to 218)** | **122 C (112 to 143)** | **168 C (154 to 204)** | the same |
+| Load, 25 C air | SoC | Memory | PMIC | 3.3 V converter U3 | Radio | Limits |
+|---|---|---|---|---|---|---|
+| Four busy cores, 1.68 W | 83 C (78 to 92) | 57 C (54 to 63) | 69 C (64 to 76) | 59 C (55 to 64) | 56 C (53 to 61) | 105 / 95 / 125 / 125 / 125 C |
+| Everything in use, 1008 MHz, until it slows down, VDD_SYS 0 W | **151 C (140 to 186)** | **111 C (102 to 130)** | **146 C (134 to 179)** | **131 C (121 to 150)** | **134 C (124 to 156)** | the same |
+| The same, VDD_SYS 1.5 W | **205 C (191 to 247)** | **131 C (121 to 153)** | **187 C (171 to 225)** | **145 C (135 to 166)** | **157 C (145 to 180)** | the same |
+| Everything in use, 480 MHz, VDD_SYS 0 W | **124 C (115 to 156)** | **100 C (93 to 119)** | **126 C (115 to 156)** | 123 C (114 to 142) | 122 C (113 to 143) | the same |
+| The same, VDD_SYS 1.5 W | **180 C (167 to 218)** | **122 C (112 to 142)** | **168 C (153 to 204)** | **139 C (128 to 158)** | **146 C (135 to 169)** | the same |
 
-- **"Everything in use" without a heatsink: the SoC is over its limit in every assumption.** Memory and PMIC are over it by the middle value; with VDD_SYS at 0 W the cool end of the range is just inside, 93 and 116 C.
+- **"Everything in use" without a heatsink: the SoC is over its limit in every assumption.** Memory and PMIC are over it by the middle value; at 480 MHz and VDD_SYS 0 W the cool end of the range is just inside, 93 and 115 C. U3 and the radio are over 125 C too, except at 480 MHz and 0 W, where only the hot end is over. The X5R capacitors (85 C) are over in every case.
 - With busy cores alone the result turns with the air: 25 C is inside, 40 C gives 97 C (92 to 106), at the hot end 1 C over the limit.
 - The firmware slows the CPU from 70 C and shuts down at 105 C.
-- `tools/rescope/field.py` on h14, 30 Dec: the table above and [TABLES.md](../../docs/fab/electrical/TABLES.md) 5d. If the ordered board has another md5, it runs again
+- `tools/rescope/field.py` on h15f, 1 Jan, tools at d4f81c73: the table above and [TABLES.md](../../docs/fab/electrical/TABLES.md) 5d. If the ordered board has another md5, it runs again
 
 ## Residual risk
 
-No electrical assumption above leads to damage of the DDR or USB parts. Heat can: under full load without a heatsink the memory and the PMIC pass their limits, and only the SoC is watched. Two can keep the first board from starting: the drive codes of the DDR and the rise of +1V35. The limits for use stand in README, "Heat".
+No electrical assumption above leads to damage of the DDR or USB parts. Heat can: under full load without a heatsink the SoC, the memory, the PMIC, U3, the radio and the X5R capacitors are above their limits, and only the SoC is watched. Two can keep the first board from starting: the drive codes of the DDR and the rise of +1V35. The limits for use stand in README, "Heat".
