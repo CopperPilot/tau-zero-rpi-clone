@@ -134,3 +134,39 @@ def test_usb_cure_gives_the_figures_of_pair_link_for_the_board_as_it_is(monkeypa
     ps, _, eye = s.case("USB0", "A")
     assert ps == pytest.approx(direct["tdr"][10.]["by_shape"], abs=3)
     assert eye == pytest.approx(min(v[0] for v in direct["send"].values()), abs=.5)
+
+
+def test_opening_under_a_land_is_read_from_the_fill():
+    from types import SimpleNamespace as N
+    from shapely import Point, box
+    land = box(-.15, -.5, .15, .5)
+    plane = box(-5, -5, 5, 5)
+    assert lands.opening_under(land, plane) is None
+    hole = box(-.6, -.3, .6, .7)
+    assert lands.opening_under(land, plane - hole.buffer(-.05).buffer(.05)) == pytest.approx((-.6, -.3, .6, .7), abs=.002)
+    assert lands.opening_under(land, plane - Point(.2, 0).buffer(.3)) is None      # a hole round a via counts as plane, the cautious side
+    assert lands.opening_under(land, plane - box(1, 1, 2, 2)) is None
+    with pytest.raises(ValueError, match="no plane"):
+        lands.opening_under(land, box(3, 3, 4, 4))
+
+
+@pytest.fixture(scope="module")
+def study():
+    from pathlib import Path
+    from rescope import usb_cure
+    return usb_cure.Study(Path(__file__).parents[1] / "hardware/tau-zero-rpi-clone.kicad_pcb")
+
+
+def test_finished_impedance_is_that_of_the_coupled_pair_on_in2(study):
+    f = np.array([1e9])
+    for ohm in (81., 90., 99.):
+        p = study.pair("USB0", "A", ohm=ohm)(f)
+        assert [study.coupled(c) for c in p.chains] == pytest.approx([ohm, ohm], rel=.005)
+    c, d = (study.pair("USB0", "A", line_c=k)(f).chains[0] for k in (1., 1.1))
+    assert study.coupled(c) / study.coupled(d) == pytest.approx(1.1 ** .5, rel=.001)
+
+
+def test_lower_impedance_and_more_contact_last_longer(study):
+    ps = [max(study.case("USB0", "A", eye=False, **k)[0].values()) for k in ({"ohm": 99.}, {"ohm": 90.}, {"ohm": 81.})]
+    assert ps == sorted(ps) and ps[0] < ps[2]
+    assert max(study.case("USB0", "A", eye=False, contact=1e-12)[0].values()) > max(study.case("USB0", "A", eye=False)[0].values())

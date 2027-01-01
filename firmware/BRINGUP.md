@@ -666,6 +666,7 @@ Accepted by the owner, not proven (30 Dec, second set, point A, Q3), for USB2 an
 - **Instrument:** a USB 3 stick or SSD that runs at 480 Mbit/s, a 2 m cable and a 0.5 m cable, a breakout for J1, a PC. A file of 10 GB with random content and its SHA-256.
 - **Method:** Linux, all loads. USB1 (TYPEC2) in both plug directions, USB3 (J1 pins 3, 4), USB2 (J1 pins 5, 6): write the file, drop the cache, read it back, compare. USB0 (TYPEC1): the SD card through `ums 0 mmc 0`, the same from the PC. Each with both cables. `lsusb -t` must show 480M, then `dmesg`.
 - **Pass:** 480M on all four ports, equal SHA-256, and **0 errors**: no `reset high-speed`, no `device descriptor read`, no `error -71` and no fall to 12M.
+- **The dip at TYPEC2 (TABLES section 8 row 6):** put a hub without its own supply on TYPEC2, HDMI on, a USB stick on J1. Plug a memory stick into the hub 20 times. Oscilloscope on +5V1 (20 MHz, 10x probe): write down how deep and how long it is more than 330 mV down. Calculated up to 2.5 V for up to 0.15 ms. The SoC and the SD card must go on, 0 errors in `dmesg` on mmc0.
 - **Finding, not a failure:** errors with the 2 m cable alone. Then README names the longest cable that works.
 - **Stop:** errors with the 0.5 m cable. The port is not promised at 480 Mbit/s, no order of more boards, the owner decides. **Way out for the first boards:** only devices that run at 12 Mbit/s on that port, such as a keyboard; README then says which port.
 - **Source:** USB 2.0 section 7.1.2.2 (template 6, 150 mV, a recommendation). File size, cables and count are our choice; 10 GB show an error rate down to about 1 in 10^11 bits.
@@ -794,6 +795,19 @@ Accepted by the owner, not proven (1 Jan, point A, Q3 and Q5): the hold time, wh
 - **The counters do not count here:** `/sys/kernel/debug/mmc1/err_stats` stays at 0 as in 11.32, and the counters of `brcmfmac` are not in this kernel (`CONFIG_BRCMDBG` is off). The errors of `ip -s link` are those of the network, write them down; they are no limit.
 - **Stop:** an error in `dmesg` or a different sum. Take the steps "Errors, but clean peaks" of 11.29 with the names of the radio: step 2 lowers the clock to 25 MHz, step 3 keeps it in `firmware/boot/boot.cmd`. For good it is `max-frequency` in `&mmc1` of `firmware/u-boot/dts/sun50i-h616-tau-zero.dts`. Clean only at 25 MHz: a finding for the owner, a slower Wi-Fi, no pass. Too slow without any error: 11.9 and 11.27 first, it is then the radio path. No order of more boards before.
 - **Source:** 20 Mbit/s as in 11.27, 10 minutes and 1 GB are our own choice. A wrong bit on the bus shows as a CRC error in `dmesg`.
+
+### 11.34 Supply noise at the radio
+
+TABLES section 8, "With the owner since 1 Jan 2027". The power chip U2 and the other converters switch at 1 to 3 MHz. The switch nodes of U2 run beside the Wi-Fi feed, LX3 at 0.53 mm. By our own calculation that costs 0 to 17 dB of sensitivity, depending on how fast the edges are, which nobody publishes. It would show as a radio that needs a stronger signal as soon as the board works hard.
+- **Instrument:** a Linux computer with a Wi-Fi card as access point (`hostapd`, 2.4 GHz, 20 MHz wide, channel 1), whose sending power can be lowered, or attenuators in its antenna cable. Nothing else on the channel.
+- **Method:** after 11.9 and 11.27, HDMI off, board and access point in fixed places. Broadcast frames are not repeated, so lost ones can be counted.
+  1. Fix the rate: in `hostapd.conf` `supported_rates=10` and `basic_rates=10` for 1 Mbit/s, `540` in both for 54 Mbit/s, without 802.11n. Not tried yet: check with a second receiver that the frames really have this rate.
+  2. Send 1000 numbered broadcast frames of 1000 bytes from the computer, and count on the board how many arrive.
+  3. Lower the sending power in steps of 1 dB until more than 10 % are lost. Write down the last step that held, and the signal of `iw dev wlan0 link`. Do it three times and take the middle value.
+  4. Once with the board idle, once with four CPU loads and `memtester 200M` (section 1). Keep the SoC under 70 C, or it slows down and the load is less. Both rates, so four values.
+- **Pass:** at each rate the board needs at most **3 dB** more signal loaded than idle.
+- **Stop:** over 3 dB at one rate. No statement on range and no order of more boards, the owner decides. **Way out:** find the source first, CPU load alone, then memory alone, then a lower CPU clock. No remedy on the finished board is known: the noise couples from copper to copper, so a cure needs a new layout. Until then Wi-Fi works at shorter range.
+- **Source:** all figures are our own choice. The 3 dB are our target for the loss from HDMI too (TABLES section 9). 1 and 54 Mbit/s are the most and the least sensitive of the old rates. The step compares the board with itself, so the absolute power need not be known.
 
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 

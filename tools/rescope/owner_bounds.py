@@ -1,10 +1,11 @@
-"""Is the board worse than the figures that the owner accepted on 1 Jan 2027? docs/BRIEF.md, "Owner decisions, 1 Jan", A and B: questions 2, 4 and 5.
+"""Is the board worse than the figures that the owner accepted on 1 Jan 2027? docs/BRIEF.md, "Owner decisions, 1 Jan", A and B: questions 2, 4 and 5, and point F.
 
     PYTHONPATH=<rea-hardware>/src python3 tools/rescope/owner_bounds.py BOARD.kicad_pcb DDR_DIR SERIAL_DIR
 
 "The final board may not be worse." The bounds are the figures of docs/fab/OWNER-LETTER-3.md, compared at the rounding of the letter. They are no limits of the
 design and turn no check green: the gates and sd_plane.py stay red. This check is red by itself when one figure is worse, missing or of another board. A worse figure
 is a question to the owner, never a new bound here. The figures in the two texts for JLCPCB (question 7) are compared too: another figure has to be told to him.
+Point F is a condition before the order, not a figure of the letter: USB0 and USB1 as pair_link.py calculates them on this board, here in this run.
 DDR_DIR is the directory of ddr_gate.sh, SERIAL_DIR that of serial_timing/run.sh, both of this board.
 """
 import hashlib
@@ -17,15 +18,19 @@ import sys
 from shapely import box
 from shapely.affinity import rotate, translate
 
-from rea_hardware import kicad, routing
+from rea_hardware import kicad, routing, sexpr
 
 if __package__:
-    from . import ddr_margins, edge_rails, sd_plane
+    from . import channel, ddr_margins, edge_rails, lands, pair_link, sd_plane
 else:
+    import channel
     import ddr_margins
     import edge_rails
+    import lands
+    import pair_link
     import sd_plane
 
+SOC_PF = 10.                                              # point F: assumed in the SoC. 0.5 pF at an open contact and three pulse shapes are in pair_link.py
 FAR = .635                                                 # mm from a memory via to a GND via: our limit
 # {figure: (question, bound, decimals in the letter, +1: more is worse, -1: less is worse)}
 BOUNDS = {
@@ -42,6 +47,9 @@ BOUNDS = {
     "radio, set-up, ns": ("Q5", 6., 2, -1),          # the letter gives no figure, it says "inside the limit": CYW43438 p82
     "radio, peak at 35 ohm, V": ("Q5", .30, 2, 1),
     "radio, peak at 25 ohm, V": ("Q5", .61, 2, 1),
+    # BRIEF.md: "at most 800 ps", "signal margin positive". The margin is that of the sending eye over template 1, the worst of all driver cases
+    **{f"{port}, {what}": ("F", bound, n, sign) for port in ("USB0", "USB1") for what, bound, n, sign in (
+        ("longest time outside 70 to 110 ohm, ps", 800, 1, 1), ("sending eye over template 1, mV", .1, 1, -1))},
 }
 # The figures in the two texts that go to JLCPCB (question 7). Another figure on the final board, better or worse, has to be told to the owner before the texts stand
 TEXTS = {"board, long side, mm": ("text A", 65, 0), "board, short side, mm": ("text A", 30, 0), "parts under 2.5 mm from the edge": ("text A", 26, 0),
@@ -122,6 +130,23 @@ def serial(folder, md5):
     return out
 
 
+def sockets(rows):
+    """Point F from the rows of pair_link.usb(): the worse side of the plug, the worst pulse shape. Nothing for a port with a side or a case missing."""
+    out = {}
+    for port in ("USB0", "USB1"):
+        sides = [rows.get(f"{port} {side}") for side in pair_link.USB_PORTS[port][2]]
+        if all(r and r["send"] and r["tdr"].get(SOC_PF) for r in sides):
+            out |= {f"{port}, longest time outside 70 to 110 ohm, ps": max(max(r["tdr"][SOC_PF]["by_shape"].values()) for r in sides),
+                    f"{port}, sending eye over template 1, mV": min(v[0] for r in sides for v in r["send"].values())}
+    return out
+
+
+def usb(board, pcb):
+    root, nets, fields = sexpr.load(pcb), {n for n in board.nets() if n.startswith("USB")}, channel.Fields(board.stack)
+    fields.returns, fields.openings = channel.Returns(board, root, nets, False), lands.openings(board, root, nets)
+    return sockets(pair_link.usb(board, fields))
+
+
 def judge(found):
     """[(figure, question, measured or None, bound, decimals, worse)]"""
     out = []
@@ -138,7 +163,7 @@ def main():
     pcb, ddr, lines = map(Path, sys.argv[1:])
     md5 = hashlib.md5(pcb.read_bytes()).hexdigest()
     board = routing.load(pcb, pcb.with_suffix(".kicad_pro"))
-    rows = judge(vias(board) | planes(sd_plane.measure(board, routing.filled_zones(pcb))) | memory(ddr, md5) | serial(lines, md5))
+    rows = judge(vias(board) | planes(sd_plane.measure(board, routing.filled_zones(pcb))) | memory(ddr, md5) | serial(lines, md5) | usb(board, pcb))
     for name, question, value, bound, digits, bad in rows:
         print(f"{'WORSE' if bad else 'ok':6}{question} {name}: {'no figure of this board' if value is None else f'{value:.{digits}f}'}, accepted {bound:.{digits}f}")
     worse = [r[0] for r in rows if r[-1]]
