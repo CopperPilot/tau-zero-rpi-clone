@@ -37,7 +37,7 @@ blocks:
   purpose: Limits current, slope and overvoltage at the input
   sheet: usbc_leds_wifi.kicad_sch
   area: top right
-  refs: [U6, RE1, RE2, CE1, R47, R48, C58, C59, CP26]
+  refs: [U6, RE1, RE2, CE1, CE2, R47, R48, C58, C59, CP26]
   in: TYPEC1_VBUS
   out: +5V
 - id: radio-caps

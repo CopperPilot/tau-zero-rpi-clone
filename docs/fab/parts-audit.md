@@ -111,7 +111,7 @@ Pins of two-terminal parts are trivially numbered 1/2. Lands were compared only 
 | CP12, CS11, CS14 (30 Dec) | C2981729 | GRT033C81A105ME13D | 1uF | lcsc:C_0201_0603Metric_C335103 | PASS: Murata product page, 30 Dec 2026: 0201, 0.6 x 0.3 x 0.3 mm, each +/-0.09, X6S to 105 C, DC 10 V, +/-20 % | Murata's land for +/-0.09 mm: gap 0.29 (0.23 to 0.30), length 0.35 (0.25 to 0.35), width 0.40 mm (0.30 to 0.40) | 41881 can be ordered, 30 Dec | Was C170153, X5R to 85 C. Typically 0.47 uF left at 3.3 V at small signal, 0.28 before. Row written by the author of the change; second reader: open |
 | CD16 | C85901 | GRM0335C1H2R2CA01D | 2.2pF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=2.2pF; Temperature Coefficient=C0G; Voltage Rating=50V) | NOT VERIFIED vs maker land pattern | 17906 |  |
 | CE1 | C285110 | 0201B332K500NT | 3.3nF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=3.3nF; Temperature Coefficient=X7R; Tolerance=±10%; Voltag) | NOT VERIFIED vs maker land pattern | 25106 | dV/dt cap of U6, 3.3n 50 V ok |
-| CP13, CS20 (new on fab/lradc-1n) | C272854 | CC0201KRX7R8BB102 | 1nF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=1nF; Temperature Coefficient=X7R; Tolerance=±10%; Voltage ) | NOT VERIFIED vs maker land pattern | 155320 |  |
+| CP13, CS20 (new on fab/lradc-1n), CE2 (draft, 2 Jan) | C272854 | CC0201KRX7R8BB102 | 1nF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=1nF; Temperature Coefficient=X7R; Tolerance=±10%; Voltage ) | NOT VERIFIED vs maker land pattern | 155320 |  |
 | CS3 (changed 28 Dec) | C190183 | CC0201KRX5R6BB104 | 100nF | lcsc:C_0201_0603Metric | MATCH (LCSC record: 100nF 10V X5R ±10% 0201) | NOT VERIFIED vs maker land pattern | 1958680 | reset delay, 1.8 V |
 | CS1,CS2 | C62164 | 0201CG180J500NT | 18pF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=18pF; Temperature Coefficient=C0G; Tolerance=±5%; Voltage ) | NOT VERIFIED vs maker land pattern | 1206288 | xtal load for XS1 (YSX211SL CL options 8/9/12 pF): 9 pF + stray, fits 12 pF, actual CL of X201624MOB4SI not decoded |
 | CS8 (30 Dec) | C161457 | GRM033C80J224ME90D | 220nF | lcsc:C_0201_0603Metric | PASS: Murata product page, 30 Dec 2026: 0201, 0.6 x 0.3 x 0.3 mm, each +/-0.03, X6S to 105 C, DC 6.3 V, +/-20 % | NOT VERIFIED vs maker land pattern, land as before | 14852 can be ordered, 30 Dec | Was C76932, X5R, same body. Row written by the author of the change; second reader: open |
@@ -238,7 +238,7 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C436349 | TPD1E05U06DPYR | ED30 | 1 | 5 (need; loss not read) | 162925 | 159613 | extended | ok (1 Jan 2027, 09:38) |
 | C24383011 | AOTA-B252010S1R5MT | L2 | 1 | 7 | 856 | not read | extended | ok |
 | C113315 | 2SK3018T106 | Q4, Q5 | 2 | 12 | 53753 | 42210 | extended | ok |
-| C272854 | CC0201KRX7R8BB102 | CP13, CS20 | 2 | 30 | 154940 | 148700 | extended | ok |
+| C272854 | CC0201KRX7R8BB102 | CP13, CS20, CE2 (draft) | 3 | 30 | 154940 | 148700 | extended | ok |
 | C190183 | CC0201KRX5R6BB104 | CS3 | 1 | 25 | 1958680 | not read | extended | ok |
 | C295802 | RC0201FR-07470RL | R8, R9 | 2 | 30 | 180355 | 101400 | extended | ok |
 | C170153 | CL03A105MP3NSNC | CD2..CW27 (7) | 7 | 55 | 446205 | 386400 | extended | ok |

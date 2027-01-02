@@ -530,3 +530,14 @@ What the 0.5 Ohm did, by simulation ([STARTUP.md](STARTUP.md), `startup_sim.py`;
 - **Chosen first and left again on 1 Jan: Toshiba DF2B6M4SL, C1973332.** It has 0.30 pF and the same land, stands 5.5 V, and no driver can hold it on. With +10 % line capacitance, an ordinary production spread, USB0 comes to 806 ps with it and to 771 with the Nexperia part, limit 800. The price: the Nexperia part can be held on after a strike by a full-speed or low-speed driver, until the line next goes low. It clamps lower, 8.3 V at 30 ns after 8 kV (p6) against 21 V.
 - **CPL:** both codes are new, and nobody has seen JLCPCB's drawing of them. `tools/jlc_angles.py` refuses them, so no CPL is written until the preview was looked at.
 - **In the layouts:** five new lands, the two six-pin lands go, and so do the pin 1 dots of ED11 and ED12. ED30 gets one.
+
+## CE2, 1 nF at the OVLO pin of U6, 2 Jan 2027 (branch fab/h15g-ce2-draft, for h15g)
+**Draft, waits for both models.** Merge only together with a board that has it.
+
+| Part | Change | LCSC |
+|---|---|---|
+| CE2 | new, 1 nF 25 V X7R 0201 from EF_OVLO (U6.2, R47, R48) to GND. The value may become 470 pF | C272854, already on the BOM as CP13 and CS20 |
+
+- **Why:** the likely cure for the fault of +5V at the start and at a plug-in. Both models have to show it first.
+- **Price, to be calculated before it is accepted:** R47 and R48 are 78.9 kOhm for this pin, so 1 nF gives a time constant of 79 us and 470 pF 37 us. The cut-off over 5.52 to 5.89 V then no longer comes after 1.2 us (TABLES.md section 3). How long +5V follows an overvoltage at the plug is open.
+- **Place:** back, at (130.34, 95.90), turned by 90 or 270 degrees. 0.35 mm to the shield land TYPEC1.4, the same kind of place as ED2 (0.305 mm). The place is a proposal until D's board has it.
