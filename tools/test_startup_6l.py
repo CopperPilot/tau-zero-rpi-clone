@@ -3,7 +3,7 @@ import re
 
 import pytest
 
-from rescope import startup_sim as sim
+from rescope import startup_sim as sim, waiver_rows
 from rescope.make_critical import ROOT, STEM, Design
 
 
@@ -99,12 +99,25 @@ def corners(spice):
     return sim.sweep(spice)
 
 
-START_FLOOR_V = 3.94    # docs/WAIVERS.md row 38, was 4.5
+def start_floor(text):
+    """(lowest +5V allowed at start, why): 3.94 V only while row 38 of docs/WAIVERS.md is accepted, else the old 4.5 V."""
+    if "38" in {number for number, _, _ in waiver_rows.rows(text)}:
+        return 3.94, "row 38 of docs/WAIVERS.md is accepted"
+    return 4.5, "row 38 of docs/WAIVERS.md is not accepted, so the old limit holds"
+
+
+@pytest.mark.parametrize("state, floor", [("38 ACCEPTED", 3.94), ("38 SUSPENDED", 4.5), ("38", 4.5), ("39 ACCEPTED", 4.5)])
+def test_only_an_accepted_row_lowers_the_floor(state, floor):
+    line = f"| {state} | Lowest +5V at start | 4.5 V | 3.94 V | source | 4.00 V | risk |"
+    assert start_floor(f"# Title\n| # | Limit | Old | New | Source | Measured | Risk |\n|---|---|---|---|---|---|---|\n{line}\n")[0] == floor
 
 
 def test_a_start_does_not_depend_on_the_assumed_numbers(corners):
     """STARTUP.md, row "Start, 3840 corners"."""
-    assert len(corners) == 3840 and min(r["dip"] for r in corners) >= START_FLOOR_V == sim.HOLD_V
+    floor, why = start_floor((ROOT / "docs/WAIVERS.md").read_text())
+    low = min(r["dip"] for r in corners)
+    assert len(corners) == 3840 and sim.HOLD_V == 3.94
+    assert low >= floor, f"{low:.2f} V, {floor} V wanted: {why}"
 
 
 def test_the_copper_of_the_board_does_not_lower_the_start(spice):

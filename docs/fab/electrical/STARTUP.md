@@ -1,6 +1,8 @@
 # Start-up and faults of the 5 V tree (checklist R4.04)
 Board md5 `1980e4c3`.
 
+**Suspended 2 Jan: U6 is being recalculated with its real behaviour.** The model below treats it as a plain current limit; U6 also switches off above twice its limit. WAIVERS.md row 38 does not count until then, and every figure here that has U6 at its limit, or a short on J1, is open.
+
 **Result: calculated, nothing is measured.** A simulation with simple models covers +5V, U8, U9 and the plug current. The rest is read from data sheets.
 Normal start and full load are inside the limits **if the assumed numbers below hold**, so no row is a plain PASS. **A short on J1 or the 40-pin header can take the whole board down when it is busy.** The copper of the final layout (h15f) is in the calculation, see below. What only a board can show moved to R9 (owner, 29 Dec).
 

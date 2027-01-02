@@ -24,7 +24,7 @@ Findings that do not reopen the layout (owner decision of 1 Jan 2027, point H). 
 
 They come with the final layout. If one is worse than what you accepted, you get the figure and a question, not a line in this list.
 
-- The start margin of 0.06 V from your letter. It says "diode D10". That is not a part: D10 was the number of our draft for this limit, now row 38 of [WAIVERS.md](../WAIVERS.md). It is the room between +5V at the start and the voltage at which the 5 V converter U8 stops ([STARTUP.md](electrical/STARTUP.md)).
+- The start margin of 0.06 V from your letter. **Suspended 2 Jan: it is being calculated again, because the model left out that U6 switches off at a high current.** It says "diode D10". That is not a part: D10 was the number of our draft for this limit, now row 38 of [WAIVERS.md](../WAIVERS.md). It is the room between +5V at the start and the voltage at which the 5 V converter U8 stops ([STARTUP.md](electrical/STARTUP.md)).
 - The command margin of the memory with slightly more noise. On an earlier trial board it fell from 603 to about 140 ps.
 - All figures of your letter on the final board (`tools/rescope/owner_bounds.py`).
 

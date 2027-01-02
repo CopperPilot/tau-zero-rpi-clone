@@ -71,7 +71,7 @@ Levels: RESET is pulled to +1V8, its own supply. CS3 is 100 nF, as on two refere
 
 | Case | Result |
 |---|---|
-| Start, 3840 corners of the assumed numbers | +5V never under 3.99 V after it has passed 93 % of the plug voltage; 3.94 V is needed ([WAIVERS.md](../../docs/WAIVERS.md) row 38). Before that U8 may start up to six times. Every corner comes up. **At 70 % efficiency, outside these corners, 3.89 V on h15f, under the 3.94 V needed:** in one corner a U8 that stops at 3.94 V does stop, at 3.93 V. Up to seven starts, and +5V1 is up at the end in every corner |
+| Start, 3840 corners of the assumed numbers | **Suspended 2 Jan, recalculation with U6's real behaviour.** +5V never under 3.99 V after it has passed 93 % of the plug voltage; 3.94 V is needed ([WAIVERS.md](../../docs/WAIVERS.md) row 38). Before that U8 may start up to six times. Every corner comes up. **At 70 % efficiency, outside these corners, 3.89 V on h15f, under the 3.94 V needed:** in one corner a U8 that stops at 3.94 V does stop, at 3.93 V. Up to seven starts, and +5V1 is up at the end in every corner |
 | Planned full load, worst plug and limit | 4.665 V, U6 at 2.25 of 2.299 A: **0.05 A left** |
 | Every rail at its own maximum | U6 limits, the board restarts. Not expected |
 | Short on J1, board idle | Board goes on |
