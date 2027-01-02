@@ -397,6 +397,8 @@ Calculated, not measured. Two models that share no code: ours, `startup_sim.py` 
 
 The other loads: U3 needs 3.69 V, with an assumed highest resistance of its switch (the sheet has 110 mOhm typical only). U10 is specified from 3.3 V in, 1.5 V over its output. The dropout of the PMIC's 3.3 V output is not published.
 
+**Suspended 2 Jan, recalculation with U6's real behaviour:** WAIVERS.md row 38 and the start figures of this section do not count until then.
+
 **Limits for the first board (BRINGUP 11.18, WAIVERS.md row 38):** +5V at least 3.94 V after it has passed 4.5 V, 20 of 20 starts end at 5.04 V nominal on +5V1. The number of starts of U8 is recorded, it is no limit. More than six, or a +5V1 that does not settle, is a finding. Inside the sweep, at 75 % efficiency, six is the most; seven is calculated only at 70 %. So seven starts on the first board point to a low efficiency and are recorded as a finding.
 
 **Hold-up: time from a pulled cable until +5V is under 3.47 V.**
