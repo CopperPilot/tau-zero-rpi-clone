@@ -22,7 +22,7 @@ def add(stage, locator, kind, where, observation, action):
 
 
 for i, f in enumerate(a["findings"]):
-    if f["severity"] == "info":
+    if f["severity"] in ("info", "note"):
         continue
     s = f["message"]
     loc = f"critical.findings[{i}]"
@@ -118,7 +118,7 @@ for i, f in enumerate(a["findings"]):
     else:
         raise ValueError(s)
 for i, f in enumerate(proto["findings"]):
-    if f["severity"] == "info":
+    if f["severity"] in ("info", "note"):
         continue
     if f["where"] == "rea/prototype.json":
         for case in proto["metrics"]["prototype_cases"]:

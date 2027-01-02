@@ -3,7 +3,7 @@ from pathlib import Path
 from shutil import copyfile
 from tempfile import TemporaryDirectory
 
-from rea_hardware import kicad, sexpr
+from rea_hardware import kicad, routing, sexpr
 from rea_hardware.gates import Context, GateResult, ddr, reference, run_gates
 
 from rescope.supply_crossing import BOARD
@@ -28,6 +28,12 @@ def test_jlc_process_and_array_escape():
     assert route["array_through_vias:main"] == []
     bore = route["array_bore_clearance:main"]
     assert bore["gap_mm"] >= bore["required_mm"] >= .10
+
+
+def test_the_area_arrays_are_the_processor_and_the_memory():
+    """U2 has 24 paste openings of its own since h15g. Counted as balls they made a BGA of it, and the gates asked for the wrong capacitors."""
+    found = {a.ref: len(a.pads) for a in routing.arrays(routing.load(ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"))}
+    assert found == {"U1": 284, "UD1": 96}
 
 
 def test_ddr_fill_after_refill():

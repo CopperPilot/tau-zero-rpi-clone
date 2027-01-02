@@ -45,7 +45,13 @@ import one_thread
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = "tau-zero-rpi-clone"
 PCB, SCH = f"hardware/{SLUG}.kicad_pcb", f"hardware/{SLUG}.kicad_sch"
-PIN = ("v423", "176d14a3b89ede95ff1eabc32da1aa94cc05647c")  # v422 and one change: a USB port may have one clamp on each line. Without v421. The branch head, not the merge on main
+# The branch head, not the merge on main; main has the same files. Against v423 as pinned before (176d14a) three things are new:
+# v421: board.decoupling adds to a refused supply pad the via that a track joins to it, as information. It accepts and refuses the same pads.
+# v424: a paste opening without copper is no ball, so U2 is no BGA. On h15f no verdict of board.decoupling or board.routability changes with v421 and v424;
+#   on h15g_d7 the false ones at U2 go and nothing else.
+# v425: the gap of a pair is judged by length, not by the number of track pieces. On h15f no pair changes its verdict; on h15g_d7 the false "100 ohm" at USB1 goes
+#   and nothing else. What is outside or not judged is named in a finding of severity "note" (docs/fab/electrical/TABLES.md section 9)
+PIN = ("v425", "1fa41b08db10c192d677dcfe6ad3dd55fe114078")
 # Named by the checklist. check_design.AUDITS adds what it has beyond these. Each exits 0 only when it passes.
 AUDITS = ["power_screen.py", "check_pinmaps.py", "check_hdmi_lands.py hardware", "rescope/make_critical.py --check", "rescope/limits.py",
           "rescope/load_floors.py", "rescope/j1_case.py", "rescope/j1_marks.py", "rescope/rail_case.py", "rescope/process_checks.py", "rescope/board_lands.py", "rescope/fill_webs.py", "rescope/legend_widths.py", "rescope/mark_owner.py", "rescope/ddr_limits.py",
